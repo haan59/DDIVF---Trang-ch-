@@ -1,0 +1,343 @@
+/* Đông Đô IVF Center – chuyển đổi Việt / Anh.
+   Cách hoạt động: tra từ điển theo từng đoạn chữ trong trang (văn bản và thuộc tính alt, aria-label, placeholder, title).
+   Muốn sửa bản dịch: chỉnh vế phải trong EN. Muốn thêm chữ mới: thêm một dòng "chữ tiếng Việt": "English". */
+(function(){
+'use strict';
+var EN={
+  "Ưu đãi Sinh nhật 7 năm": "7th Anniversary Offers",
+  "Ưu đãi Sinh nhật 7 năm: miễn phí 100% phí khám, gói xét nghiệm tiền IVF chuẩn y khoa, voucher 31 triệu đồng công nghệ IVF.": "7th Anniversary Offers: 100% free consultation fee, medical-standard pre-IVF test package, 31 million VND voucher for IVF technology.",
+  "Miễn phí": "",
+  "phí khám": "free consultation fee",
+  "Gói xét nghiệm tiền IVF chuẩn y khoa": "Medical-standard pre-IVF test package",
+  "Voucher": "Voucher",
+  "31 triệu đồng": "31 million VND",
+  "công nghệ IVF": "for IVF technology",
+  "Xem chi tiết": "View details",
+  "Tổng đài hạnh phúc": "Happiness Hotline",
+  "Liên hệ": "Contact",
+  "Hỗ trợ khách hàng": "Customer support",
+  "Đặt lịch khám": "Book an appointment",
+  "Trang chủ": "Home",
+  "Giới thiệu": "About us",
+  "Câu chuyện thương hiệu": "Brand story",
+  "Cơ sở vật chất": "Facilities",
+  "Lịch làm việc": "Working hours",
+  "Tuyển dụng": "Careers",
+  "Đội ngũ bác sĩ": "Our doctors",
+  "Dịch vụ": "Services",
+  "Trữ đông trứng": "Egg freezing",
+  "Thụ tinh ống nghiệm (IVF) – ICSI": "In vitro fertilization (IVF) – ICSI",
+  "IUI – Phương pháp bơm tinh trùng vào buồng tử cung": "IUI – Intrauterine insemination",
+  "Khám vô sinh hiếm muộn": "Infertility consultation",
+  "Khám thai định kỳ": "Routine prenatal check-ups",
+  "Khám phụ khoa": "Gynecological exam",
+  "Khám nam khoa": "Andrology exam",
+  "Kỹ thuật HTSS": "ART techniques",
+  "Zymot – Lọc rửa tinh trùng bằng công nghệ vi dòng chảy": "Zymot – Sperm washing with microfluidic technology",
+  "Micro TESE – Hy vọng mới cho nam giới vô sinh nặng": "Micro TESE – New hope for men with severe infertility",
+  "Lenshooke R11 – Phát hiện đứt gãy DNA chuỗi kép": "Lenshooke R11 – Detecting DNA double-strand breaks",
+  "HYFOSY – đánh giá buồng tử cung và vòi trứng": "HyFoSy – Assessing the uterine cavity and fallopian tubes",
+  "Lọc rửa tinh trùng với Lenshooke® CA0": "Sperm washing with Lenshooke® CA0",
+  "LAH – Hỗ trợ phôi thoát màng bằng Laser": "LAH – Laser-assisted embryo hatching",
+  "Công nghệ Nuôi cấy phôi bằng Time-lapse": "Time-lapse embryo culture technology",
+  "Trữ đông tinh trùng": "Sperm freezing",
+  "Nuôi cấy phôi ngày 5": "Day-5 embryo culture",
+  "Thành tựu": "Achievements",
+  "Em bé Đông Đô": "Đông Đô babies",
+  "Báo chí nói về chúng tôi": "Press about us",
+  "Kiến thức IVF": "IVF knowledge",
+  "IVF là gì": "What is IVF?",
+  "Chi phí IVF": "IVF cost",
+  "Quy trình IVF": "IVF process",
+  "Kinh nghiệm IVF": "IVF experiences",
+  "Tìm nguyên nhân thất bại IVF": "Finding the causes of IVF failure",
+  "Cẩm nang": "Guides",
+  "Tin tức": "News",
+  "Tin mới nhất": "Latest news",
+  "Tin chuyên môn": "Medical news",
+  "Gọi 1900 1965": "Call 1900 1965",
+  "Trung tâm Hỗ trợ sinh sản Bệnh viện Đông Đô": "Fertility Center, Đông Đô Hospital",
+  "Hiện thực hoá": "Making the",
+  "giấc mơ": "dream",
+  "đón con yêu": "of welcoming your baby come true",
+  "Chuyên gia 20+ năm kinh nghiệm": "Experts with 20+ years of experience",
+  "Phòng Lab chuẩn ISO 6": "ISO 6-standard lab",
+  "Tiên phong công nghệ: Piezo ICSI,": "Technology pioneer: Piezo ICSI,",
+  "Lối thăm khám riêng, bảo mật thông tin tuyệt đối": "Private examination route, absolute confidentiality of your information",
+  "em bé chào đời mỗi năm": "babies born each year",
+  "khách hàng tiếp đón mỗi năm": "customers welcomed each year",
+  "Quốc gia": "Countries",
+  "Ưu đãi mới nhất": "Latest offers",
+  "Bảng giá": "Pricing",
+  "Đặt lịch hẹn": "Book a visit",
+  "Dịch vụ IVF": "IVF services",
+  "Khách hàng thành công": "Success stories",
+  "Thông tin bệnh viện": "Hospital information",
+  "Tin tức & Sự kiện": "News & Events",
+  "Đặt lịch khám cùng": "Book a visit with",
+  "chuyên gia": "our experts",
+  "Tư vấn viên sẽ gọi lại để xác nhận lịch khám cho Quý khách.": "Our advisor will call you back to confirm your appointment.",
+  "Trợ lý y tế 24/7, hỗ trợ thủ tục fast-track": "24/7 medical assistant, fast-track procedures",
+  "Menu dinh dưỡng riêng, không gian thư giãn": "Private nutrition menu, relaxing space",
+  "Thông tin đặt lịch": "Appointment details",
+  "Chủ động chọn thời gian thăm khám và bác sĩ đồng hành.": "Choose your visit time and your attending doctor.",
+  "Họ và tên": "Full name",
+  "Số điện thoại": "Phone number",
+  "Ngày khám": "Visit date",
+  "Bác sĩ": "Doctor",
+  "Theo sắp xếp của trung tâm": "Assigned by the center",
+  "BSCKII. Tăng Đức Cương": "Dr. Tăng Đức Cương (Specialist II)",
+  "Ths.Bs Ngô Thị Diễm": "MSc. Dr. Ngô Thị Diễm",
+  "BSCKII Bùi Đức Linh": "Dr. Bùi Đức Linh (Specialist II)",
+  "Bác sĩ Vũ Việt Dũng": "Dr. Vũ Việt Dũng",
+  "Bác sĩ Lưu Quang Tuấn Anh": "Dr. Lưu Quang Tuấn Anh",
+  "Bác sĩ Trần Văn Phong": "Dr. Trần Văn Phong",
+  "Bác sĩ Hoàng Tiến Quyền": "Dr. Hoàng Tiến Quyền",
+  "Hoặc gọi ngay": "Or call now",
+  "Private Lounge, trợ lý y tế 24/7.": "Private Lounge, 24/7 medical assistant.",
+  "Trung tâm hỗ trợ sinh sản": "Fertility center",
+  "Công nghệ cao": "with advanced technology",
+  "Nơi hội tụ của nhiều bác sĩ, chuyên gia giàu kinh nghiệm trong lĩnh vực Hỗ trợ sinh sản, với quy trình thăm khám, điều trị tiện lợi cùng chi phí hợp lý.": "A gathering place of many doctors and experts with deep experience in assisted reproduction, with convenient examination and treatment processes at reasonable cost.",
+  "Đội ngũ chuyên gia": "Expert team",
+  "Dẫn dắt bởi BSCKII. Tăng Đức Cương, người đã trực tiếp thực hiện thành công hàng ngàn ca thụ tinh ống nghiệm.": "Led by Dr. Tăng Đức Cương (Specialist II), who has personally performed thousands of successful IVF cases.",
+  "Labo do Thạc sĩ Phùng Thị Sơn dẫn dắt, cùng các chuyên gia phôi học giàu kinh nghiệm.": "The lab is led by MSc. Phùng Thị Sơn, together with experienced embryologists.",
+  "Tiên phong công nghệ tiên tiến": "Pioneering advanced technology",
+  "Ứng dụng thành công Piezo ICSI; đưa lọc rửa tinh trùng LensHooke® CA0 lần đầu tiên có mặt tại Việt Nam.": "Successful application of Piezo ICSI; first to bring LensHooke® CA0 sperm washing to Vietnam.",
+  "Ưu tiên chuyên môn, hiệu quả điều trị & dịch vụ": "Prioritizing expertise, treatment outcomes & service",
+  "Phác đồ chuẩn hóa, ít ảnh hưởng đến sức khỏe; trợ lý y khoa vững chuyên môn, ân cần, tận tâm.": "Standardized protocols with minimal impact on health; medical assistants who are professionally skilled, attentive and caring.",
+  "Tìm hiểu về Đông Đô IVF Center": "Learn more about Đông Đô IVF Center",
+  "Xem đội ngũ bác sĩ": "Meet our doctors",
+  "Điều trị các": "Treating",
+  "ca khó": "difficult cases",
+  "Câu chuyện thật của những gia đình đã đón tin vui tại Đông Đô IVF Center sau hành trình hiếm muộn nhiều thử thách.": "Real stories of families who welcomed good news at Đông Đô IVF Center after a challenging journey of infertility.",
+  "AMH thấp, dự trữ buồng trứng kém": "Low AMH, poor ovarian reserve",
+  "Một thập kỷ mong con, người mẹ có AMH 0,86 đã đón bé Đinh Ngọc Minh Tú.": "After a decade of longing for a child, a mother with an AMH of 0.86 welcomed baby Đinh Ngọc Minh Tú.",
+  "Đọc câu chuyện": "Read the story",
+  "Thất bại IVF nhiều lần": "Repeated IVF failures",
+  "Sau 3 lần thất bại, chị Quyên – anh Thái đón cặp song sinh Bảo Long – Bảo Ngọc chỉ với một lần chuyển phôi.": "After 3 failed attempts, Mrs. Quyên and Mr. Thái welcomed twins Bảo Long and Bảo Ngọc with just one embryo transfer.",
+  "Sảy thai liên tiếp": "Recurrent miscarriage",
+  "3 lần sảy thai đến niềm vui đón con nhờ IVF.": "From 3 miscarriages to the joy of welcoming a child through IVF.",
+  "Tinh trùng dị dạng": "Abnormal sperm morphology",
+  "Tinh trùng dị dạng: những bước chân kiên trì với IVF.": "Abnormal sperm morphology: persistent steps with IVF.",
+  "Lạc nội mạc tử cung": "Endometriosis",
+  "Lạc nội mạc tử cung, hạnh phúc đón con nhờ IVF.": "Endometriosis, the happiness of welcoming a child through IVF.",
+  "Hiếm muộn lâu năm": "Long-term infertility",
+  "10 năm mỏi mòn, Đông Đô IVF Center thắp lại giấc mơ làm mẹ.": "After 10 weary years, Đông Đô IVF Center rekindled the dream of motherhood.",
+  "Xem thêm câu chuyện thành công": "See more success stories",
+  "Tư vấn trực tiếp cùng Giám đốc Chuyên môn": "One-on-one consultation with our Medical Director",
+  "Thăm khám 1-1 cùng BSCKII Tăng Đức Cương, 20+ năm kinh nghiệm trong lĩnh vực Hỗ Trợ Sinh Sản, tìm hướng đi mới trong hành trình tìm con.": "A 1-on-1 visit with Dr. Tăng Đức Cương (Specialist II), 20+ years of experience in assisted reproduction, finding new directions in your journey to conceive.",
+  "“Ông bố nghìn con” đã và đang mang lại niềm hạnh phúc cho hàng vạn gia đình trên khắp Việt Nam.": "“The father of a thousand children” has brought happiness to tens of thousands of families across Vietnam.",
+  "Đã từng làm IVF? Để lại số điện thoại, gửi hồ sơ điều trị cũ cho chuyên gia tư vấn.": "Had IVF before? Leave your phone number and send your previous treatment records for expert advice.",
+  "Gửi hồ sơ": "Send records",
+  "Hỗ trợ sinh sản": "Assisted reproduction",
+  "& Chuyên viên phôi học": "& Embryologists",
+  "Đông Đô IVF Center là nơi hội tụ của nhiều bác sĩ, chuyên gia giàu kinh nghiệm trong lĩnh vực Hỗ trợ sinh sản.": "Đông Đô IVF Center is a gathering place of many doctors and experts with deep experience in assisted reproduction.",
+  "Bác sĩ Hỗ trợ sinh sản": "Fertility doctor",
+  "Giám đốc chuyên môn Bệnh viện Đông Đô": "Medical Director of Đông Đô Hospital",
+  "Giám đốc Đông Đô IVF Center": "Director of Đông Đô IVF Center",
+  "Trưởng khoa Phụ Sản Bệnh viện Đông Đô": "Head of Obstetrics, Đông Đô Hospital",
+  "Bác sĩ Sản phụ khoa – Hỗ trợ sinh sản": "Obstetrician-Gynecologist – Assisted reproduction",
+  "Thạc sĩ Phùng Thị Sơn": "MSc. Phùng Thị Sơn",
+  "Chuyên viên phôi học": "Embryologist",
+  "Trưởng Labo – trái tim IVF Center": "Head of Lab – the heart of the IVF Center",
+  "Tiến sĩ Đỗ Mạnh Hưng": "PhD. Đỗ Mạnh Hưng",
+  "Chuyên gia phôi học": "Embryology expert",
+  "ThS. Đỗ Công Thịnh": "MSc. Đỗ Công Thịnh",
+  "Chuyên gia phôi học – Labo Đông Đô IVF Center": "Embryology expert – Đông Đô IVF Center Lab",
+  "Bác sĩ Hỗ trợ sinh sản – Nam khoa": "Assisted reproduction doctor – Andrology",
+  "Đặt lịch khám với bác sĩ": "Book a visit with a doctor",
+  "Xem chi tiết đội ngũ": "View team details",
+  "Kỹ thuật": "Techniques",
+  "Đông Đô IVF Center chú trọng ứng dụng các công nghệ hỗ trợ sinh sản nhằm tối ưu từng bước trong chu kỳ IVF.": "Đông Đô IVF Center focuses on applying assisted reproductive technologies to optimize every step of the IVF cycle.",
+  "Hỗ trợ tiêm tinh trùng vào bào tương noãn với độ chính xác cao, đặc biệt có ý nghĩa với noãn nhạy cảm hoặc ca điều trị khó.": "Supports injecting sperm into the egg cytoplasm with high precision, especially meaningful for sensitive eggs or difficult cases.",
+  "Vi phẫu trích tinh trùng từ tinh hoàn dưới kính hiển vi phẫu thuật – tia hy vọng cho nam giới vô tinh.": "Microsurgical sperm retrieval from the testis under a surgical microscope – a ray of hope for men with azoospermia.",
+  "Hỗ trợ phôi thoát màng bằng Laser (LAH)": "Laser-assisted embryo hatching (LAH)",
+  "Kỹ thuật Assisted Hatching giúp tăng khả năng bám dính và cơ hội phôi làm tổ.": "Assisted Hatching technique helps increase the chance of embryo attachment and implantation.",
+  "Lọc rửa tinh trùng LensHooke® CA0": "LensHooke® CA0 sperm washing",
+  "Lần đầu tiên có mặt tại Việt Nam, giúp giảm mức độ phân mảnh DNA và sàng lọc tinh trùng chất lượng tốt hơn.": "First available in Vietnam, helping reduce DNA fragmentation and select better-quality sperm.",
+  "Xem toàn bộ kỹ thuật HTSS": "View all ART techniques",
+  "Những câu chuyện đón con yêu": "Success stories of",
+  "Thành Công": "welcoming your baby",
+  "Hàng ngàn thiên thần đã được sinh ra mỗi năm với sự đồng hành của đội ngũ chuyên gia Đông Đô IVF Center!": "Thousands of angels are born each year with the support of the Đông Đô IVF Center expert team!",
+  "Đông Đô IVF Center tiếp đón": "Đông Đô IVF Center welcomes",
+  "khách hàng mỗi năm": "customers every year",
+  "Tiếp đón hơn 25.000 khách hàng mỗi năm – Đông Đô IVF Center là địa chỉ uy tín được bố mẹ lựa chọn": "Welcoming over 25,000 customers each year – Đông Đô IVF Center is a trusted choice for parents",
+  "Video · Kênh YouTube Đông Đô IVF Center": "Video · Đông Đô IVF Center YouTube channel",
+  "[IVF – Trao phép màu]": "[IVF – Delivering miracles]",
+  "Hồi sinh sau những mất mát, đem đến hy vọng mới cùng Đông Đô IVF Center": "Recovering after losses, bringing new hope with Đông Đô IVF Center",
+  "Lạc nội mạc tử cung, hạnh phúc đón con nhờ IVF": "Endometriosis, the happiness of welcoming a child through IVF",
+  "Cặp song sinh của Bố Phong mẹ Quyên": "Twins of Mr. Phong and Mrs. Quyên",
+  "Bé Đinh Ngọc Minh Tú": "Baby Đinh Ngọc Minh Tú",
+  "Bé Bảo Long – Bảo Ngọc": "Babies Bảo Long – Bảo Ngọc",
+  "Xem kênh YouTube": "Watch on YouTube",
+  "Xem tất cả câu chuyện Em bé Đông Đô": "View all Đông Đô baby stories",
+  "Ấn tượng của Đông Đô trên": "Đông Đô in the",
+  "Báo chí, Truyền hình": "Press & TV",
+  "Xem tất cả bài báo": "View all articles",
+  "Chung tay vì một Việt Nam không còn Thalassemia": "Joining hands for a Vietnam free of Thalassemia",
+  "Đọc bài viết": "Read article",
+  "Ngô Thanh Vân mang thai lần đầu ở tuổi U50": "Ngô Thanh Vân pregnant for the first time at nearly 50",
+  "Đông Đô IVF Center lọt “Top 10 Thương hiệu nổi tiếng ASEAN 2025”, khẳng định vị thế y học Việt Nam trên bản đồ quốc tế": "Đông Đô IVF Center named in the “Top 10 Famous Brands ASEAN 2025”, affirming the position of Vietnamese medicine on the international map",
+  "Phát hiện 41.000 trẻ mắc dị tật mỗi năm và ‘lối thoát’ từ sàng lọc gene": "41,000 children born with birth defects each year and the ‘way out’ through genetic screening",
+  "Địa chỉ": "Address",
+  "Tầng 5, số 5 Xã Đàn, Đống Đa, Hà Nội": "5th Floor, 5 Xã Đàn, Đống Đa, Hanoi",
+  "Giờ làm việc": "Working hours",
+  "7h30 – 17h, từ Thứ 2 đến Chủ nhật": "7:30 – 17:00, Monday to Sunday",
+  "(nhánh số 5)": "(branch 5)",
+  "Điện thoại": "Phone",
+  "Tư vấn": "Consultation",
+  "Tổng đài chăm sóc": "Care hotline",
+  "Chính sách khách hàng": "Customer policies",
+  "Điều khoản sử dụng": "Terms of use",
+  "Chính sách bảo mật": "Privacy policy",
+  "Dành cho khách hàng": "For customers",
+  "Hướng dẫn thủ tục": "Procedure guide",
+  "Bản đồ trang web": "Sitemap",
+  "Kết nối với chúng tôi": "Connect with us",
+  "Công ty Cổ phần Bệnh viện Đông Đô": "Đông Đô Hospital Joint Stock Company",
+  "MST: 0104371760": "Tax ID: 0104371760",
+  "Ngày cấp: 12/01/2010": "Issued: 12/01/2010",
+  "Nơi cấp: Sở KH&ĐT Thành phố Hà Nội": "Issued by: Hanoi Department of Planning and Investment",
+  "Các thông tin trên website ivfdongdo.com chỉ dành cho mục đích tham khảo, tra cứu, khuyến nghị Quý khách hàng không tự ý áp dụng.": "The information on ivfdongdo.com is for reference and lookup only; customers are advised not to self-apply it.",
+  "Đông Đô IVF Center – Trang chủ": "Đông Đô IVF Center – Home",
+  "Tìm kiếm": "Search",
+  "Tìm kiếm Kiến thức IVF": "Search IVF knowledge",
+  "Ngôn ngữ: Tiếng Việt": "Language: English",
+  "Mở menu": "Open menu",
+  "Menu chính": "Main menu",
+  "Menu di động": "Mobile menu",
+  "Hình ảnh Đông Đô IVF Center": "Đông Đô IVF Center images",
+  "Bác sĩ Đông Đô IVF Center chúc mừng khách hàng sau thủ thuật": "Doctor at Đông Đô IVF Center congratulating a patient after a procedure",
+  "Hai bé song sinh chào đời tại Đông Đô IVF Center": "Twin babies born at Đông Đô IVF Center",
+  "Nhân viên Đông Đô IVF Center hỗ trợ khách hàng": "Đông Đô IVF Center staff assisting a customer",
+  "Chọn ảnh": "Choose image",
+  "Con số nổi bật": "Key figures",
+  "Lối tắt": "Shortcuts",
+  "Trợ lý y tế Đông Đô IVF Center hỗ trợ khách hàng": "Đông Đô IVF Center medical assistant supporting a customer",
+  "Bác sĩ Đông Đô IVF Center chúc mừng khách hàng": "Doctor at Đông Đô IVF Center congratulating a customer",
+  "Bé Đinh Ngọc Minh Tú chào đời sau 10 năm mong con": "Baby Đinh Ngọc Minh Tú born after 10 years of hoping for a child",
+  "Cặp song sinh Bảo Long – Bảo Ngọc": "Twins Bảo Long – Bảo Ngọc",
+  "Gia đình đón con sau nhiều lần sảy thai": "A family welcoming a child after several miscarriages",
+  "Gia đình đón con dù tinh trùng dị dạng": "A family welcoming a child despite abnormal sperm morphology",
+  "Mẹ bầu từng mắc lạc nội mạc tử cung": "An expectant mother who had endometriosis",
+  "Mẹ bầu sau 10 năm hiếm muộn": "An expectant mother after 10 years of infertility",
+  "BSCKII. Tăng Đức Cương, Giám đốc Đông Đô IVF Center": "Dr. Tăng Đức Cương (Specialist II), Director of Đông Đô IVF Center",
+  "Gửi hồ sơ cũ, nhận tư vấn chuyên gia": "Send previous records, get expert advice",
+  "Nhập số điện thoại": "Enter phone number",
+  "Xem bác sĩ trước": "Previous doctor",
+  "Đội ngũ bác sĩ và chuyên viên phôi học": "Doctors and embryologists",
+  "Xem bác sĩ tiếp theo": "Next doctor",
+  "Chọn nhóm bác sĩ": "Choose doctor group",
+  "Xem kỹ thuật trước": "Previous technique",
+  "Các kỹ thuật hỗ trợ sinh sản": "Assisted reproduction techniques",
+  "Hệ thống vi thao tác thực hiện Piezo ICSI": "Micromanipulation system performing Piezo ICSI",
+  "Kỹ thuật Micro TESE tại Đông Đô IVF Center": "Micro TESE technique at Đông Đô IVF Center",
+  "Hỗ trợ phôi thoát màng bằng Laser": "Laser-assisted embryo hatching",
+  "Phòng Lab lọc rửa tinh trùng LensHooke CA0": "LensHooke CA0 sperm washing lab",
+  "Xem kỹ thuật tiếp theo": "Next technique",
+  "Chọn nhóm kỹ thuật": "Choose technique group",
+  "Xem video: Tiếp đón hơn 25.000 khách hàng mỗi năm": "Watch video: Welcoming over 25,000 customers each year",
+  "Xem video: IVF – Trao phép màu, hồi sinh sau những mất mát": "Watch video: IVF – Delivering miracles, recovering after losses",
+  "Khách hàng chia sẻ hành trình đón con khi bị lạc nội mạc tử cung": "A customer sharing her journey of welcoming a child despite endometriosis",
+  "Cặp song sinh của bố Phong mẹ Quyên": "Twins of Mr. Phong and Mrs. Quyên",
+  "Bé Bảo Long và bé Bảo Ngọc": "Babies Bảo Long and Bảo Ngọc",
+  "Đông Đô IVF Center nhận giải ASEAN Award 2025": "Đông Đô IVF Center receiving the ASEAN Award 2025",
+  "Bản đồ Đông Đô IVF Center": "Map of Đông Đô IVF Center",
+  "Gọi hotline 1900 1965": "Call hotline 1900 1965",
+  "Trang chủ Đông Đô IVF Center": "Home – Đông Đô IVF Center",
+  "Đông Đô IVF Center – Trung tâm Hỗ trợ sinh sản, Bệnh viện Đông Đô. Đội ngũ chuyên gia gần 20 năm kinh nghiệm IVF, phòng Lab chuẩn ISO 6.": "Đông Đô IVF Center – Fertility Center, Đông Đô Hospital. Expert team with nearly 20 years of IVF experience, ISO 6-standard lab.",
+  "2.000+": "2,000+",
+  "25.000+": "25,000+",
+  "25.000": "25,000",
+  "Số điện thoại chưa đúng, vui lòng kiểm tra lại.": "The phone number is not valid, please check it again."
+};
+var RX=[[/^Ảnh (\d+) trên (\d+)$/,'Image $1 of $2'],[/^Nhóm (\d+) trên (\d+)$/,'Group $1 of $2']];
+var ATTRS=['placeholder','aria-label','alt','title'];
+var lang='vi', textOrig=new Map(), attrOrig=new Map(), htmlOrig=new Map(), docOrig=null;
+var html=document.documentElement;
+
+function norm(s){return s.replace(/[\u00a0\s]+/g,' ').trim()}
+function tr(s){
+  var k=norm(s); if(!k) return null;
+  if(Object.prototype.hasOwnProperty.call(EN,k)) return EN[k];
+  for(var i=0;i<RX.length;i++) if(RX[i][0].test(k)) return k.replace(RX[i][0],RX[i][1]);
+  return null;
+}
+function skipEl(el){return !el||/^(SCRIPT|STYLE|NOSCRIPT)$/.test(el.nodeName)||(el.closest&&el.closest('[data-en]'))}
+function applyText(n){
+  if(skipEl(n.parentNode)) return;
+  var v=n.nodeValue, t=tr(v); if(t===null||t===norm(v)) return;
+  var lead=v.match(/^\s*/)[0], trail=v.match(/\s*$/)[0];
+  textOrig.set(n,v); n.nodeValue=(t?lead+t+trail:'');
+}
+function applyAttr(el,a){
+  if(skipEl(el)||!el.hasAttribute(a)) return;
+  var v=el.getAttribute(a), t=tr(v); if(t===null||t===v) return;
+  var o=attrOrig.get(el)||{}; o[a]=v; attrOrig.set(el,o); el.setAttribute(a,t);
+}
+function applyHtml(el){
+  var t=el.getAttribute('data-en'); if(t===null||htmlOrig.has(el)) return;
+  htmlOrig.set(el,el.innerHTML); el.innerHTML=t;
+}
+function apply(root){
+  if(root.nodeType===3){applyText(root);return}
+  if(root.nodeType!==1) return;
+  if(root.hasAttribute&&root.hasAttribute('data-en')) applyHtml(root);
+  root.querySelectorAll('[data-en]').forEach(applyHtml);
+  var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null), n;
+  while((n=w.nextNode())) applyText(n);
+  var list=[root].concat([].slice.call(root.querySelectorAll('[placeholder],[aria-label],[alt],[title]')));
+  list.forEach(function(el){ATTRS.forEach(function(a){applyAttr(el,a)})});
+}
+function applyDoc(){
+  var m=document.querySelector('meta[name="description"]');
+  docOrig={title:document.title,desc:m?m.getAttribute('content'):null};
+  var t=tr(document.title); if(t) document.title=t;
+  if(m){var d=tr(m.getAttribute('content')); if(d) m.setAttribute('content',d)}
+}
+function revert(){
+  textOrig.forEach(function(v,n){n.nodeValue=v}); textOrig.clear();
+  attrOrig.forEach(function(o,el){for(var a in o) el.setAttribute(a,o[a])}); attrOrig.clear();
+  htmlOrig.forEach(function(v,el){el.innerHTML=v}); htmlOrig.clear();
+  if(docOrig){document.title=docOrig.title;var m=document.querySelector('meta[name="description"]');if(m&&docOrig.desc!==null)m.setAttribute('content',docOrig.desc);docOrig=null}
+}
+function ui(){
+  var btn=document.querySelector('.nav-lang-btn');
+  if(btn){
+    var src=document.querySelector('.nav-lang-panel [data-lang="'+lang+'"] .flag');
+    btn.innerHTML=(src?src.outerHTML:'')+'<b>'+lang.toUpperCase()+'</b>';
+    btn.setAttribute('aria-label',lang==='en'?'Language: English':'Ngôn ngữ: Tiếng Việt');
+  }
+  document.querySelectorAll('[data-lang]').forEach(function(b){
+    var on=b.getAttribute('data-lang')===lang;
+    b.classList.toggle('is-on',on); if(on) b.setAttribute('aria-current','true'); else b.removeAttribute('aria-current');
+  });
+}
+function setLang(l,save){
+  if(l!==lang){
+    if(l==='en'){lang='en';apply(document.body);applyDoc()}
+    else{lang='vi';revert()}
+    html.setAttribute('lang',l);
+  }
+  ui();
+  if(save!==false){try{localStorage.setItem('ddivf-lang',l)}catch(e){}}
+}
+new MutationObserver(function(ms){
+  if(lang!=='en') return;
+  ms.forEach(function(m){
+    if(m.type==='childList') m.addedNodes.forEach(function(n){apply(n)});
+    else if(m.type==='characterData') applyText(m.target);
+    else if(m.type==='attributes') applyAttr(m.target,m.attributeName);
+  });
+}).observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:ATTRS});
+
+document.addEventListener('click',function(e){
+  var b=e.target.closest&&e.target.closest('[data-lang]'); if(!b) return;
+  e.preventDefault(); setLang(b.getAttribute('data-lang'));
+  if(document.activeElement&&document.activeElement.blur) document.activeElement.blur();
+});
+window.__t=function(s){var t=lang==='en'?tr(s):null;return t===null?s:t};
+window.setSiteLang=setLang;
+var saved=null; try{saved=localStorage.getItem('ddivf-lang')}catch(e){}
+if(saved==='en') setLang('en',false); else ui();
+})();
