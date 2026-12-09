@@ -1,0 +1,6 @@
+# Nguồn font đầy đủ (chỉ 4 file Averta trong assets/fonts được dùng)
+Font Averta Full/
+# Bản sao lưu file gốc dạng bundle
+index.bundle-backup.html
+# File thử tạm
+_*.html
