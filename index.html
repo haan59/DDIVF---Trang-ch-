@@ -620,6 +620,52 @@ select.input{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3
   .quick-row{padding-left:0;padding-right:0}
   .foot-links:not(.foot-social) li a{white-space:normal}
 }
+/* ---------- Đội ngũ: bác sĩ nổi bật + dải ảnh nhỏ ---------- */
+.team-feature{max-width:1040px;margin:0 auto}
+.tm-card{position:relative;padding:24px;background:#fff;border:1px solid var(--line);border-radius:28px;box-shadow:0 24px 50px -34px rgba(216,30,91,.35)}
+.tm-slides{min-width:0}
+.tm-slide{display:none;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:36px;align-items:center;touch-action:pan-y}
+.tm-slide.is-active{display:grid;animation:tmIn .45s cubic-bezier(.2,.7,.2,1)}
+@keyframes tmIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.tm-slide.is-active{animation:none}}
+.tm-photo img{display:block;width:100%;height:auto;aspect-ratio:3/3.7;object-fit:cover;object-position:50% 12%;border-radius:18px;background:var(--bg-2);box-shadow:0 18px 36px -22px rgba(40,50,114,.5)}
+.tm-info{padding:6px 44px 6px 0;min-width:0}
+.tm-role{display:inline-block;font-size:13.5px;font-weight:700;color:var(--brand);letter-spacing:.01em}
+.tm-info h3{margin-top:6px;font-size:clamp(24px,2.4vw,30px);line-height:1.2;font-weight:800;letter-spacing:-.02em;color:var(--navy)}
+.tm-sub{margin-top:12px;font-size:15px;line-height:1.5;font-weight:700;color:var(--brand)}
+.tm-bio{margin-top:14px;font-size:15.5px;line-height:1.65;color:#434d68}
+.tm-btn{margin-top:22px}
+.section-head.is-center.is-wide{max-width:1080px}
+.lead.lead-wide{font-size:15.5px;max-width:1040px}
+.tm-list{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px;font-size:15.5px;line-height:1.55;color:#434d68}
+.tm-list li{position:relative;padding-left:18px}
+.tm-list li::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--brand)}
+.tm-arrow{position:absolute;z-index:3;top:50%;width:46px;height:46px;margin-top:-23px;border:1px solid var(--line);border-radius:50%;background:rgba(255,255,255,.96);color:var(--navy);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 10px 24px -10px rgba(40,50,114,.35);transition:background .2s,color .2s,transform .2s,border-color .2s}
+.tm-arrow:hover{background:var(--brand);border-color:var(--brand);color:#fff;transform:scale(1.07)}
+.tm-prev{left:-23px}.tm-next{right:-23px}
+.tm-dots{display:flex;justify-content:center;gap:2px;margin:18px 0 6px}
+.tm-dot{width:20px;height:24px;padding:0;border:0;background:none;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.tm-dot::before{content:"";width:8px;height:8px;border-radius:99px;background:#e6b9cb;transition:width .3s cubic-bezier(.2,.7,.2,1),background .3s}
+.tm-dot[aria-current="true"]::before{width:28px;background:var(--brand)}
+.tm-strip{display:flex;gap:12px;overflow-x:auto;scrollbar-width:none;padding:10px 2px 6px;scroll-snap-type:x proximity}
+.tm-strip::-webkit-scrollbar{display:none}
+.tm-strip{cursor:grab;touch-action:pan-x pan-y}
+.tm-strip.dragging{cursor:grabbing;scroll-snap-type:none;scroll-behavior:auto}
+.tm-strip.dragging .tm-thumb{pointer-events:none}
+.tm-thumb img{-webkit-user-drag:none;user-select:none}
+.tm-thumb{flex:0 0 calc((100% - 48px)/5);padding:0;border:2px solid transparent;border-radius:16px;overflow:hidden;background:none;cursor:pointer;scroll-snap-align:start;opacity:.62;transition:opacity .25s,border-color .25s,transform .25s}
+.tm-thumb img{display:block;width:100%;height:auto;aspect-ratio:3/3.7;object-fit:cover;object-position:50% 12%;border-radius:12px}
+.tm-thumb:hover{opacity:1;transform:translateY(-3px)}
+.tm-thumb.on{opacity:1;border-color:var(--brand)}
+@media(max-width:860px){
+  .tm-slide{grid-template-columns:1fr;gap:20px}
+  .tm-photo{max-width:320px;margin:0 auto;width:100%}
+  .tm-info{padding:0 4px}
+  .tm-card{padding:18px}
+  .tm-prev{left:-10px}.tm-next{right:-10px}
+  .tm-arrow{top:140px;margin-top:0;width:40px;height:40px}
+  .tm-thumb{flex-basis:calc((100% - 24px)/3.2)}
+}
 /* ---------- Mobile polish ---------- */
 @media(max-width:720px){
   .link{min-height:44px;display:inline-flex;align-items:center}
@@ -924,71 +970,131 @@ select.input{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3
 <!-- TEAM -->
 <section class="sec" id="doi-ngu" aria-labelledby="team-title">
   <div class="wrap">
-    <div class="section-head is-center rv">
+    <div class="section-head is-center is-wide rv">
       <!-- <p class="kicker">Đội ngũ chuyên gia</p> -->
       <h2 class="h-section" id="team-title" data-en="Fertility &lt;span class=&quot;hl&quot;&gt;Doctors&lt;/span&gt; &amp; Embryologists">Bác sĩ <span class="hl">Hỗ trợ sinh sản</span> &amp; Chuyên viên phôi học</h2>
-      <p class="lead lead-one">Đông Đô IVF Center là nơi hội tụ của nhiều bác sĩ, chuyên gia giàu kinh nghiệm trong lĩnh vực Hỗ trợ sinh sản.</p>
+      <p class="lead lead-wide">Đông Đô IVF Center là nơi hội tụ của nhiều bác sĩ, chuyên gia giàu kinh nghiệm trong lĩnh vực Hỗ trợ sinh sản. Điển hình là BSCKII. Tăng Đức Cương với gần 20 năm chuyên sâu trong lĩnh vực IVF, người đã trực tiếp thực hiện thành công hàng ngàn ca thụ tinh ống nghiệm.</p>
     </div>
-    <div class="team-panel rv">
-    <div class="carousel carousel-5" data-carousel>
-      <div class="car-stage">
-      <button class="car-btn car-prev" type="button" aria-label="Xem bác sĩ trước" disabled><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
-      <div class="car-track" tabindex="0" role="region" aria-roledescription="băng chuyền" aria-label="Đội ngũ bác sĩ và chuyên viên phôi học">
-      <article class="doc">
-        <div class="doc-ph"><img src="assets/img/bs-tang-duc-cuong.jpg" alt="BSCKII. Tăng Đức Cương" loading="lazy" width="324" height="434"></div>
-        <div class="doc-head"><h3>BSCKII. Tăng Đức Cương</h3><span class="tag">Bác sĩ Hỗ trợ sinh sản</span></div>
-        <ul class="doc-list"><li>Giám đốc chuyên môn Bệnh viện Đông Đô</li><li>Giám đốc Đông Đô IVF Center</li></ul>
-      </article>
-      <article class="doc">
-        <div class="doc-ph"><img src="assets/img/bs-ngo-thi-diem.jpg" alt="Ths.Bs Ngô Thị Diễm" loading="lazy" width="324" height="434"></div>
-        <div class="doc-head"><h3>Ths.Bs Ngô Thị Diễm</h3><span class="tag">Bác sĩ Hỗ trợ sinh sản</span></div>
-        <ul class="doc-list"><li>Trưởng khoa Phụ Sản Bệnh viện Đông Đô</li></ul>
-      </article>
-      <article class="doc">
-        <div class="doc-ph"><img src="assets/img/bs-bui-duc-linh.jpg" alt="BSCKII Bùi Đức Linh" loading="lazy" width="324" height="434"></div>
-        <div class="doc-head"><h3>BSCKII Bùi Đức Linh</h3><span class="tag">Bác sĩ Hỗ trợ sinh sản</span></div>
-        <ul class="doc-list"><li>Bác sĩ Sản phụ khoa – Hỗ trợ sinh sản</li></ul>
-      </article>
-      <article class="doc">
-        <div class="doc-ph"><img src="assets/img/ths-phung-thi-son.jpg" alt="Thạc sĩ Phùng Thị Sơn" loading="lazy" width="319" height="427"></div>
-        <div class="doc-head"><h3>Thạc sĩ Phùng Thị Sơn</h3><span class="tag">Chuyên viên phôi học</span></div>
-        <ul class="doc-list"><li>Trưởng Labo – trái tim IVF Center</li></ul>
-      </article>
-      <article class="doc">
-        <div class="doc-ph"><img src="assets/img/ts-do-manh-hung.jpg" alt="Tiến sĩ Đỗ Mạnh Hưng" loading="lazy" width="324" height="434"></div>
-        <div class="doc-head"><h3>Tiến sĩ Đỗ Mạnh Hưng</h3><span class="tag">Chuyên viên phôi học</span></div>
-        <ul class="doc-list"><li>Chuyên gia phôi học</li></ul>
-      </article>
-      <article class="doc">
-        <div class="doc-ph"><img src="assets/img/bs-vu-viet-dung.jpg" alt="Bác sĩ Vũ Việt Dũng" loading="lazy" width="324" height="434"></div>
-        <div class="doc-head"><h3>Bác sĩ Vũ Việt Dũng</h3><span class="tag">Bác sĩ Hỗ trợ sinh sản</span></div>
-        <ul class="doc-list"><li>Bác sĩ Hỗ trợ sinh sản</li></ul>
-      </article>
-      <article class="doc">
-        <div class="doc-ph"><img src="assets/img/bs-luu-quang-tuan-anh.jpg" alt="Bác sĩ Lưu Quang Tuấn Anh" loading="lazy" width="319" height="427"></div>
-        <div class="doc-head"><h3>Bác sĩ Lưu Quang Tuấn Anh</h3><span class="tag">Bác sĩ Hỗ trợ sinh sản</span></div>
-        <ul class="doc-list"><li>Bác sĩ Sản phụ khoa – Hỗ trợ sinh sản</li></ul>
-      </article>
-      <article class="doc">
-        <div class="doc-ph"><img src="assets/img/ths-do-cong-thinh.jpg" alt="ThS. Đỗ Công Thịnh" loading="lazy" width="324" height="434"></div>
-        <div class="doc-head"><h3>ThS. Đỗ Công Thịnh</h3><span class="tag">Chuyên viên phôi học</span></div>
-        <ul class="doc-list"><li>Chuyên gia phôi học – Labo Đông Đô IVF Center</li></ul>
-      </article>
-      <article class="doc">
-        <div class="doc-ph"><img src="assets/img/bs-tran-van-phong.jpg" alt="Bác sĩ Trần Văn Phong" loading="lazy" width="319" height="427"></div>
-        <div class="doc-head"><h3>Bác sĩ Trần Văn Phong</h3><span class="tag">Bác sĩ Hỗ trợ sinh sản</span></div>
-        <ul class="doc-list"><li>Bác sĩ Sản phụ khoa – Hỗ trợ sinh sản</li></ul>
-      </article>
-      <article class="doc">
-        <div class="doc-ph"><img src="assets/img/bs-hoang-tien-quyen.jpg" alt="Bác sĩ Hoàng Tiến Quyền" loading="lazy" width="319" height="427"></div>
-        <div class="doc-head"><h3>Bác sĩ Hoàng Tiến Quyền</h3><span class="tag">Bác sĩ Hỗ trợ sinh sản</span></div>
-        <ul class="doc-list"><li>Bác sĩ Hỗ trợ sinh sản – Nam khoa</li></ul>
-      </article>
+    <div class="team-feature rv" data-team>
+      <div class="tm-card">
+        <button class="tm-arrow tm-prev" type="button" aria-label="Xem bác sĩ trước"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+        <div class="tm-slides" role="group" aria-label="Đội ngũ bác sĩ và chuyên viên phôi học">
+        <article class="tm-slide is-active" aria-roledescription="slide">
+          <div class="tm-photo"><img src="assets/img/bs-tang-duc-cuong.jpg" alt="BSCKII. Tăng Đức Cương" width="324" height="434"></div>
+          <div class="tm-info">
+            <span class="tm-role">Bác sĩ Chuyên khoa II</span>
+            <h3>BSCKII. Tăng Đức Cương</h3>
+            <p class="tm-sub">Bác sĩ Hỗ trợ sinh sản; Giám đốc chuyên môn Bệnh viện Đông Đô, Giám đốc Đông Đô IVF Center - Bệnh viện Đông Đô</p>
+            <p class="tm-bio">Bác sĩ Tăng Đức Cương – “Ông bố” của nhiều thế hệ tương lai khỏe mạnh. Gần 20 năm làm việc và không ngừng đóng góp cho lĩnh vực hỗ trợ, chăm sóc sức khỏe sinh sản, bác sĩ Tăng Đức Cương đã và đang mang lại niềm hạnh phúc cho hàng vạn gia đình trên khắp Việt Nam. Nhiều ông bố bà mẹ đến từ các quốc gia khác như Mỹ, Đức, Ba Lan, Dubai, Nhật Bản, Hàn Quốc, Trung Quốc, Ấn Độ… cũng tin tưởng và trao trọng trách vun đắp thế hệ tương lai của mình cho “Ông bố nghìn con”.</p>
+            <a class="btn btn-primary tm-btn" href="https://ivfdongdo.com/">Xem chi tiết</a>
+          </div>
+        </article>
+        <article class="tm-slide" aria-roledescription="slide">
+          <div class="tm-photo"><img src="assets/img/bs-ngo-thi-diem.jpg" alt="Ths.Bs Ngô Thị Diễm" width="324" height="434" loading="lazy"></div>
+          <div class="tm-info">
+            <span class="tm-role">Thạc sĩ, Bác sĩ</span>
+            <h3>Ths.Bs Ngô Thị Diễm</h3>
+            <p class="tm-sub">Trưởng khoa Phụ Sản Bệnh viện Đông Đô</p>
+            <p class="tm-bio">Thạc sĩ, Bác sĩ Ngô Thị Diễm hiện đang đảm nhiệm vị trí Trưởng khoa Hỗ trợ sinh sản, Bác sĩ Sản Phụ khoa tại Đông Đô IVF Center – Bệnh viện Đông Đô. Với hơn 15 năm kinh nghiệm trong lĩnh vực Sản Phụ khoa và Hỗ trợ sinh sản, bác sĩ đã đồng hành cùng nhiều cặp vợ chồng trên hành trình điều trị vô sinh, hiếm muộn và hiện thực hóa ước mơ làm cha mẹ.</p>
+            <a class="btn btn-primary tm-btn" href="https://ivfdongdo.com/">Xem chi tiết</a>
+          </div>
+        </article>
+        <article class="tm-slide" aria-roledescription="slide">
+          <div class="tm-photo"><img src="assets/img/bs-bui-duc-linh.jpg" alt="BSCKII Bùi Đức Linh" width="324" height="434" loading="lazy"></div>
+          <div class="tm-info">
+            <span class="tm-role">Bác sĩ Chuyên khoa II</span>
+            <h3>BSCKII Bùi Đức Linh</h3>
+            <p class="tm-sub">Bác sĩ Sản phụ khoa – Hỗ trợ sinh sản</p>
+            <p class="tm-bio">Bác sĩ Chuyên khoa II Bùi Đức Linh có hơn 10 năm kinh nghiệm trong lĩnh vực Sản phụ khoa - Hỗ trợ sinh sản, là người đồng hành từ việc tư vấn, chăm sóc sức khỏe sinh sản đến việc chăm sóc thai kỳ cho các mẹ bầu, đặc biệt mát tay trong việc mổ đẻ, được nhiều mẹ bầu tin tưởng, gửi gắm khoảnh khắc đón con yêu chào đời. Bác sĩ Linh đã thực hiện 1000+ ca khâu cổ tử cung dự phòng sinh non.</p>
+            <a class="btn btn-primary tm-btn" href="https://ivfdongdo.com/">Xem chi tiết</a>
+          </div>
+        </article>
+        <article class="tm-slide" aria-roledescription="slide">
+          <div class="tm-photo"><img src="assets/img/ths-phung-thi-son.jpg" alt="Thạc sĩ Phùng Thị Sơn" width="324" height="434" loading="lazy"></div>
+          <div class="tm-info">
+            <span class="tm-role">Thạc sĩ</span>
+            <h3>Thạc sĩ Phùng Thị Sơn</h3>
+            <p class="tm-sub">Trưởng Labo – trái tim IVF Center</p>
+            <p class="tm-bio">Thạc sĩ Phùng Thị Sơn hiện là Trưởng Labo tại Đông Đô IVF Center, với hơn 10 năm kinh nghiệm trong lĩnh vực Phôi học lâm sàng và Hỗ trợ sinh sản. Sở hữu nền tảng chuyên môn vững chắc cùng kinh nghiệm đào tạo chuyên sâu tại Cộng hòa Séc, chị trực tiếp dẫn dắt đội ngũ Labo trong công tác nuôi cấy, chăm sóc phôi, góp phần nâng cao chất lượng điều trị IVF.</p>
+            <a class="btn btn-primary tm-btn" href="https://ivfdongdo.com/">Xem chi tiết</a>
+          </div>
+        </article>
+        <article class="tm-slide" aria-roledescription="slide">
+          <div class="tm-photo"><img src="assets/img/ts-do-manh-hung.jpg" alt="Tiến sĩ Đỗ Mạnh Hưng" width="324" height="434" loading="lazy"></div>
+          <div class="tm-info">
+            <span class="tm-role">Tiến sĩ</span>
+            <h3>Tiến sĩ Đỗ Mạnh Hưng</h3>
+            <p class="tm-sub">Chuyên gia phôi học</p>
+            <p class="tm-bio">Tiến sĩ Đỗ Mạnh Hưng có gần 15 năm kinh nghiệm trong lĩnh vực Phôi học lâm sàng và Hỗ trợ sinh sản. Sở hữu nền tảng học thuật chuyên sâu với bằng Tiến sĩ Y sinh phân tử tại Đại học Quốc gia Chonnam (Hàn Quốc), cùng kinh nghiệm nghiên cứu và đào tạo quốc tế, Tiến sĩ đã tham gia phát triển, ứng dụng các kỹ thuật tiên tiến trong đông - rã phôi, góp phần nâng cao hiệu quả điều trị IVF.</p>
+            <a class="btn btn-primary tm-btn" href="https://ivfdongdo.com/">Xem chi tiết</a>
+          </div>
+        </article>
+        <article class="tm-slide" aria-roledescription="slide">
+          <div class="tm-photo"><img src="assets/img/bs-vu-viet-dung.jpg" alt="Bác sĩ Vũ Việt Dũng" width="324" height="434" loading="lazy"></div>
+          <div class="tm-info">
+            <span class="tm-role">Bác sĩ</span>
+            <h3>Bác sĩ Vũ Việt Dũng</h3>
+            <p class="tm-sub">Bác sĩ Hỗ trợ sinh sản</p>
+            <p class="tm-bio">Bác sĩ Vũ Việt Dũng hiện là Bác sĩ Hỗ trợ sinh sản tại Đông Đô IVF Center - Bệnh viện Đông Đô</p>
+            <a class="btn btn-primary tm-btn" href="https://ivfdongdo.com/">Xem chi tiết</a>
+          </div>
+        </article>
+        <article class="tm-slide" aria-roledescription="slide">
+          <div class="tm-photo"><img src="assets/img/bs-luu-quang-tuan-anh.jpg" alt="Bác sĩ Lưu Quang Tuấn Anh" width="324" height="434" loading="lazy"></div>
+          <div class="tm-info">
+            <span class="tm-role">Bác sĩ</span>
+            <h3>Bác sĩ Lưu Quang Tuấn Anh</h3>
+            <p class="tm-sub">Bác sĩ Sản phụ khoa – Hỗ trợ sinh sản</p>
+            <p class="tm-bio">Bác sĩ Lưu Quang Tuấn Anh có nền tảng đào tạo chuyên môn trong lĩnh vực Y khoa và Sản phụ khoa, với quá trình học tập, đào tạo chuyên sâu tại Trường Đại học Y Dược Hải Phòng và Bệnh viện Phụ sản Trung ương.</p>
+            <a class="btn btn-primary tm-btn" href="https://ivfdongdo.com/">Xem chi tiết</a>
+          </div>
+        </article>
+        <article class="tm-slide" aria-roledescription="slide">
+          <div class="tm-photo"><img src="assets/img/ths-do-cong-thinh.jpg" alt="ThS. Đỗ Công Thịnh" width="324" height="434" loading="lazy"></div>
+          <div class="tm-info">
+            <span class="tm-role">Thạc sĩ</span>
+            <h3>ThS. Đỗ Công Thịnh</h3>
+            <p class="tm-sub">Chuyên gia phôi học – Labo Đông Đô IVF Center</p>
+            <p class="tm-bio">ThS. Đỗ Công Thịnh có kinh nghiệm nhiều năm tham gia điều trị và thực hiện thụ tinh trong ống nghiệm thành công cho nhiều cặp vợ chồng hiếm muộn</p>
+            <a class="btn btn-primary tm-btn" href="https://ivfdongdo.com/">Xem chi tiết</a>
+          </div>
+        </article>
+        <article class="tm-slide" aria-roledescription="slide">
+          <div class="tm-photo"><img src="assets/img/bs-tran-van-phong.jpg" alt="Bác sĩ Trần Văn Phong" width="324" height="434" loading="lazy"></div>
+          <div class="tm-info">
+            <span class="tm-role">Bác sĩ</span>
+            <h3>Bác sĩ Trần Văn Phong</h3>
+            <p class="tm-sub">Bác sĩ Sản phụ khoa – Hỗ trợ sinh sản</p>
+            <p class="tm-bio">Bác sĩ Trần Văn Phong hiện là Bác sĩ Sản phụ khoa - Hỗ trợ sinh sản tại Đông Đô IVF Center, Bệnh viện Đông Đô</p>
+            <a class="btn btn-primary tm-btn" href="https://ivfdongdo.com/">Xem chi tiết</a>
+          </div>
+        </article>
+        <article class="tm-slide" aria-roledescription="slide">
+          <div class="tm-photo"><img src="assets/img/bs-hoang-tien-quyen.jpg" alt="Bác sĩ Hoàng Tiến Quyền" width="324" height="434" loading="lazy"></div>
+          <div class="tm-info">
+            <span class="tm-role">Bác sĩ</span>
+            <h3>Bác sĩ Hoàng Tiến Quyền</h3>
+            <p class="tm-sub">Bác sĩ Hỗ trợ sinh sản – Nam khoa</p>
+            <p class="tm-bio">Thăm khám nam khoa cùng bác sĩ Hoàng Tiến Quyền – Bác sĩ Hỗ trợ sinh sản – Nam khoa tại Đông Đô IVF Center. Thế mạnh chuyên môn: thăm khám & điều trị Hỗ trợ sinh sản – Nam khoa chuyên sâu, các rối loạn hoạt động tình dục như rối loạn cương dương…</p>
+            <a class="btn btn-primary tm-btn" href="https://ivfdongdo.com/">Xem chi tiết</a>
+          </div>
+        </article>
+        </div>
+        <button class="tm-arrow tm-next" type="button" aria-label="Xem bác sĩ tiếp theo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
       </div>
-      <button class="car-btn car-next" type="button" aria-label="Xem bác sĩ tiếp theo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+      <div class="tm-dots" role="group" aria-label="Chọn bác sĩ"></div>
+      <div class="tm-strip" role="group" aria-label="Danh sách bác sĩ">
+        <button class="tm-thumb" type="button"><img src="assets/img/bs-tang-duc-cuong.jpg" alt="BSCKII. Tăng Đức Cương" loading="lazy" width="324" height="434"></button>
+        <button class="tm-thumb" type="button"><img src="assets/img/bs-ngo-thi-diem.jpg" alt="Ths.Bs Ngô Thị Diễm" loading="lazy" width="324" height="434"></button>
+        <button class="tm-thumb" type="button"><img src="assets/img/bs-bui-duc-linh.jpg" alt="BSCKII Bùi Đức Linh" loading="lazy" width="324" height="434"></button>
+        <button class="tm-thumb" type="button"><img src="assets/img/ths-phung-thi-son.jpg" alt="Thạc sĩ Phùng Thị Sơn" loading="lazy" width="324" height="434"></button>
+        <button class="tm-thumb" type="button"><img src="assets/img/ts-do-manh-hung.jpg" alt="Tiến sĩ Đỗ Mạnh Hưng" loading="lazy" width="324" height="434"></button>
+        <button class="tm-thumb" type="button"><img src="assets/img/bs-vu-viet-dung.jpg" alt="Bác sĩ Vũ Việt Dũng" loading="lazy" width="324" height="434"></button>
+        <button class="tm-thumb" type="button"><img src="assets/img/bs-luu-quang-tuan-anh.jpg" alt="Bác sĩ Lưu Quang Tuấn Anh" loading="lazy" width="324" height="434"></button>
+        <button class="tm-thumb" type="button"><img src="assets/img/ths-do-cong-thinh.jpg" alt="ThS. Đỗ Công Thịnh" loading="lazy" width="324" height="434"></button>
+        <button class="tm-thumb" type="button"><img src="assets/img/bs-tran-van-phong.jpg" alt="Bác sĩ Trần Văn Phong" loading="lazy" width="324" height="434"></button>
+        <button class="tm-thumb" type="button"><img src="assets/img/bs-hoang-tien-quyen.jpg" alt="Bác sĩ Hoàng Tiến Quyền" loading="lazy" width="324" height="434"></button>
       </div>
-      <div class="car-dots" role="group" aria-label="Chọn nhóm bác sĩ"></div>
-    </div>
     </div>
     <div class="section-foot is-center rv">
       <a class="btn btn-primary cta-pulse" href="#dat-lich">Đặt lịch khám với bác sĩ</a>
@@ -1212,6 +1318,36 @@ select.input{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3
     fig.addEventListener('mouseenter',function(){hold(true)}); fig.addEventListener('mouseleave',function(){hold(false)});
     fig.addEventListener('focusin',function(){hold(true)}); fig.addEventListener('focusout',function(){hold(false)});
     show(0);
+  })();
+
+  /* ----- Đội ngũ: bác sĩ nổi bật, ảnh nhỏ, mũi tên, chấm, vuốt ----- */
+  (function(){
+    var box=document.querySelector('[data-team]'); if(!box) return;
+    var slides=[].slice.call(box.querySelectorAll('.tm-slide')), thumbs=[].slice.call(box.querySelectorAll('.tm-thumb')), dotsBox=box.querySelector('.tm-dots'), strip=box.querySelector('.tm-strip'), cur=0, dots=[], n=slides.length;
+    slides.forEach(function(_,i){var b=document.createElement('button'); b.type='button'; b.className='tm-dot'; b.setAttribute('aria-label',(i+1)+' / '+n); b.addEventListener('click',function(){show(i,true)}); dotsBox.appendChild(b); dots.push(b)});
+    thumbs.forEach(function(t,i){t.addEventListener('click',function(){show(i,true)})});
+    function show(i,user){
+      cur=(i+n)%n;
+      slides.forEach(function(s,k){s.classList.toggle('is-active',k===cur); s.setAttribute('aria-hidden',k===cur?'false':'true')});
+      thumbs.forEach(function(t,k){t.classList.toggle('on',k===cur); if(k===cur) t.setAttribute('aria-current','true'); else t.removeAttribute('aria-current')});
+      dots.forEach(function(d,k){if(k===cur) d.setAttribute('aria-current','true'); else d.removeAttribute('aria-current')});
+      if(user&&strip){var t=thumbs[cur]; strip.scrollTo({left:t.offsetLeft-(strip.clientWidth-t.offsetWidth)/2,behavior:'smooth'})}
+    }
+    box.querySelector('.tm-prev').addEventListener('click',function(){show(cur-1,true)});
+    box.querySelector('.tm-next').addEventListener('click',function(){show(cur+1,true)});
+    box.addEventListener('keydown',function(e){if(e.key==='ArrowLeft'){show(cur-1,true)}else if(e.key==='ArrowRight'){show(cur+1,true)}});
+    var sx=null,sy=0,wrap=box.querySelector('.tm-slides');
+    wrap.addEventListener('touchstart',function(e){sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+    wrap.addEventListener('touchend',function(e){if(sx===null)return;var dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;sx=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5)show(cur+(dx<0?1:-1),true)},{passive:true});
+    if(strip){
+      var dn=false,sx0=0,sl0=0,moved=false;
+      strip.addEventListener('pointerdown',function(e){if(e.pointerType==='touch'||e.button!==0)return;dn=true;moved=false;sx0=e.clientX;sl0=strip.scrollLeft});
+      window.addEventListener('pointermove',function(e){if(!dn)return;var dx=e.clientX-sx0;if(!moved&&Math.abs(dx)>4){moved=true;strip.classList.add('dragging')}if(moved)strip.scrollLeft=sl0-dx});
+      window.addEventListener('pointerup',function(){if(!dn)return;dn=false;strip.classList.remove('dragging')});
+      strip.addEventListener('click',function(e){if(moved){e.stopPropagation();e.preventDefault();moved=false}},true);
+      strip.addEventListener('dragstart',function(e){e.preventDefault()});
+    }
+    show(0,false);
   })();
 
   /* ----- Băng chuyền: mũi tên, vuốt, kéo chuột, phím mũi tên ----- */
@@ -1454,7 +1590,7 @@ select.input{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3
   group('.person',{y:32},{s:.06,d:.7});
   group('.carousel:not(.carousel-5)',{y:40});
   group('.cases-grid .tech-card',{y:30},{s:.08,d:.7});
-  group('.team-panel',{y:36});
+  group('.team-feature',{y:36});
   group('.tech-stat',{y:20});
   group('.quick-item',{y:22},{s:.06});
   group('.video',{y:36},{s:.12});
