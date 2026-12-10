@@ -4,6 +4,23 @@
 (function(){
 'use strict';
 var EN={
+  "Tổng đài làm cha mẹ": "Parenthood hotline",
+  "Hệ thống công nghệ hỗ trợ sinh sản (Time-lapse AI; PiezoICSI; LAH; LensHooke®...) giúp tối ưu khả năng thụ tinh, cải thiện chất lượng phôi": "A system of assisted reproduction technologies (Time-lapse AI; PiezoICSI; LAH; LensHooke®...) that optimizes fertilization potential and improves embryo quality",
+  "Phác đồ điều trị cá thể hoá giúp xử lý các ca hiếm muộn lâu năm, AMH thấp, lớn tuổi, tinh trùng ít - kém hoặc từng thất bại nhiều lần.": "Personalized treatment protocols that help handle long-standing infertility, low AMH, advanced age, low or poor-quality sperm, and cases with multiple previous failures.",
+  "Kỳ tích 17 năm, 9 lần IVF thất bại tại Đức vì vô sinh không rõ nguyên nhân": "A miracle after 17 years: 9 failed IVF attempts in Germany due to unexplained infertility",
+  "Đội ngũ chuyên môn": "Medical team",
+  "Với sự dẫn dắt chuyên môn của BSCKII Tăng Đức Cương đội ngũ bác sĩ hỗ trợ sinh sản và chuyên viên phôi học giàu kinh nghiệm phối hợp chặt chẽ tối ưu cơ hội đón con yêu.": "Guided by Dr. Tăng Đức Cương (Specialist II), our team of assisted reproduction doctors and experienced embryologists work closely together to maximize your chance of welcoming your baby.",
+  "Thế mạnh chuyên môn": "Our expertise",
+  "Điều trị các": "Treating",
+  "Toàn Diện": "with comprehensive care",
+  "Điều hành và dẫn dắt trực tiếp bởi BSCKII Tăng Đức Cương - Giám Đốc chuyên môn, người đã thực hiện thành công hàng nghìn ca IVF.": "Directly led and managed by Dr. Tăng Đức Cương (Specialist II) – Medical Director, who has successfully performed thousands of IVF cases.",
+  "Phòng thí nghiệm được kiểm soát nghiêm ngặt về nhiệt độ - độ ẩm - chất lượng không khí nhằm tạo môi trường tối ưu để nuôi cấy phôi.": "A laboratory with strictly controlled temperature, humidity and air quality, creating the optimal environment for embryo culture.",
+  "Phác đồ điều trị cá thể hoá": "Personalized treatment protocols",
+  "Cải thiện chất lượng trứng và tinh trùng, tối ưu hiệu quả tạo phôi và chuyển phôi.": "Improving egg and sperm quality and optimizing the effectiveness of embryo creation and transfer.",
+  "Tìm nguyên nhân thất bại IVF": "Finding the cause of IVF failure",
+  "Đánh giá đa chuyên khoa; toàn diện từ phôi, niêm mạc tử cung đến miễn dịch - nội tiết; Khắc phục gốc rễ vấn đề.": "Multidisciplinary evaluation covering everything from embryos and the uterine lining to immunology and endocrinology, addressing the root of the problem.",
+  "Tận tâm & minh bạch chi phí": "Dedicated care & transparent costs",
+  "Quy trình khép kín - thủ tục nhanh gọn - hỗ trợ sát sao; Công khai chi phí rõ ràng.": "A closed-loop process, quick procedures and close support, with clear and open pricing.",
   "8 năm mong con, 2 lần IVF và 4 lần IUI thất bại tại Nhật Bản": "8 years trying for a baby, with 2 failed IVF and 4 failed IUI attempts in Japan",
   "17 năm mong con, 9 lần IVF thất bại tại Đức vì vô sinh không rõ nguyên nhân": "17 years trying for a baby, 9 failed IVF attempts in Germany due to unexplained infertility",
   "Phép màu IVF sau 2 năm vì tắc vòi trứng và tinh trùng yếu": "An IVF miracle after 2 years of blocked fallopian tubes and weak sperm",
