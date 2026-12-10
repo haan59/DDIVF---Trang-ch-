@@ -4,6 +4,7 @@
 (function(){
 'use strict';
 var EN={
+  "Công nghệ hỗ trợ sinh sản": "Assisted reproduction technology",
   "Tổng đài làm cha mẹ": "Parenthood hotline",
   "Hệ thống công nghệ hỗ trợ sinh sản (Time-lapse AI; PiezoICSI; LAH; LensHooke®...) giúp tối ưu khả năng thụ tinh, cải thiện chất lượng phôi": "A system of assisted reproduction technologies (Time-lapse AI; PiezoICSI; LAH; LensHooke®...) that optimizes fertilization potential and improves embryo quality",
   "Phác đồ điều trị cá thể hoá giúp xử lý các ca hiếm muộn lâu năm, AMH thấp, lớn tuổi, tinh trùng ít - kém hoặc từng thất bại nhiều lần.": "Personalized treatment protocols that help handle long-standing infertility, low AMH, advanced age, low or poor-quality sperm, and cases with multiple previous failures.",
