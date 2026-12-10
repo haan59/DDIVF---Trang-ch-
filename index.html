@@ -26,6 +26,7 @@ html{overscroll-behavior:none;scroll-behavior:smooth;scroll-padding-top:64px;-we
 body{overscroll-behavior:none;margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
 h1,h2,h3,h4,p,ul,figure{margin:0;padding:0}
 h1,h2,h3,h4{color:var(--navy);text-wrap:balance}
+h3,h4{text-wrap:wrap}
 p,li,.lead{text-wrap:pretty}
 ul{list-style:none}
 img{display:block;max-width:100%}
@@ -693,7 +694,11 @@ select.input{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3
 .case-fig b{position:relative;z-index:1;font-size:84px;line-height:1;font-weight:800;letter-spacing:-.04em;background-image:linear-gradient(95deg,#ff3d86 0%,#e5236a 45%,#b5154f 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:var(--brand)}
 .case-fig span{position:relative;z-index:1;font-size:18px;font-weight:700;color:var(--navy)}
 .case-fig i{position:absolute;z-index:1;left:14px;top:14px;padding:4px 12px;border-radius:980px;background:rgba(255,255,255,.94);color:var(--navy);font-style:normal;font-size:13px;font-weight:600}
-.case-card h3{font-size:19px;line-height:1.35;text-wrap:balance}
+.case-card{position:relative;cursor:pointer}
+.case-card .link::before{content:"";position:absolute;inset:0;z-index:2}
+.case-card:hover h3{color:var(--brand)}
+.case-card .link:focus-visible::before{outline:2px solid var(--brand);outline-offset:-2px;border-radius:var(--r-lg)}
+.case-card h3{font-size:19px;line-height:1.35;text-wrap:wrap}
 @media(max-width:620px){
   .cases-grid .tech-card .case-fig{width:116px;aspect-ratio:auto;flex:none;align-self:stretch;padding:0}
   .case-fig b{font-size:44px}
@@ -950,11 +955,11 @@ select.input{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3
     <div class="cases-grid">
       <article class="tech-card case-card rv">
         <img src="assets\img\ivf và iui thất bại tại Nhật.png" alt="Gia đình đón con sau 2 lần IVF và 4 lần IUI thất bại tại Nhật Bản" loading="lazy" width="812" height="540">
-        <div><h3>2 lần IVF, 4 lần IUI thất bại tại Nhật Bản</h3><a class="link" href="https://ivfdongdo.com/trai-ngot-ivf-sau-8-nam-gian-nan-noi-xu-nguoi/">Đọc câu chuyện</a></div>
+        <div><h3>8 năm mong con, 2 lần IVF và 4 lần IUI thất bại tại Nhật Bản</h3><a class="link" href="https://ivfdongdo.com/trai-ngot-ivf-sau-8-nam-gian-nan-noi-xu-nguoi/">Đọc câu chuyện</a></div>
       </article>
       <article class="tech-card case-card rv">
         <img src="assets/img/17%20năm%20tại%20Đức.png" alt="Gia đình đón con sau 17 năm mong con và 9 lần IVF thất bại tại Đức" loading="lazy" width="812" height="540">
-        <div><h3>17 năm mong con, 9 lần IVF thất bại tại Đức</h3><a class="link" href="https://ivfdongdo.com/ivf-9-lan-that-bai-o-duc-don-trai-ngot-tai-viet-nam/">Đọc câu chuyện</a></div>
+        <div><h3>17 năm mong con, 9 lần IVF thất bại tại Đức vì vô sinh không rõ nguyên nhân </h3><a class="link" href="https://ivfdongdo.com/ivf-9-lan-that-bai-o-duc-don-trai-ngot-tai-viet-nam/">Đọc câu chuyện</a></div>
       </article>
       <article class="tech-card case-card rv">
         <img src="assets/img/7%20năm%20không%20rõ%20nguyên%20nhân.png" alt="Gia đình đón con sau 7 năm vô sinh không rõ nguyên nhân" loading="lazy" width="812" height="540">
@@ -966,11 +971,11 @@ select.input{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3
       </article>
       <article class="tech-card case-card rv">
         <img src="assets/img/Tắc%20vòi%20trứng,%20tinh%20trùng%20yếu%20và%20có%20độ%20phân%20mảnh%20ADN%20cao.png" alt="Gia đình đón con sau IVF vì tắc vòi trứng, tinh trùng yếu và độ phân mảnh ADN cao" loading="lazy" width="812" height="540">
-        <div><h3>Phép màu IVF sau 2 năm vì tắc vòi trứng</h3><a class="link" href="https://ivfdongdo.com/em-be-dong-do/phep-mau-ivf-sau-2-nam-vi-tac-voi-trung/">Đọc câu chuyện</a></div>
+        <div><h3>Phép màu IVF sau 2 năm vì tắc vòi trứng và tinh trùng yếu</h3><a class="link" href="https://ivfdongdo.com/em-be-dong-do/phep-mau-ivf-sau-2-nam-vi-tac-voi-trung/">Đọc câu chuyện</a></div>
       </article>
       <article class="tech-card case-card rv">
         <img src="assets/img/6%20năm%20tắc%202%20vòi%20trứng.png" alt="Gia đình đón con sau 6 năm hiếm muộn vì tắc hai vòi trứng" loading="lazy" width="812" height="540">
-        <div><h3>Hiếm muộn 6 năm và hai lần mang thai kỳ diệu</h3><a class="link" href="https://ivfdongdo.com/em-be-dong-do/hiem-muon-6-nam-va-hai-lan-mang-thai-ky-dieu/">Đọc câu chuyện</a></div>
+        <div><h3>Hiếm muộn 6 năm - tắc hai vòi trứng và hai lần mang thai kỳ diệu</h3><a class="link" href="https://ivfdongdo.com/em-be-dong-do/hiem-muon-6-nam-va-hai-lan-mang-thai-ky-dieu/">Đọc câu chuyện</a></div>
       </article>
     </div>
     <div class="section-foot is-center rv">
@@ -1320,10 +1325,33 @@ select.input{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3
     document.querySelectorAll(sel).forEach(function(el){
       var w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,null),last=null,n;
       while((n=w.nextNode())){ n.nodeValue=n.nodeValue.replace(/Đông Đô/g,'Đông\u00A0Đô').replace(/IVF Center/g,'IVF\u00A0Center'); if(n.nodeValue.trim()) last=n; }
-      if(!last) return;
+      if(!last||el.tagName==='H3') return;
       var v=last.nodeValue.replace(/\s+$/,''), tail=last.nodeValue.slice(v.length), i=v.lastIndexOf(' ');
       if(i>0&&v.split(' ').length>=3) last.nodeValue=v.slice(0,i)+'\u00A0'+v.slice(i+1)+tail;
     });
+  })();
+  /* đồng đều chiều cao tiêu đề trong cùng hàng để phần mô tả bên dưới thẳng hàng */
+  (function(){
+    function eq(){
+      var groups=[];
+      var sc=document.querySelector('.str-cards'); if(sc) groups.push([].slice.call(sc.querySelectorAll('.str-card')));
+      document.querySelectorAll('[data-carousel]').forEach(function(c){groups.push([].slice.call(c.querySelectorAll('.tech-card')))});
+      groups.forEach(function(cards){
+        var hs=cards.map(function(c){return c.querySelector('h3')}).filter(Boolean);
+        hs.forEach(function(h){h.style.minHeight=''});
+        var rows={};
+        cards.forEach(function(c){var h=c.querySelector('h3'); if(!h) return; var k=c.offsetTop; (rows[k]=rows[k]||[]).push(h)});
+        Object.keys(rows).forEach(function(k){
+          var m=0; rows[k].forEach(function(h){m=Math.max(m,h.offsetHeight)});
+          rows[k].forEach(function(h){h.style.minHeight=m+'px'});
+        });
+      });
+    }
+    var t; function later(){clearTimeout(t); t=setTimeout(eq,80)}
+    window.addEventListener('resize',later); window.addEventListener('load',eq);
+    if(document.fonts&&document.fonts.ready) document.fonts.ready.then(eq);
+    document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('[data-lang]')) setTimeout(eq,120)});
+    eq();
   })();
   var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var canAnim=!reduce&&window.gsap&&window.ScrollTrigger;

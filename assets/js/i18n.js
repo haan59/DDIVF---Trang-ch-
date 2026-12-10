@@ -4,6 +4,10 @@
 (function(){
 'use strict';
 var EN={
+  "8 năm mong con, 2 lần IVF và 4 lần IUI thất bại tại Nhật Bản": "8 years trying for a baby, with 2 failed IVF and 4 failed IUI attempts in Japan",
+  "17 năm mong con, 9 lần IVF thất bại tại Đức vì vô sinh không rõ nguyên nhân": "17 years trying for a baby, 9 failed IVF attempts in Germany due to unexplained infertility",
+  "Phép màu IVF sau 2 năm vì tắc vòi trứng và tinh trùng yếu": "An IVF miracle after 2 years of blocked fallopian tubes and weak sperm",
+  "Hiếm muộn 6 năm - tắc hai vòi trứng và hai lần mang thai kỳ diệu": "6 years of infertility - two blocked fallopian tubes and two miraculous pregnancies",
   "Giám đốc Đông Đô IVF Center - \"Ông Bố nghìn con\".": "Director of Đông Đô IVF Center - the \"Father of a thousand children\".",
   "Đào tạo Hỗ trợ sinh sản Chuyên sâu - Bệnh viện DREUX - Cộng hoà Pháp.": "Advanced assisted reproduction training - DREUX Hospital, French Republic.",
   "Chứng chỉ Xét nghiệm Di Truyền trong Sàng lọc trước sinh và sơ sinh.": "Certificate in genetic testing for prenatal and newborn screening.",
