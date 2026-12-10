@@ -325,7 +325,7 @@ select.input{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3
 .dark{background:var(--brand);color:#fff}
 .dark h2{color:#fff}
 .consult-grid{display:grid;gap:48px;align-items:center}
-.consult-photo img{width:100%;max-width:300px;aspect-ratio:3/4;object-fit:cover;border-radius:var(--r-lg);margin:0 auto}
+.consult-photo img{width:100%;max-width:440px;aspect-ratio:1.1/1;object-fit:cover;border-radius:var(--r-lg);margin:0 auto}
 .consult-copy .kicker{color:#ffd3e1}
 .consult-copy .lead{color:#ffeaf1;margin-top:14px}
 .consult-copy .quote{position:relative;margin-top:18px;padding:16px 22px;border-radius:var(--r-md);background:rgba(255,255,255,.14);font-size:18px;line-height:1.5;font-weight:600;color:#fff}
@@ -336,7 +336,7 @@ select.input{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3
 .consult-row .input:focus{box-shadow:0 0 0 4px rgba(255,255,255,.35)}
 .consult-row .btn{flex:0 0 auto;min-width:220px;padding:0 40px}
 @media(max-width:560px){.consult-row .btn{flex:1 1 100%;min-width:0}}
-@media(min-width:900px){.consult-grid{grid-template-columns:300px 1fr;gap:72px}.consult-photo img{margin:0}}
+@media(min-width:900px){.consult-grid{grid-template-columns:440px 1fr;gap:64px}.consult-photo img{margin:0}}
 
 /* ---------- Team ---------- */
 .team{display:grid;grid-template-columns:repeat(2,1fr);gap:32px 16px}
@@ -412,9 +412,27 @@ select.input{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3
 .story .ph{overflow:hidden;border-radius:var(--r-md)}
 .story:hover img{transform:scale(1.04)}
 .story{display:flex;flex-direction:column}
+/* ---------- Câu chuyện: video YouTube bấm là xem ---------- */
+.story-video .ph{position:relative;aspect-ratio:4/5;background:var(--navy);cursor:pointer}
+.story-video .ph img{aspect-ratio:auto}
+.yt-play{position:absolute;inset:0;display:block;width:100%;height:100%;padding:0;border:0;background:none;cursor:pointer}
+.yt-play img{width:100%;height:100%;object-fit:cover}
+.yt-ico{position:absolute;left:20px;bottom:20px;width:52px;height:52px;border-radius:50%;background:#fff;box-shadow:0 12px 28px -10px rgba(0,0,0,.45);transition:transform .25s}
+.yt-ico::after{content:"";position:absolute;left:21px;top:16px;border-style:solid;border-width:10px 0 10px 16px;border-color:transparent transparent transparent var(--brand)}
+.story-video:hover .yt-ico{transform:scale(1.1)}
+.story-video h3,.video h3{min-height:0;margin-top:14px;font-size:17px;text-wrap:wrap}
+.story-meta{margin-top:4px;font-size:14px;line-height:1.5;color:var(--ink-3)}
+@media(max-width:699px){.stories{grid-template-columns:1fr;gap:28px}.story-video .ph{aspect-ratio:16/11}}
+.yt-modal{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(31,39,64,.82);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
+.yt-modal.open{opacity:1;visibility:visible}
+.yt-modal-box{position:relative;width:min(960px,100%);aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:var(--navy);box-shadow:0 40px 80px -30px rgba(0,0,0,.6);transform:scale(.96);transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+.yt-modal.open .yt-modal-box{transform:none}
+.yt-modal-box iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.yt-modal-x{position:absolute;right:14px;top:14px;z-index:2;width:44px;height:44px;border:0;border-radius:50%;background:#fff;color:var(--navy);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 8px 20px -8px rgba(0,0,0,.5)}
+.yt-modal-x:hover{background:var(--brand);color:#fff}
 .story h3{margin-top:12px;font-size:16px;line-height:1.45;font-weight:600;min-height:calc(1.45em*2)}
 .story .link{margin-top:auto;padding-top:6px;font-size:15px;align-self:flex-start}
-@media(min-width:700px){.videos{grid-template-columns:1fr 1fr}.stories{grid-template-columns:repeat(4,1fr);gap:40px 20px}}
+@media(min-width:700px){.videos{grid-template-columns:1fr 1fr}.stories{grid-template-columns:repeat(3,1fr);gap:40px 24px}}
 
 /* ---------- Press ---------- */
 .press-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px 32px;margin-bottom:40px}
@@ -423,12 +441,13 @@ select.input{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3
 .paper{background:#fff;border:1px solid var(--line);border-radius:var(--r-md);overflow:hidden;display:flex;flex-direction:column}
 .paper-img{aspect-ratio:3/2;background:var(--pink-100);position:relative}
 .paper-img img{width:100%;height:100%;object-fit:cover}
+.paper-fit img{object-fit:contain;background:#fbf4f8}
 .paper-img span,.paper-src span{position:absolute;left:12px;top:12px;padding:4px 10px;border-radius:980px;background:rgba(255,255,255,.94);color:var(--navy);font-size:13px;font-weight:600}
 .paper-src{position:relative;aspect-ratio:3/2;display:flex;align-items:center;justify-content:center;background:var(--pink-100);color:var(--brand);font-size:22px;font-weight:700;letter-spacing:-.01em}
 .paper-src svg{color:var(--brand);opacity:.5}
 .src-tag{color:var(--brand);font-weight:700;white-space:nowrap}
 .paper-body{padding:20px 22px 24px;display:flex;flex-direction:column;flex:1}
-.paper h3{font-size:16px;line-height:1.5;font-weight:600;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.paper h3{font-size:16px;line-height:1.5;font-weight:600;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .paper .link{margin-top:auto;padding-top:16px;font-size:15px}
 @media(min-width:640px){.press{grid-template-columns:1fr 1fr}}
 @media(min-width:1000px){.press{grid-template-columns:repeat(4,1fr)}}
@@ -585,7 +604,7 @@ select.input{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3
 .hero-frame::before{content:"";position:absolute;z-index:-1;inset:14px -14px -14px 14px;border-radius:var(--r-lg);background:var(--pink-100)}
 .hero-img{position:relative;overflow:hidden;border-radius:var(--r-lg)}
 .hero-fig .hero-img img{border-radius:0;will-change:transform}
-.consult-photo{overflow:hidden;border-radius:var(--r-lg);max-width:300px;margin:0 auto}
+.consult-photo{overflow:hidden;border-radius:var(--r-lg);max-width:440px;margin:0 auto}
 .consult-photo img{border-radius:0;max-width:none;will-change:transform}
 @media(min-width:900px){.consult-photo{margin:0}}
 @media(prefers-reduced-motion:reduce){
@@ -665,6 +684,21 @@ select.input{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3
   .tm-prev{left:-10px}.tm-next{right:-10px}
   .tm-arrow{top:140px;margin-top:0;width:40px;height:40px}
   .tm-thumb{flex-basis:calc((100% - 24px)/3.2)}
+}
+/* ---------- Ca khó: thẻ nhấn con số ---------- */
+.cases-grid .tech-card .case-fig{padding:0;flex:none;position:relative;aspect-ratio:3/2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:linear-gradient(140deg,#fde7f0 0%,#fbcfe0 100%);overflow:hidden}
+.cases-grid .tech-card .case-fig::before{content:"";position:absolute;right:-40px;top:-50px;width:160px;height:160px;border-radius:50%;background:rgba(255,255,255,.45)}
+.cases-grid .tech-card .case-fig::after{content:"";position:absolute;left:-30px;bottom:-60px;width:140px;height:140px;border-radius:50%;background:rgba(255,255,255,.35)}
+.case-fig b{position:relative;z-index:1;font-size:84px;line-height:1;font-weight:800;letter-spacing:-.04em;background-image:linear-gradient(95deg,#ff3d86 0%,#e5236a 45%,#b5154f 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:var(--brand)}
+.case-fig span{position:relative;z-index:1;font-size:18px;font-weight:700;color:var(--navy)}
+.case-fig i{position:absolute;z-index:1;left:14px;top:14px;padding:4px 12px;border-radius:980px;background:rgba(255,255,255,.94);color:var(--navy);font-style:normal;font-size:13px;font-weight:600}
+.case-card h3{font-size:19px;line-height:1.35;text-wrap:balance}
+@media(max-width:620px){
+  .cases-grid .tech-card .case-fig{width:116px;aspect-ratio:auto;flex:none;align-self:stretch;padding:0}
+  .case-fig b{font-size:44px}
+  .case-fig span{font-size:14px}
+  .case-fig i{display:none}
+  .case-card h3{font-size:16.5px}
 }
 /* ---------- Mobile polish ---------- */
 @media(max-width:720px){
@@ -862,7 +896,7 @@ select.input{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3
 <section class="sec" aria-labelledby="strength-title">
   <div class="wrap strength">
     <div class="str-media rv">
-      <figure class="str-main"><img src="assets/img/priority.jpg" alt="Trợ lý y tế Đông Đô IVF Center hỗ trợ khách hàng" width="481" height="319"></figure>
+      <figure class="str-main"><img src="assets\img\ivfdongdo.jpg" alt="Trợ lý y tế Đông Đô IVF Center hỗ trợ khách hàng" width="481" height="319"></figure>
       <img class="str-inset" src="assets/img/hero.jpg" alt="Bác sĩ Đông Đô IVF Center chúc mừng khách hàng" width="885" height="584" loading="lazy">
     </div>
     <div class="str-badge rv">
@@ -913,29 +947,29 @@ select.input{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3
       <p class="lead lead-one">Câu chuyện thật của những gia đình đã đón tin vui tại Đông Đô IVF Center sau hành trình hiếm muộn nhiều thử thách.</p>
     </div>
     <div class="cases-grid">
-      <article class="tech-card rv">
-        <img src="assets/img/story-minh-tu.jpg" alt="Bé Đinh Ngọc Minh Tú chào đời sau 10 năm mong con" loading="lazy" width="376" height="376">
-        <div><h3>AMH thấp, dự trữ buồng trứng kém</h3><p>Một thập kỷ mong con, người mẹ có AMH 0,86 đã đón bé Đinh Ngọc Minh Tú.</p><a class="link" href="#stories">Đọc câu chuyện</a></div>
+      <article class="tech-card case-card rv">
+        <img src="assets\img\ivf và iui thất bại tại Nhật.png" alt="Gia đình đón con sau 2 lần IVF và 4 lần IUI thất bại tại Nhật Bản" loading="lazy" width="812" height="540">
+        <div><h3>2 lần IVF, 4 lần IUI thất bại tại Nhật Bản</h3><a class="link" href="https://ivfdongdo.com/trai-ngot-ivf-sau-8-nam-gian-nan-noi-xu-nguoi/">Đọc câu chuyện</a></div>
       </article>
-      <article class="tech-card rv">
-        <img src="assets/img/story-bao-long-bao-ngoc.jpg" alt="Cặp song sinh Bảo Long – Bảo Ngọc" loading="lazy" width="376" height="376">
-        <div><h3>Thất bại IVF nhiều lần</h3><p>Sau 3 lần thất bại, chị Quyên – anh Thái đón cặp song sinh Bảo Long – Bảo Ngọc chỉ với một lần chuyển phôi.</p><a class="link" href="#stories">Đọc câu chuyện</a></div>
+      <article class="tech-card case-card rv">
+        <img src="assets/img/17%20năm%20tại%20Đức.png" alt="Gia đình đón con sau 17 năm mong con và 9 lần IVF thất bại tại Đức" loading="lazy" width="812" height="540">
+        <div><h3>17 năm mong con, 9 lần IVF thất bại tại Đức</h3><a class="link" href="https://ivfdongdo.com/ivf-9-lan-that-bai-o-duc-don-trai-ngot-tai-viet-nam/">Đọc câu chuyện</a></div>
       </article>
-      <article class="tech-card rv">
-        <img src="assets/img/story-say-thai.jpg" alt="Gia đình đón con sau nhiều lần sảy thai" loading="lazy" width="376" height="376">
-        <div><h3>Sảy thai liên tiếp</h3><p>3 lần sảy thai đến niềm vui đón con nhờ IVF.</p><a class="link" href="#stories">Đọc câu chuyện</a></div>
+      <article class="tech-card case-card rv">
+        <img src="assets/img/7%20năm%20không%20rõ%20nguyên%20nhân.png" alt="Gia đình đón con sau 7 năm vô sinh không rõ nguyên nhân" loading="lazy" width="812" height="540">
+        <div><h3>7 năm vô sinh không rõ nguyên nhân</h3><a class="link" href="https://ivfdongdo.com/qua-ngot-sau-7-nam-vo-sinh-khong-nguyen-nhan/">Đọc câu chuyện</a></div>
       </article>
-      <article class="tech-card rv">
-        <img src="assets/img/story-tinh-trung-di-dang.jpg" alt="Gia đình đón con dù tinh trùng dị dạng" loading="lazy" width="376" height="376">
-        <div><h3>Tinh trùng dị dạng</h3><p>Tinh trùng dị dạng: những bước chân kiên trì với IVF.</p><a class="link" href="#stories">Đọc câu chuyện</a></div>
+      <article class="tech-card case-card rv">
+        <img src="assets/img/16%20năm%20tinh%20trùng%20yếu.png" alt="Gia đình đón con sau 16 năm tìm con do tinh trùng yếu" loading="lazy" width="812" height="540">
+        <div><h3>16 năm tìm con do tinh trùng yếu</h3><a class="link" href="https://ivfdongdo.com/em-be-dong-do/16-nam-tim-con-do-tinh-trung-yeu/">Đọc câu chuyện</a></div>
       </article>
-      <article class="tech-card rv">
-        <img src="assets/img/story-lac-noi-mac.jpg" alt="Mẹ bầu từng mắc lạc nội mạc tử cung" loading="lazy" width="376" height="376">
-        <div><h3>Lạc nội mạc tử cung</h3><p>Lạc nội mạc tử cung, hạnh phúc đón con nhờ IVF.</p><a class="link" href="#stories">Đọc câu chuyện</a></div>
+      <article class="tech-card case-card rv">
+        <img src="assets/img/Tắc%20vòi%20trứng,%20tinh%20trùng%20yếu%20và%20có%20độ%20phân%20mảnh%20ADN%20cao.png" alt="Gia đình đón con sau IVF vì tắc vòi trứng, tinh trùng yếu và độ phân mảnh ADN cao" loading="lazy" width="812" height="540">
+        <div><h3>Phép màu IVF sau 2 năm vì tắc vòi trứng</h3><a class="link" href="https://ivfdongdo.com/em-be-dong-do/phep-mau-ivf-sau-2-nam-vi-tac-voi-trung/">Đọc câu chuyện</a></div>
       </article>
-      <article class="tech-card rv">
-        <img src="assets/img/story-10-nam.jpg" alt="Mẹ bầu sau 10 năm hiếm muộn" loading="lazy" width="376" height="376">
-        <div><h3>Hiếm muộn lâu năm</h3><p>10 năm mỏi mòn, Đông Đô IVF Center thắp lại giấc mơ làm mẹ.</p><a class="link" href="#stories">Đọc câu chuyện</a></div>
+      <article class="tech-card case-card rv">
+        <img src="assets/img/6%20năm%20tắc%202%20vòi%20trứng.png" alt="Gia đình đón con sau 6 năm hiếm muộn vì tắc hai vòi trứng" loading="lazy" width="812" height="540">
+        <div><h3>Hiếm muộn 6 năm và hai lần mang thai kỳ diệu</h3><a class="link" href="https://ivfdongdo.com/em-be-dong-do/hiem-muon-6-nam-va-hai-lan-mang-thai-ky-dieu/">Đọc câu chuyện</a></div>
       </article>
     </div>
     <div class="section-foot is-center rv">
@@ -949,7 +983,7 @@ select.input{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3
 <section class="sec dark" aria-labelledby="consult-title">
   <div class="wrap consult-grid">
     <div class="consult-photo rv">
-      <img src="assets/img/bs-tang-duc-cuong.jpg" alt="BSCKII. Tăng Đức Cương, Giám đốc Đông Đô IVF Center" width="324" height="434">
+      <img src="assets\img\chi phi lam ivf-35.jpg" alt="BSCKII. Tăng Đức Cương, Giám đốc Đông Đô IVF Center" width="324" height="434">
     </div>
     <div class="consult-copy rv">
       <!-- <p class="kicker">Tư vấn 1:1 cùng chuyên gia</p> -->
@@ -982,100 +1016,100 @@ select.input{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3
         <article class="tm-slide is-active" aria-roledescription="slide">
           <div class="tm-photo"><img src="assets/img/bs-tang-duc-cuong.jpg" alt="BSCKII. Tăng Đức Cương" width="324" height="434"></div>
           <div class="tm-info">
-            <span class="tm-role">Bác sĩ Chuyên khoa II</span>
+            <!-- <span class="tm-role">Bác sĩ Chuyên khoa II</span> -->
             <h3>BSCKII. Tăng Đức Cương</h3>
-            <p class="tm-sub">Bác sĩ Hỗ trợ sinh sản; Giám đốc chuyên môn Bệnh viện Đông Đô, Giám đốc Đông Đô IVF Center - Bệnh viện Đông Đô</p>
-            <p class="tm-bio">Bác sĩ Tăng Đức Cương – “Ông bố” của nhiều thế hệ tương lai khỏe mạnh. Gần 20 năm làm việc và không ngừng đóng góp cho lĩnh vực hỗ trợ, chăm sóc sức khỏe sinh sản, bác sĩ Tăng Đức Cương đã và đang mang lại niềm hạnh phúc cho hàng vạn gia đình trên khắp Việt Nam. Nhiều ông bố bà mẹ đến từ các quốc gia khác như Mỹ, Đức, Ba Lan, Dubai, Nhật Bản, Hàn Quốc, Trung Quốc, Ấn Độ… cũng tin tưởng và trao trọng trách vun đắp thế hệ tương lai của mình cho “Ông bố nghìn con”.</p>
+            <p class="tm-sub">Giám đốc chuyên môn Bệnh viện Đông Đô.<br>Giám đốc Đông Đô IVF Center - "Ông Bố nghìn con".</p>
+            <ul class="tm-list"><li>Hơn 20 năm kinh nghiệm trong lĩnh vực Hỗ Trợ Sinh Sản.</li><li>Đào tạo Hỗ trợ sinh sản Chuyên sâu - Bệnh viện DREUX - Cộng hoà Pháp.</li><li>Chứng chỉ Xét nghiệm Di Truyền trong Sàng lọc trước sinh và sơ sinh.</li><li>Hơn 13.000 em bé IVF chào đời khoẻ mạnh.</li><li>Điều trị Thành Công cho các bệnh nhân đến từ 54+ Quốc Gia như Dubai, Mỹ, Nhật Bản, Đức, Ba Lan, Úc....</li></ul>
             <a class="btn btn-primary tm-btn" href="https://ivfdongdo.com/">Xem chi tiết</a>
           </div>
         </article>
         <article class="tm-slide" aria-roledescription="slide">
           <div class="tm-photo"><img src="assets/img/bs-ngo-thi-diem.jpg" alt="Ths.Bs Ngô Thị Diễm" width="324" height="434" loading="lazy"></div>
           <div class="tm-info">
-            <span class="tm-role">Thạc sĩ, Bác sĩ</span>
+            <!-- <span class="tm-role">Thạc sĩ, Bác sĩ</span> -->
             <h3>Ths.Bs Ngô Thị Diễm</h3>
-            <p class="tm-sub">Trưởng khoa Phụ Sản Bệnh viện Đông Đô</p>
-            <p class="tm-bio">Thạc sĩ, Bác sĩ Ngô Thị Diễm hiện đang đảm nhiệm vị trí Trưởng khoa Hỗ trợ sinh sản, Bác sĩ Sản Phụ khoa tại Đông Đô IVF Center – Bệnh viện Đông Đô. Với hơn 15 năm kinh nghiệm trong lĩnh vực Sản Phụ khoa và Hỗ trợ sinh sản, bác sĩ đã đồng hành cùng nhiều cặp vợ chồng trên hành trình điều trị vô sinh, hiếm muộn và hiện thực hóa ước mơ làm cha mẹ.</p>
+            <p class="tm-sub">Trưởng khoa Phụ Sản Bệnh viện Đông Đô - Bác sĩ Nụ Cười.</p>
+            <ul class="tm-list"><li>Hơn 15 năm kinh nghiệm trong lĩnh vực Sản Phụ khoa và Hỗ trợ sinh sản.</li><li>Hơn 10 năm công tác với vai trò Bác sĩ Sản phụ khoa - Bệnh viện E Trung Ương (2010 - 2020).</li><li>Đào tạo chuyên ngành Sản phụ khoa - Đại học Y Hà Nội (2016 - 2018).</li><li>Chứng chỉ siêu âm nâng cao.</li><li>Đào tạo nội soi cổ tử cung, đốt điện cổ tử cung, cấy que tránh thai.</li><li>Trực tiếp tham gia phẫu thuật nội soi.</li></ul>
             <a class="btn btn-primary tm-btn" href="https://ivfdongdo.com/">Xem chi tiết</a>
           </div>
         </article>
         <article class="tm-slide" aria-roledescription="slide">
           <div class="tm-photo"><img src="assets/img/bs-bui-duc-linh.jpg" alt="BSCKII Bùi Đức Linh" width="324" height="434" loading="lazy"></div>
           <div class="tm-info">
-            <span class="tm-role">Bác sĩ Chuyên khoa II</span>
+            <!-- <span class="tm-role">Bác sĩ Chuyên khoa II</span> -->
             <h3>BSCKII Bùi Đức Linh</h3>
-            <p class="tm-sub">Bác sĩ Sản phụ khoa – Hỗ trợ sinh sản</p>
-            <p class="tm-bio">Bác sĩ Chuyên khoa II Bùi Đức Linh có hơn 10 năm kinh nghiệm trong lĩnh vực Sản phụ khoa - Hỗ trợ sinh sản, là người đồng hành từ việc tư vấn, chăm sóc sức khỏe sinh sản đến việc chăm sóc thai kỳ cho các mẹ bầu, đặc biệt mát tay trong việc mổ đẻ, được nhiều mẹ bầu tin tưởng, gửi gắm khoảnh khắc đón con yêu chào đời. Bác sĩ Linh đã thực hiện 1000+ ca khâu cổ tử cung dự phòng sinh non.</p>
+            <p class="tm-sub">Bác sĩ Sản phụ khoa – Hỗ trợ sinh sản.</p>
+            <ul class="tm-list"><li>Hơn 10 năm kinh nghiệm trong lĩnh vực Sản phụ khoa - Hỗ trợ sinh sản.</li><li>Đã thực hiện 1000+ ca khâu cổ tử cung dự phòng sinh non.</li><li>Khám và chữa bệnh Sản phụ khoa, Nam khoa</li><li>Khám và điều trị vô sinh hiếm muộn (IVF, IUI).</li><li>Siêu âm Sản phụ khoa và theo dõi thai kỳ.</li><li>Soi đốt cổ tử cung, khâu eo cổ tử cung.</li><li>Trực tiếp Đỡ đẻ, Mổ đẻ.</li></ul>
             <a class="btn btn-primary tm-btn" href="https://ivfdongdo.com/">Xem chi tiết</a>
           </div>
         </article>
         <article class="tm-slide" aria-roledescription="slide">
           <div class="tm-photo"><img src="assets/img/ths-phung-thi-son.jpg" alt="Thạc sĩ Phùng Thị Sơn" width="324" height="434" loading="lazy"></div>
           <div class="tm-info">
-            <span class="tm-role">Thạc sĩ</span>
+            <!-- <span class="tm-role">Thạc sĩ</span> -->
             <h3>Thạc sĩ Phùng Thị Sơn</h3>
-            <p class="tm-sub">Trưởng Labo – trái tim IVF Center</p>
-            <p class="tm-bio">Thạc sĩ Phùng Thị Sơn hiện là Trưởng Labo tại Đông Đô IVF Center, với hơn 10 năm kinh nghiệm trong lĩnh vực Phôi học lâm sàng và Hỗ trợ sinh sản. Sở hữu nền tảng chuyên môn vững chắc cùng kinh nghiệm đào tạo chuyên sâu tại Cộng hòa Séc, chị trực tiếp dẫn dắt đội ngũ Labo trong công tác nuôi cấy, chăm sóc phôi, góp phần nâng cao chất lượng điều trị IVF.</p>
+            <p class="tm-sub">Trưởng Labo – trái tim của Đông Đô IVF Center.</p>
+            <ul class="tm-list"><li>Hơn 10 năm kinh nghiệm trong lĩnh vực Phôi học lâm sàng và Công nghệ sinh học.</li><li>Nền tảng chuyên môn vững chắc, đào tạo chuyên sâu tại Cộng hòa Séc (2013).</li><li>Chuyên viên Phôi học đơn vị Hỗ trợ sinh sản - Bệnh viện Bạch Mai (2013 - 2020).</li><li>Thạc sỹ Sinh học - Viện Hàn Lâm Khoa học và Công nghệ Việt Nam (2019 - 2021).</li><li>Trực tiếp dẫn dắt đội ngũ Labo trong nuôi cấy, chăm sóc phôi, góp phần nâng cao chất lượng điều trị IVF.</li></ul>
             <a class="btn btn-primary tm-btn" href="https://ivfdongdo.com/">Xem chi tiết</a>
           </div>
         </article>
         <article class="tm-slide" aria-roledescription="slide">
           <div class="tm-photo"><img src="assets/img/ts-do-manh-hung.jpg" alt="Tiến sĩ Đỗ Mạnh Hưng" width="324" height="434" loading="lazy"></div>
           <div class="tm-info">
-            <span class="tm-role">Tiến sĩ</span>
+            <!-- <span class="tm-role">Tiến sĩ</span> -->
             <h3>Tiến sĩ Đỗ Mạnh Hưng</h3>
-            <p class="tm-sub">Chuyên gia phôi học</p>
-            <p class="tm-bio">Tiến sĩ Đỗ Mạnh Hưng có gần 15 năm kinh nghiệm trong lĩnh vực Phôi học lâm sàng và Hỗ trợ sinh sản. Sở hữu nền tảng học thuật chuyên sâu với bằng Tiến sĩ Y sinh phân tử tại Đại học Quốc gia Chonnam (Hàn Quốc), cùng kinh nghiệm nghiên cứu và đào tạo quốc tế, Tiến sĩ đã tham gia phát triển, ứng dụng các kỹ thuật tiên tiến trong đông - rã phôi, góp phần nâng cao hiệu quả điều trị IVF.</p>
+            <p class="tm-sub">Phó Labo - Chuyên gia phôi học.</p>
+            <ul class="tm-list"><li>Gần 15 năm kinh nghiệm trong lĩnh vực Phôi học lâm sàng và Công nghệ sinh học.</li><li>Bằng Tiến sĩ Y sinh phân tử tại Đại học Quốc gia Chonnam (Hàn Quốc), có kinh nghiệm nghiên cứu và đào tạo quốc tế (2014 - 2020).</li><li>Nghiên cứu viên - Viện Hàn Lâm Khoa học và Công nghệ Việt Nam (2010 - 2014).</li><li>Tham gia phát triển, ứng dụng các kỹ thuật tiên tiến trong điều trị IVF.</li><li>Đào tạo chuyên sâu về Đông - Rã đông Phôi.</li></ul>
             <a class="btn btn-primary tm-btn" href="https://ivfdongdo.com/">Xem chi tiết</a>
           </div>
         </article>
         <article class="tm-slide" aria-roledescription="slide">
           <div class="tm-photo"><img src="assets/img/bs-vu-viet-dung.jpg" alt="Bác sĩ Vũ Việt Dũng" width="324" height="434" loading="lazy"></div>
           <div class="tm-info">
-            <span class="tm-role">Bác sĩ</span>
+            <!-- <span class="tm-role">Bác sĩ</span> -->
             <h3>Bác sĩ Vũ Việt Dũng</h3>
-            <p class="tm-sub">Bác sĩ Hỗ trợ sinh sản</p>
-            <p class="tm-bio">Bác sĩ Vũ Việt Dũng hiện là Bác sĩ Hỗ trợ sinh sản tại Đông Đô IVF Center - Bệnh viện Đông Đô</p>
+            <p class="tm-sub">Bác sĩ Chuyên khoa Sản phụ khoa - Hỗ Trợ Sinh Sản.</p>
+            <ul class="tm-list"><li>Gần 10 năm kinh nghiệm trong lĩnh vực Sản phụ khoa và Hỗ Trợ Sinh Sản.</li><li>Tốt nghiệp Bác sĩ Đa Khoa - Học Viện Quân Y (2011 - 2017).</li><li>Đào tạo Chuyên khoa Sản - Đại Học Y Hà Nội (2017 - 2018).</li><li>Đào tạo Chuyên khoa Hỗ Trợ Sinh Sản - Bệnh viện Từ Dữ (2018).</li><li>Bác sĩ Hỗ Trợ Sinh Sản - Bệnh viện Đa khoa Hoè Nhai (2018 - 2020).</li><li>Tư vấn Dinh Dưỡng cải thiện sức khoẻ sinh sản tối ưu điều trị vô sinh hiếm muộn.</li></ul>
             <a class="btn btn-primary tm-btn" href="https://ivfdongdo.com/">Xem chi tiết</a>
           </div>
         </article>
         <article class="tm-slide" aria-roledescription="slide">
           <div class="tm-photo"><img src="assets/img/bs-luu-quang-tuan-anh.jpg" alt="Bác sĩ Lưu Quang Tuấn Anh" width="324" height="434" loading="lazy"></div>
           <div class="tm-info">
-            <span class="tm-role">Bác sĩ</span>
+            <!-- <span class="tm-role">Bác sĩ</span> -->
             <h3>Bác sĩ Lưu Quang Tuấn Anh</h3>
-            <p class="tm-sub">Bác sĩ Sản phụ khoa – Hỗ trợ sinh sản</p>
-            <p class="tm-bio">Bác sĩ Lưu Quang Tuấn Anh có nền tảng đào tạo chuyên môn trong lĩnh vực Y khoa và Sản phụ khoa, với quá trình học tập, đào tạo chuyên sâu tại Trường Đại học Y Dược Hải Phòng và Bệnh viện Phụ sản Trung ương.</p>
+            <p class="tm-sub">Bác sĩ Sản phụ khoa – Hỗ trợ sinh sản.</p>
+            <ul class="tm-list"><li>Tốt nghiệp Y Khoa - Đại Học Y Dược Hải Phòng.</li><li>Đào tạo Sản phụ khoa - Bệnh viện Phụ Sản Trung Ương (2023 - 2025).</li><li>Chứng chỉ Siêu âm Sản phụ khoa - Tư vấn sức khoẻ sinh sản.</li><li>Tư vấn hỗ trợ các cặp vợ chồng trong hành trình điều trị Vô Sinh Hiếm Muộn.</li></ul>
             <a class="btn btn-primary tm-btn" href="https://ivfdongdo.com/">Xem chi tiết</a>
           </div>
         </article>
         <article class="tm-slide" aria-roledescription="slide">
           <div class="tm-photo"><img src="assets/img/ths-do-cong-thinh.jpg" alt="ThS. Đỗ Công Thịnh" width="324" height="434" loading="lazy"></div>
           <div class="tm-info">
-            <span class="tm-role">Thạc sĩ</span>
+            <!-- <span class="tm-role">Thạc sĩ</span> -->
             <h3>ThS. Đỗ Công Thịnh</h3>
-            <p class="tm-sub">Chuyên gia phôi học – Labo Đông Đô IVF Center</p>
-            <p class="tm-bio">ThS. Đỗ Công Thịnh có kinh nghiệm nhiều năm tham gia điều trị và thực hiện thụ tinh trong ống nghiệm thành công cho nhiều cặp vợ chồng hiếm muộn</p>
+            <p class="tm-sub">Chuyên gia phôi học – Labo Đông Đô IVF Center.</p>
+            <ul class="tm-list"><li>Gần 15 năm kinh nghiệm trong lĩnh vực Công nghệ sinh học.</li><li>Thạc sĩ Công nghệ sinh học - Đại Học Bách Khoa Hà Nội (2015).</li><li>Chuyên viên Phôi học - Lab IVF Tâm Anh Hà Nội (2016 - 2018).</li><li>Chuyên viên Phôi học - Lab Bệnh viện Đa khoa Hoè Nhai (2018 - 2020).</li><li>Đào tạo kỹ thuật lọc rửa tinh trùng cho IUI (2017).</li><li>Chứng chỉ đông noãn phôi bằng phương pháp thuỷ tinh hoá Kitazato - Cryotech (2019).</li></ul>
             <a class="btn btn-primary tm-btn" href="https://ivfdongdo.com/">Xem chi tiết</a>
           </div>
         </article>
         <article class="tm-slide" aria-roledescription="slide">
           <div class="tm-photo"><img src="assets/img/bs-tran-van-phong.jpg" alt="Bác sĩ Trần Văn Phong" width="324" height="434" loading="lazy"></div>
           <div class="tm-info">
-            <span class="tm-role">Bác sĩ</span>
+            <!-- <span class="tm-role">Bác sĩ</span> -->
             <h3>Bác sĩ Trần Văn Phong</h3>
-            <p class="tm-sub">Bác sĩ Sản phụ khoa – Hỗ trợ sinh sản</p>
-            <p class="tm-bio">Bác sĩ Trần Văn Phong hiện là Bác sĩ Sản phụ khoa - Hỗ trợ sinh sản tại Đông Đô IVF Center, Bệnh viện Đông Đô</p>
+            <p class="tm-sub">Bác sĩ Sản phụ khoa – Hỗ trợ sinh sản.</p>
+            <ul class="tm-list"><li>Bác sĩ Đa khoa - Đại Học Y Hà Nội (2014 - 2020).</li><li>Đào tạo Chuyên khoa Sản phụ khoa - Bệnh viện Phụ sản Hà Nội (2020 - 2022).</li><li>Chứng chỉ Siêu âm Sản phụ khoa (2022).</li><li>Tư vấn kế hoạch hoá gia đình, tiền hôn nhân và chăm sóc thai kỳ.</li></ul>
             <a class="btn btn-primary tm-btn" href="https://ivfdongdo.com/">Xem chi tiết</a>
           </div>
         </article>
         <article class="tm-slide" aria-roledescription="slide">
           <div class="tm-photo"><img src="assets/img/bs-hoang-tien-quyen.jpg" alt="Bác sĩ Hoàng Tiến Quyền" width="324" height="434" loading="lazy"></div>
           <div class="tm-info">
-            <span class="tm-role">Bác sĩ</span>
+            <!-- <span class="tm-role">Bác sĩ</span> -->
             <h3>Bác sĩ Hoàng Tiến Quyền</h3>
-            <p class="tm-sub">Bác sĩ Hỗ trợ sinh sản – Nam khoa</p>
-            <p class="tm-bio">Thăm khám nam khoa cùng bác sĩ Hoàng Tiến Quyền – Bác sĩ Hỗ trợ sinh sản – Nam khoa tại Đông Đô IVF Center. Thế mạnh chuyên môn: thăm khám & điều trị Hỗ trợ sinh sản – Nam khoa chuyên sâu, các rối loạn hoạt động tình dục như rối loạn cương dương…</p>
+            <p class="tm-sub">Bác sĩ Hỗ trợ sinh sản – Nam khoa.</p>
+            <ul class="tm-list"><li>Gần 10 năm kinh nghiệm trong lĩnh vực Hỗ Trợ Sinh Sản.</li><li>Tốt nghiệp Bác sĩ Đa khoa - Học viện Quân Y (2011 - 2017).</li><li>Đào tạo chứng chỉ Sản phụ khoa - Đại học Y Hà Nội (2019).</li><li>Đào tạo chứng chỉ Nam Khoa - Đại học Y Hà Nội (2025).</li><li>Điều trị Nam khoa, Hỗ trợ sinh sản Nam giới.</li></ul>
             <a class="btn btn-primary tm-btn" href="https://ivfdongdo.com/">Xem chi tiết</a>
           </div>
         </article>
@@ -1110,7 +1144,7 @@ select.input{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3
       <div class="section-head rv">
         <!-- <p class="kicker">Công nghệ hỗ trợ sinh sản</p> -->
         <h2 class="h-section" id="tech-title" data-en='Assisted Reproduction <span class="hl">Techniques</span>'>Kỹ thuật <span class="hl">Hỗ trợ sinh sản</span></h2>
-        <p class="lead lead-one">Đông Đô IVF Center chú trọng ứng dụng các công nghệ hỗ trợ sinh sản nhằm tối ưu từng bước trong chu kỳ IVF.</p>
+        <p class="lead lead-one">Chú trọng đầu tư và ứng dụng các công nghệ hỗ trợ sinh sản hiện đại nhất nhằm tối ưu từng bước trong chu kỳ IVF.</p>
       </div>
       <div class="tech-stat rv"><b data-count="2000" data-suffix="+">2.000+</b><span>em bé chào đời mỗi năm</span></div>
     </div>
@@ -1157,23 +1191,18 @@ select.input{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3
       <a class="video rv" href="https://www.youtube.com/watch?v=Vk42A5tkml4" aria-label="Xem video: Tiếp đón hơn 25.000 khách hàng mỗi năm">
         <span class="video-thumb video-typo"><small>Đông Đô IVF Center tiếp đón</small><strong data-count="25000" data-suffix="+">25.000+</strong><em>khách hàng mỗi năm</em><span class="play" aria-hidden="true"></span></span>
         <h3>Tiếp đón hơn 25.000 khách hàng mỗi năm – Đông Đô IVF Center là địa chỉ uy tín được bố mẹ lựa chọn</h3>
-        <p>Video · Kênh YouTube Đông Đô IVF Center</p>
+        <p>06/02/2025 | Kênh YouTube Đông Đô IVF Center</p>
       </a>
       <a class="video rv" href="https://www.youtube.com/watch?v=orCbKvI5cmQ" aria-label="Xem video: IVF – Trao phép màu, hồi sinh sau những mất mát">
         <span class="video-thumb"><img src="assets/img/video-phep-mau.jpg" alt="" loading="lazy" width="513" height="287"><span class="play" aria-hidden="true"></span></span>
         <h3><span class="src-tag">[IVF – Trao phép màu]</span> Hồi sinh sau những mất mát, đem đến hy vọng mới cùng Đông Đô IVF Center</h3>
-        <p>Video · Kênh YouTube Đông Đô IVF Center</p>
+        <p>10/06/2024 | Kênh YouTube Đông Đô IVF Center</p>
       </a>
     </div>
     <div class="stories">
-      <!-- <article class="story rv"><div class="ph"><img src="assets/img/story-be-mia.jpg" alt="Bé Mía cùng bố mẹ" loading="lazy" width="624" height="376"></div><h3>Bé Mía</h3><a class="link" href="https://ivfdongdo.com/amh-thap-9-nam-kien-tri-va-ket-qua-ngot-ngao-nho-ivf/">Đọc câu chuyện</a></article>
-      <article class="story rv"><div class="ph"><img src="assets/img/story-say-thai.jpg" alt="Khách hàng chia sẻ hành trình 3 lần sảy thai đến khi đón con" loading="lazy" width="672" height="376"></div><h3>3 lần sảy thai đến niềm vui đón con nhờ IVF</h3><a class="link" href="https://ivfdongdo.com/em-be-dong-do/3-lan-say-thai-den-niem-vui-don-con-nho-ivf/">Đọc câu chuyện</a></article>
-      <article class="story rv"><div class="ph"><img src="assets/img/story-tinh-trung-di-dang.jpg" alt="Khách hàng chia sẻ hành trình kiên trì với IVF" loading="lazy" width="376" height="376"></div><h3>Tinh trùng dị dạng: Những bước chân kiên trì với IVF</h3><a class="link" href="https://ivfdongdo.com/tinh-trung-di-dang-nhung-buoc-chan-kien-tri-voi-ivf/">Đọc câu chuyện</a></article>
-      <article class="story rv"><div class="ph"><img src="assets/img/story-10-nam.jpg" alt="Khách hàng chia sẻ hành trình 10 năm mong con" loading="lazy" width="376" height="376"></div><h3>10 năm mỏi mòn, Đông Đô IVF Center thắp lại giấc mơ làm mẹ</h3><a class="link" href="https://ivfdongdo.com/10-nam-moi-mon-dong-do-ivf-center-thap-lai-giac-mo-lam-me/">Đọc câu chuyện</a></article> -->
-      <article class="story rv"><div class="ph"><img src="assets/img/story-lac-noi-mac.jpg" alt="Khách hàng chia sẻ hành trình đón con khi bị lạc nội mạc tử cung" loading="lazy" width="258" height="376"></div><h3>Lạc nội mạc tử cung, hạnh phúc đón con nhờ IVF</h3><a class="link" href="https://ivfdongdo.com/lac-noi-mac-tu-cung-hanh-phuc-don-con-nho-ivf/">Đọc câu chuyện</a></article>
-      <article class="story rv"><div class="ph"><img src="assets/img/story-song-sinh.jpg" alt="Cặp song sinh của bố Phong mẹ Quyên" loading="lazy" width="376" height="376"></div><h3>Cặp song sinh của Bố Phong mẹ Quyên</h3><a class="link" href="https://ivfdongdo.com/em-be-dong-do/cap-song-sinh-cua-bo-phong-me-quyen/">Đọc câu chuyện</a></article>
-      <article class="story rv"><div class="ph"><img src="assets/img/story-minh-tu.jpg" alt="Bé Đinh Ngọc Minh Tú" loading="lazy" width="376" height="376"></div><h3>Bé Đinh Ngọc Minh Tú</h3><a class="link" href="https://ivfdongdo.com/em-be-dong-do/be-dinh-ngoc-minh-tu/">Đọc câu chuyện</a></article>
-      <article class="story rv"><div class="ph"><img src="assets/img/story-bao-long-bao-ngoc.jpg" alt="Bé Bảo Long và bé Bảo Ngọc" loading="lazy" width="376" height="376"></div><h3>Bé Bảo Long – Bảo Ngọc</h3><a class="link" href="https://ivfdongdo.com/em-be-dong-do/vo-sinh-thu-phat-va-hanh-trinh-tim-lai-niem-hanh-phuc-duoc-lam-me/">Đọc câu chuyện</a></article>
+      <article class="story story-video rv"><div class="ph"><button class="yt-play" type="button" data-yt="IyQNm3bEWaw" aria-label="Phát video"><img src="https://i.ytimg.com/vi/IyQNm3bEWaw/maxresdefault.jpg" alt="" loading="lazy" width="1280" height="720" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/IyQNm3bEWaw/hqdefault.jpg'"><span class="yt-ico" aria-hidden="true"></span></button></div><h3>[IVF - Trao Phép Màu] Tìm Tinh Trùng Bằng Microtese - Gieo Mầm Sống Đến Vùng Cao Của Tổ Quốc</h3><p class="story-meta">08/06/2024 | 221 lượt xem</p></article>
+      <article class="story story-video rv"><div class="ph"><button class="yt-play" type="button" data-yt="5lEqaPwbxMo" aria-label="Phát video"><img src="https://i.ytimg.com/vi/5lEqaPwbxMo/maxresdefault.jpg" alt="" loading="lazy" width="1280" height="720" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/5lEqaPwbxMo/hqdefault.jpg'"><span class="yt-ico" aria-hidden="true"></span></button></div><h3>15 Năm Chạy Chữa Tìm Con Vì Buồng Trứng Đa Nang Và Hạnh Phúc Ở Tuổi 40</h3><p class="story-meta">10/07/2024 | 373 lượt xem</p></article>
+      <article class="story story-video rv"><div class="ph"><button class="yt-play" type="button" data-yt="2CrEa7sUJyE" aria-label="Phát video"><img src="https://i.ytimg.com/vi/2CrEa7sUJyE/maxresdefault.jpg" alt="" loading="lazy" width="1280" height="720" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/2CrEa7sUJyE/hqdefault.jpg'"><span class="yt-ico" aria-hidden="true"></span></button></div><h3>10 Năm - 3 Lần IVF Chưa May Mắn, Thành Công Ngay Lần Đầu Tiên Tại Đông Đô IVF Center</h3><p class="story-meta">13/02/2025 | 278 lượt xem</p></article>
     </div>
     <div class="section-foot is-center rv">
       <a class="btn btn-primary" href="https://www.youtube.com/@dongdoivfcenter">Xem kênh YouTube</a>
@@ -1194,11 +1223,11 @@ select.input{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3
     </div>
     <div class="press">
       <article class="paper rv">
-        <div class="paper-src"><span>VTV.VN</span><svg viewBox="0 0 24 24" width="56" height="56" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h12a1 1 0 0 1 1 1v13H6a2 2 0 0 1-2-2z"/><path d="M17 9h2a1 1 0 0 1 1 1v7a2 2 0 0 1-2 2h-1"/><path d="M7 9h7M7 12.5h7M7 16h4"/></svg></div>
+        <div class="paper-img paper-fit"><img src="assets/img/sang-loc-2.jpg" alt="Sơ đồ di truyền bệnh Thalassemia (tan máu bẩm sinh)" loading="lazy" width="1920" height="1080"><span>VTV.VN</span></div>
         <div class="paper-body"><h3><span class="src-tag">[VTV.vn]</span> Chung tay vì một Việt Nam không còn Thalassemia</h3><a class="link" href="https://ivfdongdo.com/tin-tuc/news/vtv-vn-chung-tay-vi-mot-viet-nam-khong-con-thalassemia/">Đọc bài viết</a></div>
       </article>
       <article class="paper rv">
-        <div class="paper-src"><span>KENH14.VN</span><svg viewBox="0 0 24 24" width="56" height="56" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h12a1 1 0 0 1 1 1v13H6a2 2 0 0 1-2-2z"/><path d="M17 9h2a1 1 0 0 1 1 1v7a2 2 0 0 1-2 2h-1"/><path d="M7 9h7M7 12.5h7M7 16h4"/></svg></div>
+        <div class="paper-img"><img src="assets/img/ngo-thanh-van-4-4.jpg" alt="Ngô Thanh Vân mang thai lần đầu ở tuổi U50" loading="lazy" width="1200" height="715"><span>KENH14.VN</span></div>
         <div class="paper-body"><h3><span class="src-tag">[Kenh14.vn]</span> Ngô Thanh Vân mang thai lần đầu ở tuổi U50</h3><a class="link" href="https://ivfdongdo.com/tin-tuc/bao-chi/ngo-thanh-van-mang-thai-lan-dau-o-tuoi-u50/">Đọc bài viết</a></div>
       </article>
       <article class="paper rv">
@@ -1206,7 +1235,7 @@ select.input{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3
         <div class="paper-body"><h3><span class="src-tag">[Thoidai.com.vn]</span> Đông Đô IVF Center lọt “Top 10 Thương hiệu nổi tiếng ASEAN 2025”, khẳng định vị thế y học Việt Nam trên bản đồ quốc tế</h3><a class="link" href="https://ivfdongdo.com/tin-tuc/thoidai-com-vn-dong-do-ivf-center-lot-top-10-thuong-hieu-noi-tieng-asean-2025-khang-dinh-vi-the-y-hoc-viet-nam-tren-ban-do-quoc-te/">Đọc bài viết</a></div>
       </article>
       <article class="paper rv">
-        <div class="paper-src"><span>VIETNAMNET.VN</span><svg viewBox="0 0 24 24" width="56" height="56" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h12a1 1 0 0 1 1 1v13H6a2 2 0 0 1-2-2z"/><path d="M17 9h2a1 1 0 0 1 1 1v7a2 2 0 0 1-2 2h-1"/><path d="M7 9h7M7 12.5h7M7 16h4"/></svg></div>
+        <div class="paper-img"><img src="assets/img/pgt-21.jpg" alt="Hệ thống vi thao tác trong phòng Lab sàng lọc di truyền phôi" loading="lazy" width="1829" height="1029"><span>VIETNAMNET.VN</span></div>
         <div class="paper-body"><h3><span class="src-tag">[Vietnamnet.vn]</span> Phát hiện 41.000 trẻ mắc dị tật mỗi năm và ‘lối thoát’ từ sàng lọc gene</h3><a class="link" href="https://ivfdongdo.com/tin-tuc/bao-chi/vietnamnet-vn-phat-hien-41-000-tre-mac-di-tat-moi-nam-va-loi-thoat-tu-sang-loc-gene/">Đọc bài viết</a></div>
       </article>
     </div>
@@ -1348,6 +1377,32 @@ select.input{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3
       strip.addEventListener('dragstart',function(e){e.preventDefault()});
     }
     show(0,false);
+  })();
+
+  /* ----- Câu chuyện: bấm mở video YouTube trong khung lớn ----- */
+  (function(){
+    var modal=document.createElement('div'); modal.className='yt-modal'; modal.setAttribute('role','dialog'); modal.setAttribute('aria-modal','true'); modal.setAttribute('aria-label','Video');
+    modal.innerHTML='<div class="yt-modal-box"><button class="yt-modal-x" type="button" aria-label="Đóng"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>';
+    document.body.appendChild(modal);
+    var box=modal.querySelector('.yt-modal-box'), last=null;
+    function open(id,title,from){
+      var f=document.createElement('iframe');
+      f.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0&playsinline=1';
+      f.title=title; f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen=true;
+      box.appendChild(f); last=from; modal.classList.add('open'); document.documentElement.style.overflow='hidden';
+      modal.querySelector('.yt-modal-x').focus();
+    }
+    function close(){
+      modal.classList.remove('open'); document.documentElement.style.overflow='';
+      var f=box.querySelector('iframe'); if(f) f.remove();
+      if(last&&last.focus) last.focus();
+    }
+    document.addEventListener('click',function(e){
+      var b=e.target.closest&&e.target.closest('.story-video [data-yt]');
+      if(b){var card=b.closest('.story-video'); open(b.getAttribute('data-yt'),card.querySelector('h3').textContent,b); return}
+      if(e.target===modal||(e.target.closest&&e.target.closest('.yt-modal-x'))) close();
+    });
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'&&modal.classList.contains('open')) close()});
   })();
 
   /* ----- Băng chuyền: mũi tên, vuốt, kéo chuột, phím mũi tên ----- */
