@@ -201,6 +201,7 @@ main,.footer{overflow-x:clip}
 .hs-slide{position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity .28s ease}
 .hs-slide.is-active{opacity:1;z-index:1;pointer-events:auto}
 .hero-slider .hs-slide img{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;object-fit:cover}
+.hs-slide>a{position:absolute;inset:0;display:block;cursor:pointer}
 .hs-dots{display:flex;align-items:center}
 .hs-dot{padding:8px 4px;border:0;background:none;cursor:pointer;line-height:0}
 .hs-dot i{display:block;position:relative;overflow:hidden;width:8px;height:8px;border-radius:99px;background:#e6b9cb;transition:width .35s cubic-bezier(.2,.7,.2,1),background .3s}
@@ -212,7 +213,7 @@ main,.footer{overflow-x:clip}
 .hs-paused .hs-dot.on i::after{animation-play-state:paused}
 @keyframes hsFill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @media(max-width:720px){.hero-key{font-size:21px}.hero-foot{margin-top:20px;justify-content:center}}
-@media(min-width:960px){.hero{padding:24px 0 24px}.hero-grid{grid-template-columns:1fr 1fr;gap:64px}}
+@media(min-width:960px){.hero{padding:24px 0 24px}.hero-grid{grid-template-columns:.88fr 1.12fr;gap:64px}.hero-slider{aspect-ratio:1.28/1}}
 
 /* ---------- Stats ---------- */
 .stats{padding:12px 0 40px}
@@ -815,9 +816,9 @@ select.input{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3
     </div>
     <figure class="hero-fig">
       <div class="hero-frame"><div class="hero-img hero-slider h-in" id="hero-slider" role="group" aria-roledescription="carousel" aria-label="Hình ảnh Đông Đô IVF Center">
-        <div class="hs-slide is-active"><img src="assets/img/hero.jpg" alt="Bác sĩ Đông Đô IVF Center chúc mừng khách hàng sau thủ thuật" width="885" height="584"></div>
-        <div class="hs-slide" aria-hidden="true"><img src="assets/img/story-song-sinh.jpg" alt="Hai bé song sinh chào đời tại Đông Đô IVF Center" width="376" height="376"></div>
-        <div class="hs-slide" aria-hidden="true"><img src="assets/img/priority.jpg" alt="Nhân viên Đông Đô IVF Center hỗ trợ khách hàng" width="481" height="319"></div>
+        <div class="hs-slide is-active"><a href="https://ivfdongdo.com/mienphikham/" target="_blank" rel="noopener" aria-label="Ưu đãi Sinh Nhật 7 năm"><img src="assets\img\Sinh nhật 2.jpg" alt="Ưu đãi Sinh Nhật 7 năm" width="885" height="584"></a></div>
+        <div class="hs-slide" aria-hidden="true"><a href="https://ivfdongdo.com/kien-thuc/ivf/tru-dong-trung/" target="_blank" rel="noopener" tabindex="-1" aria-label="Trữ Trứng Bảo vệ đặc quyền"><img src="assets\img\Trữ trứng.jpg" alt="Trữ Trứng Bảo vệ đặc quyền" width="376" height="376"></a></div>
+        <div class="hs-slide" aria-hidden="true"><a href="#" target="_blank" rel="noopener" tabindex="-1" aria-label="Bác Cương và Gia Đình Hồ Ngọc Hà"></a><img src="assets\img\bac-si-tang-duc-cuong-anh-bia-07-01.jpg" alt="Bác Cương và Gia Đình Hồ Ngọc Hà" width="481" height="319"></div>
       </div></div>
       <div class="hero-foot">
         <div class="hs-dots" id="hs-dots" role="group" aria-label="Chọn ảnh"></div>
