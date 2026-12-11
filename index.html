@@ -1152,7 +1152,8 @@
       }
 
       .nav-bar .nav-menu {
-        border-top: 1px solid var(--line)
+        border-top: 1px solid var(--line);
+        border-bottom: 1px solid var(--line)
       }
 
       .nav-in .nav-cta {
@@ -1459,7 +1460,7 @@
       height: 34px;
       fill: none;
       stroke: currentColor;
-      stroke-width: 1.5;
+      stroke-width: 1.3;
       stroke-linecap: round;
       stroke-linejoin: round
     }
@@ -1836,7 +1837,7 @@
       height: 22px;
       fill: none;
       stroke: currentColor;
-      stroke-width: 1.7;
+      stroke-width: 2;
       stroke-linecap: round;
       stroke-linejoin: round
     }
@@ -1908,8 +1909,9 @@
       }
 
       #strength-title {
-        font-size: clamp(23px, 1.95vw, 35px);
-        white-space: nowrap;
+        font-size: clamp(30px, 2.4vw, 38px);
+        white-space: normal;
+        text-wrap: balance;
         letter-spacing: -.03em
       }
     }
@@ -4554,7 +4556,7 @@
       transform: scale(.94);
       transition: transform .45s cubic-bezier(.25, 1.2, .4, 1), opacity .25s
     }
-    .svc-tab svg { flex: none; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round }
+    .svc-tab svg { flex: none; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.1; stroke-linecap: round; stroke-linejoin: round }
     .svc-tab span { white-space: nowrap }
     .svc-tab:hover { border-color: var(--brand); color: var(--brand) }
     /* thẻ đang chọn: cả thẻ (nền + chữ) nghiêng nhẹ và nổi lên; chỉ nền được phóng nhẹ, chữ không phóng */
@@ -4677,6 +4679,191 @@
       .play i, .yt-ico i { width: 34px; height: 24px; border-radius: 8px }
       .play i::after, .yt-ico i::after { left: 13px; top: 6px; border-width: 6px 0 6px 10px }
     }
+
+    /* ===== Tinh chỉnh giao diện v2 (bản thử) ===== */
+    /* Màu: nền trắng ấm, navy làm chữ/khung, hồng chỉ dùng cho điểm nhấn và hành động */
+    :root { --bg-2: #faf6f7; --line: #ebe2e6; --line-soft: #f3ecef; --r-md: 12px; --r-lg: 14px; --pink-soft: #fbe9f0; --ink-2: #454f69; --ink-3: #66718a }
+    .h-section .hl, .h-display .accent, .hero-key .hl, .foot-logo .accent {
+      background-image: none !important; -webkit-background-clip: border-box !important; background-clip: border-box !important;
+      -webkit-text-fill-color: currentColor !important; color: var(--brand) !important
+    }
+
+    /* Icon: Phosphor Light, một màu navy, không ô nền */
+    svg.ph { fill: currentColor !important; stroke: none !important }
+    .q-ico, .str-ico, .why-ico { background: none !important; box-shadow: none !important; border-radius: 0 !important; width: auto !important; height: auto !important; color: var(--navy) !important }
+    .q-ico svg.ph { width: 38px; height: 38px }
+    .quick-item a:hover .q-ico { background: none !important; box-shadow: none !important; transform: none; color: var(--brand) !important }
+    .str-ico { margin: 0 0 12px !important; align-self: flex-start; justify-content: flex-start !important }
+    .str-ico svg.ph { width: 34px; height: 34px }
+    .why-ico svg.ph { width: 36px; height: 36px }
+    .why-ico svg:not(.ph) { width: 36px; height: 36px; stroke-width: 1.4; stroke: var(--navy) }
+    .svc-tab svg.ph { width: 22px; height: 22px }
+    .str-badge .str-ico { width: 40px !important; height: 40px !important; display: inline-flex; align-items: center; justify-content: center; background: #fff !important; border-radius: 10px !important; color: var(--brand) !important }
+    .str-badge .str-ico svg.ph { width: 24px; height: 24px }
+
+    /* Bố cục mở: bỏ khung thẻ ở các khối liệt kê, dùng đường kẻ mảnh */
+    .quick-row { background: transparent !important; border: 0 !important; border-top: 1px solid var(--line) !important; border-bottom: 1px solid var(--line) !important; border-radius: 0 !important; box-shadow: none !important }
+    .str-card.tile { background: transparent !important; border: 0 !important; border-top: 1px solid var(--line) !important; border-radius: 0 !important; box-shadow: none !important; padding: 20px 4px 8px !important; transform: none !important }
+    .str-card.tile:hover { box-shadow: none !important }
+    .why-card { background: transparent !important; border: 0 !important; border-top: 1px solid var(--navy) !important; border-radius: 0 !important; box-shadow: none !important; padding: 24px 4px 12px !important }
+    .why-card:hover { transform: none !important; box-shadow: none !important }
+    .why-no { color: var(--line) !important; font-size: 40px }
+    .why-grid { gap: 40px 56px }
+    .why-list { border-top-color: var(--line) !important }
+
+    /* Thẻ ảnh/công nghệ: giữ khung mảnh, bỏ bóng */
+    .case-card, .tech-card, .svc-panels, .team-feature, .person, .story-card { box-shadow: none !important; border-color: var(--line) !important }
+    .case-card:hover, .tech-card:hover { box-shadow: none !important }
+    .stats-row { box-shadow: none !important }
+
+    /* Chi tiết trang trí */
+    .play, .yt-ico { background: #fff !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; box-shadow: none !important }
+    .str-inset { box-shadow: none !important; border-radius: 12px !important }
+    .str-badge { box-shadow: none !important; border-radius: 12px !important }
+
+
+    /* ===== v3: 3 khối đổi phong cách ===== */
+    /* 1) Thanh dịch vụ nhanh: bảng điều hướng 4 cột, mỗi ô có icon, chữ và mũi tên */
+    .quick-row { display: grid !important; grid-template-columns: repeat(4, 1fr) !important; gap: 0 !important; padding: 0 !important; border: 1px solid var(--line) !important; border-radius: 14px !important; overflow: hidden; background: #fff !important }
+    .quick-item { border-right: 1px solid var(--line); border-bottom: 1px solid var(--line) }
+    .quick-item:nth-child(4n) { border-right: 0 }
+    .quick-item:nth-child(n+5) { border-bottom: 0 }
+    .quick-item a { flex-direction: row !important; justify-content: flex-start !important; text-align: left !important; gap: 14px !important; padding: 22px 22px !important; height: 100%; transition: background .2s }
+    .quick-item a::after { content: ""; margin-left: auto; width: 8px; height: 8px; border-top: 2px solid var(--ink-3); border-right: 2px solid var(--ink-3); transform: rotate(45deg); transition: transform .2s, border-color .2s; flex: none }
+    .quick-item a:hover { background: var(--pink-soft) }
+    .quick-item a:hover::after { border-color: var(--brand); transform: translateX(3px) rotate(45deg) }
+    .q-ico svg.ph { width: 32px !important; height: 32px !important }
+    .q-txt { font-size: 16.5px !important; white-space: normal !important; text-wrap: balance }
+    @media(max-width:900px) {
+      .quick-row { grid-template-columns: repeat(2, 1fr) !important }
+      .quick-item:nth-child(4n) { border-right: 1px solid var(--line) }
+      .quick-item:nth-child(2n) { border-right: 0 }
+      .quick-item:nth-child(n+5) { border-bottom: 1px solid var(--line) }
+      .quick-item:nth-child(n+7) { border-bottom: 0 }
+      .quick-item a { padding: 16px 14px !important; gap: 10px !important }
+      .q-ico svg.ph { width: 28px !important; height: 28px !important }
+      .q-txt { font-size: 15px !important }
+    }
+
+    /* 2) Thế mạnh: danh sách thu gọn, mở từng mục */
+    .str-cards { grid-template-columns: 1fr !important; gap: 0 !important }
+    .str-card.tile { padding: 0 !important; border-top: 0 !important; border-bottom: 1px solid var(--line) !important; display: block !important }
+    .str-cards .str-card:first-child { border-top: 1px solid var(--line) !important }
+    .str-card h3 { margin: 0 !important; font-size: 19px }
+    .str-hd { all: unset; box-sizing: border-box; display: flex; align-items: center; gap: 16px; width: 100%; padding: 18px 4px; cursor: pointer; color: var(--navy); font-weight: 700; line-height: 1.3 }
+    .str-hd:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; border-radius: 6px }
+    .str-hd .str-ico { margin: 0 !important; flex: none }
+    .str-hd .str-ico svg.ph { width: 30px; height: 30px }
+    .str-t { flex: 1 }
+    .str-pm { position: relative; flex: none; width: 22px; height: 22px; border-radius: 50%; border: 1px solid var(--line); transition: background .2s, border-color .2s }
+    .str-pm::before, .str-pm::after { content: ""; position: absolute; left: 50%; top: 50%; width: 10px; height: 1.5px; background: var(--navy); transform: translate(-50%, -50%); transition: transform .25s, background .2s }
+    .str-pm::after { transform: translate(-50%, -50%) rotate(90deg) }
+    .str-hd:hover .str-pm { border-color: var(--brand) }
+    .str-card.is-open .str-pm { background: var(--brand); border-color: var(--brand) }
+    .str-card.is-open .str-pm::before, .str-card.is-open .str-pm::after { background: #fff }
+    .str-card.is-open .str-pm::after { transform: translate(-50%, -50%) rotate(0deg) }
+    .str-bd { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .3s ease }
+    .str-card.is-open .str-bd { grid-template-rows: 1fr }
+    .str-bd p { overflow: hidden; min-height: 0; margin: 0; padding: 0 38px 0 50px; color: var(--ink-2) }
+    .str-card.is-open .str-bd p { padding-bottom: 20px }
+
+    /* 3) Nguyên nhân thất bại: bảng 4 hàng, số lớn bên trái, mục chia 2 cột */
+    .why-grid { grid-template-columns: 1fr !important; gap: 0 !important; margin-top: 32px }
+    .why-card { display: grid !important; grid-template-columns: 170px minmax(220px, 300px) 1fr; column-gap: 32px; align-items: start; padding: 30px 0 !important; border-top: 1px solid var(--line) !important }
+    .why-card:first-child { border-top: 1px solid var(--navy) !important }
+    .why-card:last-child { border-bottom: 1px solid var(--line) }
+    .why-top { flex-direction: row-reverse; justify-content: flex-end; align-items: center; gap: 16px }
+    .why-no { font-size: 50px !important; font-weight: 300 !important; color: var(--brand) !important; letter-spacing: -.02em }
+    .why-ico svg.ph, .why-ico svg:not(.ph) { width: 30px !important; height: 30px !important }
+    .why-card h3 { margin: 6px 0 0 !important; font-size: 22px }
+    .why-list { margin: 0 !important; padding: 0 !important; border-top: 0 !important; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 32px }
+    .why-list li, .why-list li b { font-weight: 500 !important; font-size: 16.5px }
+    .why-list li::before { top: 10px; width: 5px; height: 5px }
+    @media(max-width:1100px) {
+      .why-card { grid-template-columns: 1fr; row-gap: 12px; padding: 24px 0 !important }
+      .why-top { flex-direction: row; justify-content: space-between }
+      .why-card h3 { margin: 0 !important }
+    }
+    @media(max-width:620px) { .why-list { grid-template-columns: 1fr } }
+
+
+    .why-card { grid-template-columns: 130px 250px 1fr !important }
+    .why-list { display: block !important; column-count: 2; column-gap: 44px }
+    .why-list li { break-inside: avoid; margin: 0 0 11px }
+    @media(max-width:1100px) { .why-card { grid-template-columns: 1fr !important } }
+    @media(max-width:620px) { .why-list { column-count: 1 } }
+
+    .str-badge .str-ico { margin: 0 !important; align-self: center; flex: none }
+    .str-badge .str-ico { justify-content: center !important }
+
+    /* Nút video ở góc trên-trái để không che chữ trên ảnh bìa */
+    .story-video .yt-ico { bottom: auto !important; top: 14px }
+    @media(max-width:720px) { .story-video .yt-ico { top: 10px; bottom: auto !important } }
+
+    /* v4: Ca khó và Báo chí - bố cục mở, bỏ khung thẻ */
+    .cases-grid { gap: 40px 28px }
+    .cases-grid .tech-card { background: transparent !important; border: 0 !important; border-radius: 0 !important; overflow: visible !important; box-shadow: none !important }
+    .cases-grid .tech-card > img { border-radius: 10px; display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover }
+    .cases-grid .tech-card > div { padding: 16px 2px 0 !important }
+
+    /* Báo chí: giữ nguyên kiểu của file gốc */
+    #bao-chi { background: #fef6f9 }
+    #bao-chi .paper { --r-md: 18px; border: 1px solid #f1d6e1 !important; border-radius: 18px !important }
+
+    /* ---------- Booking: ảnh chuyên gia ---------- */
+    .booking-doc { display: none; margin: 0 }
+    .booking-doc figcaption { margin-top: 26px; display: grid; gap: 2px }
+    .booking-doc figcaption b { font-size: 17px; font-weight: 700; color: var(--navy); line-height: 1.35 }
+    .booking-doc figcaption span { font-size: 15px; color: var(--ink-2) }
+    @media(min-width:1200px) {
+      .booking-grid { grid-template-columns: 250px minmax(0, 1fr) minmax(0, 1.2fr) !important; gap: 48px !important }
+      .booking-doc { display: block }
+    }
+    /* Hướng B: ảnh tách nền, đầu vượt khỏi khối màu */
+    .booking-doc .cut { position: relative; height: 360px }
+    .booking-doc .cut::before { content: ""; position: absolute; left: 0; bottom: 0; width: 100%; aspect-ratio: 1; border-radius: 50%; background: linear-gradient(180deg, #fbd3df 0%, #f2a3bd 100%) }
+    .booking-doc .cut::after { content: ""; position: absolute; left: -12px; bottom: -12px; width: calc(100% + 24px); aspect-ratio: 1; border-radius: 50%; border: 1.5px solid var(--brand); opacity: .5 }
+    .booking-doc .cut img { position: absolute; left: 50%; bottom: 0; height: 100%; width: auto; max-width: none; transform: translateX(-50%); z-index: 1; clip-path: inset(0 2px 0 2px round 0 0 125px 125px) }
+
+    /* Thử: nền gradient nhẹ cùng một tông hồng cho khối tư vấn */
+    .sec.dark { background: linear-gradient(120deg, #f0447f 0%, #d81e5b 48%, #a8134a 100%) }
+
+    /* Thử: ảnh tràn sát mép trái, chữ và form ở nửa phải */
+    @media(min-width:1100px) {
+      .sec.dark { padding: 0; overflow: hidden }
+      .sec.dark .consult-grid { max-width: none; padding: 0; gap: 0; grid-template-columns: minmax(0, 45%) minmax(0, 1fr); align-items: stretch }
+      .sec.dark .consult-photo { position: relative; max-width: none; margin: 0; border-radius: 0; min-height: 100% }
+      .sec.dark .consult-photo img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; aspect-ratio: auto; object-fit: cover; object-position: 50% 30%; margin: 0 }
+      .sec.dark .consult-copy { padding: 80px max(24px, calc((100vw - 1320px) / 2 + 24px)) 80px clamp(40px, 3.6vw, 72px) }
+    }
+
+    /* Logo hoa trắng chìm ở góc phải-dưới */
+    @media(min-width:1100px) {
+      .sec.dark { position: relative }
+      .sec.dark::after { content: ""; position: absolute; right: -70px; bottom: -90px; width: 440px; height: 440px; background: url("assets/img/cropped-ICON-192x192.png") center / contain no-repeat; filter: brightness(0) invert(1); opacity: .07; pointer-events: none; z-index: 0 }
+      .sec.dark .consult-copy { position: relative; z-index: 1 }
+    }
+
+    /* Dấu nháy loop ở ô nhập số điện thoại khi chưa bấm vào */
+    .consult-field { position: relative; flex: 1 1 220px; display: flex }
+    .consult-field .input { flex: 1 1 auto; width: 100% }
+    .fake-caret { position: absolute; left: 23px; top: 50%; width: 2px; height: 20px; margin-top: -10px; border-radius: 1px; background: var(--brand); pointer-events: none; animation: caretBlink 1.1s steps(1) infinite }
+    .consult-field .input:focus + .fake-caret, .consult-field .input:not(:placeholder-shown) + .fake-caret { display: none }
+    @keyframes caretBlink { 0%, 55% { opacity: 1 } 56%, 100% { opacity: 0 } }
+    @media(prefers-reduced-motion:reduce) { .fake-caret { animation: none } }
+
+    /* Ô nhập trong khối tư vấn: chữ và dấu nháy phải có màu tối (trước đó kế thừa màu trắng) */
+    .consult-row .input { color: var(--ink); caret-color: var(--brand) }
+
+    /* Báo lỗi đỏ ở các ô nhập */
+    .field-err { margin: 6px 2px 0; font-size: 14px; line-height: 1.4; font-weight: 600; color: #d92d20 }
+    .field-err[hidden] { display: none }
+    .input.is-invalid { border-color: #d92d20 !important; background: #fff6f5; box-shadow: 0 0 0 3px rgba(217, 45, 32, .14) }
+    .input.is-invalid:focus { box-shadow: 0 0 0 3px rgba(217, 45, 32, .25) }
+    .consult-form .field-err { display: inline-block; margin-top: 10px; padding: 6px 12px; border-radius: 10px; background: #fff; color: #c01f14 }
+    .consult-form .field-err[hidden] { display: none }
+    .consult-row .input.is-invalid { border: 2px solid #d92d20 !important; background: #fff }
+    .consult-row .input.is-invalid ~ .fake-caret { display: none }
 </style>
 </head>
 
@@ -4902,50 +5089,14 @@
     <section class="quick" aria-label="Lối tắt">
       <div class="wrap">
         <ul class="quick-row">
-          <li class="rv quick-item"><a href="https://ivfdongdo.com/"><span class="q-ico"><svg viewBox="0 0 24 24"
-                  aria-hidden="true">
-                  <path
-                    d="M3 8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4z" />
-                  <path d="m9 15 6-6" />
-                  <circle cx="9.3" cy="9.3" r=".9" />
-                  <circle cx="14.7" cy="14.7" r=".9" />
-                </svg></span><span class="q-txt">Ưu đãi mới nhất</span></a></li>
-          <li class="rv quick-item"><a href="https://ivfdongdo.com/"><span class="q-ico"><svg viewBox="0 0 24 24"
-                  aria-hidden="true">
-                  <path d="M9 3h6l-1.5 3h-3z" />
-                  <path d="M8.5 6C5 9 4 12 4 15a5 5 0 0 0 5 5h6a5 5 0 0 0 5-5c0-3-1-6-4.5-9" />
-                  <path
-                    d="M12 10v7M14 11.5c-.4-.6-1.1-1-2-1-1.1 0-2 .6-2 1.4 0 2 4 1 4 3 0 .8-.9 1.4-2 1.4-.9 0-1.6-.4-2-1" />
-                </svg></span><span class="q-txt">Bảng giá</span></a></li>
-          <li class="rv quick-item"><a href="#dat-lich"><span class="q-ico"><svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M20 11V7a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h5M16 3v4M8 3v4M4 10h16" />
-                  <circle cx="17" cy="17" r="4" />
-                  <path d="M17 15v2l1.2 1" />
-                </svg></span><span class="q-txt">Đặt lịch&nbsp;hẹn</span></a></li>
-          <li class="rv quick-item"><a href="#ky-thuat"><span class="q-ico"><svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3" />
-                  <path d="M7.5 15h9" />
-                </svg></span><span class="q-txt">Dịch vụ IVF</span></a></li>
-          <li class="rv quick-item"><a href="#doi-ngu"><span class="q-ico"><svg viewBox="0 0 24 24" aria-hidden="true">
-                  <circle cx="12" cy="7.5" r="3.5" />
-                  <path d="M5 21a7 7 0 0 1 14 0" />
-                  <path d="M12 15v4M10 17h4" />
-                </svg></span><span class="q-txt">Đội ngũ bác sĩ</span></a></li>
-          <li class="rv quick-item"><a href="#stories"><span class="q-ico"><svg viewBox="0 0 24 24" aria-hidden="true">
-                  <circle cx="12" cy="9" r="6" />
-                  <path d="m12 6.2.9 1.8 2 .3-1.4 1.4.3 2-1.8-.9-1.8.9.3-2-1.4-1.4 2-.3z" />
-                  <path d="M8.5 14 7 21l5-2.5 5 2.5-1.5-7" />
-                </svg></span><span class="q-txt">Khách hàng thành công</span></a></li>
-          <li class="rv quick-item"><a href="#footer"><span class="q-ico"><svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M3 21h18M5 21V8l7-4 7 4v13" />
-                  <path d="M12 10v5M9.5 12.5h5" />
-                  <path d="M10 21v-3h4v3" />
-                </svg></span><span class="q-txt">Thông tin bệnh viện</span></a></li>
-          <li class="rv quick-item"><a href="https://ivfdongdo.com/"><span class="q-ico"><svg viewBox="0 0 24 24"
-                  aria-hidden="true">
-                  <path
-                    d="M2 5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16a2 2 0 0 0-2-2H2zM22 5a2 2 0 0 0-2-2h-6a2 2 0 0 0-2 2v16a2 2 0 0 1 2-2h8z" />
-                </svg></span><span class="q-txt">Tin tức &amp; Sự kiện</span></a></li>
+          <li class="rv quick-item"><a href="https://ivfdongdo.com/"><span class="q-ico"><svg class="ph" viewBox="0 0 256 256" aria-hidden="true"><path d="M224.42,104.2c-3.9-4.07-7.93-8.27-9.55-12.18-1.5-3.63-1.58-9-1.67-14.68-.14-9.38-.3-20-7.42-27.12S188,42.94,178.66,42.8c-5.68-.09-11-.17-14.68-1.67-3.91-1.62-8.11-5.65-12.18-9.55C145.16,25.22,137.64,18,128,18s-17.16,7.22-23.8,13.58c-4.07,3.9-8.27,7.93-12.18,9.55-3.63,1.5-9,1.58-14.68,1.67-9.38.14-20,.3-27.12,7.42S42.94,68,42.8,77.34c-.09,5.68-.17,11-1.67,14.68-1.62,3.91-5.65,8.11-9.55,12.18C25.22,110.84,18,118.36,18,128s7.22,17.16,13.58,23.8c3.9,4.07,7.93,8.27,9.55,12.18,1.5,3.63,1.58,9,1.67,14.68.14,9.38.3,20,7.42,27.12S68,213.06,77.34,213.2c5.68.09,11,.17,14.68,1.67,3.91,1.62,8.11,5.65,12.18,9.55C110.84,230.78,118.36,238,128,238s17.16-7.22,23.8-13.58c4.07-3.9,8.27-7.93,12.18-9.55,3.63-1.5,9-1.58,14.68-1.67,9.38-.14,20-.3,27.12-7.42s7.28-17.74,7.42-27.12c.09-5.68.17-11,1.67-14.68,1.62-3.91,5.65-8.11,9.55-12.18C230.78,145.16,238,137.64,238,128S230.78,110.84,224.42,104.2Zm-8.66,39.29c-4.67,4.87-9.5,9.91-12,15.91-2.38,5.74-2.48,12.52-2.58,19.08-.11,7.44-.23,15.14-3.9,18.82s-11.38,3.79-18.82,3.9c-6.56.1-13.34.2-19.08,2.58-6,2.48-11,7.31-15.91,12-5.25,5-10.68,10.24-15.49,10.24s-10.24-5.21-15.5-10.24c-4.86-4.67-9.9-9.5-15.9-12-5.74-2.38-12.52-2.48-19.08-2.58-7.44-.11-15.14-.23-18.82-3.9s-3.79-11.38-3.9-18.82c-.1-6.56-.2-13.34-2.58-19.08-2.48-6-7.31-11-12-15.91C35.21,138.24,30,132.81,30,128s5.21-10.24,10.24-15.49c4.67-4.87,9.5-9.91,12-15.91,2.38-5.74,2.48-12.52,2.58-19.08.11-7.44.23-15.14,3.9-18.82s11.38-3.79,18.82-3.9c6.56-.1,13.34-.2,19.08-2.58,6-2.48,11-7.31,15.91-12C117.76,35.21,123.19,30,128,30s10.24,5.21,15.5,10.24c4.86,4.67,9.9,9.5,15.9,12,5.74,2.38,12.52,2.48,19.08,2.58,7.44.11,15.14.23,18.82,3.9s3.79,11.38,3.9,18.82c.1,6.56.2,13.34,2.58,19.08,2.48,6,7.31,11,12,15.91,5,5.25,10.24,10.68,10.24,15.49S220.79,138.24,215.76,143.49ZM118,96a22,22,0,1,0-22,22A22,22,0,0,0,118,96ZM86,96a10,10,0,1,1,10,10A10,10,0,0,1,86,96Zm74,42a22,22,0,1,0,22,22A22,22,0,0,0,160,138Zm0,32a10,10,0,1,1,10-10A10,10,0,0,1,160,170Zm12.24-77.76-80,80a6,6,0,0,1-8.48-8.48l80-80a6,6,0,0,1,8.48,8.48Z"/></svg></span><span class="q-txt">Ưu đãi mới nhất</span></a></li>
+          <li class="rv quick-item"><a href="https://ivfdongdo.com/"><span class="q-ico"><svg class="ph" viewBox="0 0 256 256" aria-hidden="true"><path d="M224.56,103.81C213.43,97.75,198.47,93.39,182,91.34V84c0-12.12-9.58-23.1-27-30.93C139.16,45.93,118.2,42,96,42S52.84,45.93,37,53.07C19.58,60.9,10,71.88,10,84v40c0,12.12,9.58,23.1,27,30.93,10.49,4.72,23.21,8,37,9.73V172c0,12.12,9.58,23.1,27,30.93C116.84,210.07,137.8,214,160,214s43.16-3.93,59-11.07c17.39-7.83,27-18.81,27-30.93V132C246,121.35,238.39,111.34,224.56,103.81Zm-5.74,10.54C228.61,119.68,234,126,234,132c0,14.19-30.39,30-74,30a166.9,166.9,0,0,1-21.21-1.34A110.79,110.79,0,0,0,155,154.93c17.39-7.83,27-18.81,27-30.93V103.43C196.4,105.36,209.3,109.16,218.82,114.35ZM108.16,153.58c-3.92.27-8,.42-12.16.42-5.3,0-10.4-.24-15.28-.67a2.22,2.22,0,0,0-.37,0c-3.58-.33-7-.77-10.35-1.3V124.12A178,178,0,0,0,96,126a178,178,0,0,0,26-1.88V152c-4.34.69-8.91,1.22-13.69,1.56ZM170,105.89V124c0,9.54-13.75,19.8-36,25.51V121.85a115,115,0,0,0,21-6.92A66.2,66.2,0,0,0,170,105.89ZM96,54c43.61,0,74,15.81,74,30s-30.39,30-74,30S22,98.19,22,84,52.39,54,96,54ZM22,124V105.89a66.2,66.2,0,0,0,15,9,115,115,0,0,0,21,6.92v27.66C35.75,143.8,22,133.54,22,124Zm64,48v-6.28c3.3.18,6.63.28,10,.28q5.91,0,11.66-.37A123.17,123.17,0,0,0,122,169.84v27.67C99.75,191.8,86,181.54,86,172Zm48,28V172.1a177.84,177.84,0,0,0,26,1.9,178,178,0,0,0,26-1.88V200a170,170,0,0,1-52,0Zm64-2.49V169.85a115,115,0,0,0,21-6.92,66.2,66.2,0,0,0,15-9V172C234,181.54,220.25,191.8,198,197.51Z"/></svg></span><span class="q-txt">Bảng giá</span></a></li>
+          <li class="rv quick-item"><a href="#dat-lich"><span class="q-ico"><svg class="ph" viewBox="0 0 256 256" aria-hidden="true"><path d="M208,34H182V24a6,6,0,0,0-12,0V34H86V24a6,6,0,0,0-12,0V34H48A14,14,0,0,0,34,48V208a14,14,0,0,0,14,14H208a14,14,0,0,0,14-14V48A14,14,0,0,0,208,34ZM48,46H74V56a6,6,0,0,0,12,0V46h84V56a6,6,0,0,0,12,0V46h26a2,2,0,0,1,2,2V82H46V48A2,2,0,0,1,48,46ZM208,210H48a2,2,0,0,1-2-2V94H210V208A2,2,0,0,1,208,210Zm-39.76-86.24a6,6,0,0,1,0,8.48l-48,48a6,6,0,0,1-8.48,0l-24-24a6,6,0,0,1,8.48-8.48L116,167.51l43.76-43.75A6,6,0,0,1,168.24,123.76Z"/></svg></span><span class="q-txt">Đặt lịch&nbsp;hẹn</span></a></li>
+          <li class="rv quick-item"><a href="#ky-thuat"><span class="q-ico"><svg class="ph" viewBox="0 0 256 256" aria-hidden="true"><path d="M220,200.8,158,97.48V38h10a6,6,0,0,0,0-12H88a6,6,0,0,0,0,12H98V97.48L36,200.8A14,14,0,0,0,48,222H208a14,14,0,0,0,12-21.2ZM109.15,102.23a6,6,0,0,0,.85-3.09V38h36V99.14a6,6,0,0,0,.85,3.09l39.65,66.08c-12.41,3.16-30.86,3-55.79-9.66-16.94-8.58-33-12.8-47.83-12.64ZM209.72,209a2,2,0,0,1-1.74,1H48a2,2,0,0,1-1.71-3l29-48.41c14.89-2.08,31.68,1.55,49.94,10.79C144,178.8,159.67,182,172.42,182A67.89,67.89,0,0,0,192.89,179l16.8,28A2,2,0,0,1,209.72,209Z"/></svg></span><span class="q-txt">Dịch vụ IVF</span></a></li>
+          <li class="rv quick-item"><a href="#doi-ngu"><span class="q-ico"><svg class="ph" viewBox="0 0 256 256" aria-hidden="true"><path d="M128,26A102,102,0,1,0,230,128,102.12,102.12,0,0,0,128,26ZM71.44,198a66,66,0,0,1,113.12,0,89.8,89.8,0,0,1-113.12,0ZM94,120a34,34,0,1,1,34,34A34,34,0,0,1,94,120Zm99.51,69.64a77.53,77.53,0,0,0-40-31.38,46,46,0,1,0-51,0,77.53,77.53,0,0,0-40,31.38,90,90,0,1,1,131,0Z"/></svg></span><span class="q-txt">Đội ngũ bác sĩ</span></a></li>
+          <li class="rv quick-item"><a href="#stories"><span class="q-ico"><svg class="ph" viewBox="0 0 256 256" aria-hidden="true"><path d="M214,96A86,86,0,1,0,74,162.87V240a6,6,0,0,0,2.85,5.1A5.93,5.93,0,0,0,80,246a6,6,0,0,0,2.68-.63L128,222.71l45.33,22.66A6,6,0,0,0,182,240V162.87A85.87,85.87,0,0,0,214,96ZM54,96a74,74,0,1,1,74,74A74.09,74.09,0,0,1,54,96ZM170,230.29l-39.33-19.66a6,6,0,0,0-5.36,0L86,230.29V171a85.75,85.75,0,0,0,84,0ZM128,150A54,54,0,1,0,74,96,54.06,54.06,0,0,0,128,150Zm0-96A42,42,0,1,1,86,96,42,42,0,0,1,128,54Z"/></svg></span><span class="q-txt">Khách hàng thành công</span></a></li>
+          <li class="rv quick-item"><a href="#footer"><span class="q-ico"><svg class="ph" viewBox="0 0 256 256" aria-hidden="true"><path d="M248,210H238V128a14,14,0,0,0-14-14H166V48a14,14,0,0,0-14-14H56A14,14,0,0,0,42,48V210H32a6,6,0,0,0,0,12H248a6,6,0,0,0,0-12Zm-24-84a2,2,0,0,1,2,2v82H166V126ZM54,48a2,2,0,0,1,2-2h96a2,2,0,0,1,2,2V210H134V160a6,6,0,0,0-6-6H80a6,6,0,0,0-6,6v50H54Zm68,162H86V166h36ZM74,96a6,6,0,0,1,6-6H98V72a6,6,0,0,1,12,0V90h18a6,6,0,0,1,0,12H110v18a6,6,0,0,1-12,0V102H80A6,6,0,0,1,74,96Z"/></svg></span><span class="q-txt">Thông tin bệnh viện</span></a></li>
+          <li class="rv quick-item"><a href="https://ivfdongdo.com/"><span class="q-ico"><svg class="ph" viewBox="0 0 256 256" aria-hidden="true"><path d="M182,112a6,6,0,0,1-6,6H96a6,6,0,0,1,0-12h80A6,6,0,0,1,182,112Zm-6,26H96a6,6,0,0,0,0,12h80a6,6,0,0,0,0-12Zm54-74V184a22,22,0,0,1-22,22H32a22,22,0,0,1-22-21.91V88a6,6,0,0,1,12,0v96a10,10,0,0,0,20,0V64A14,14,0,0,1,56,50H216A14,14,0,0,1,230,64Zm-12,0a2,2,0,0,0-2-2H56a2,2,0,0,0-2,2V184a21.84,21.84,0,0,1-2.41,10H208a10,10,0,0,0,10-10Z"/></svg></span><span class="q-txt">Tin tức &amp; Sự kiện</span></a></li>
         </ul>
       </div>
     </section>
@@ -4961,11 +5112,11 @@
 
         <div class="svc rv" data-svc>
           <div class="svc-tabs" role="tablist" aria-label="Dịch vụ chuyên sâu">
-            <button class="svc-tab is-active" type="button" role="tab" id="svc-tab-1" aria-controls="svc-panel-1" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.3 2.6 12 3.9 9.8 9.6 6.1 8.3z" fill="currentColor" stroke-width="1.2"/><path d="M7.5 1.8 9 2.3" stroke-width="1.8"/><path d="M12.4 8.4c3.7 1.2 5.2 5 3.7 8.4" stroke-width="2.3"/><path d="M5.5 15.2h6.5" stroke-width="2"/><path d="M3.5 20.4h14.2" stroke-width="2.6"/></svg><span>IVF</span><span class="svc-star" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.8 2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.6 6.6 19.5l1.1-6.1-4.5-4.2 6.1-.8z"/></svg></span></button>
-            <button class="svc-tab" type="button" role="tab" id="svc-tab-2" aria-controls="svc-panel-2" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9.2" cy="14.8" r="5.6" stroke-width="2.4"/><ellipse cx="17.4" cy="6.6" rx="4" ry="2.5" transform="rotate(-42 17.4 6.6)" fill="currentColor" stroke-width="1"/><path d="M14.6 9.2c-1.8 1.4-3.2.6-4.8 1.8-1.8 1.4-1.2 3.6-3.4 5.6-1.2 1.1-2.4 1.6-4 2.2" stroke-width="1.5"/></svg><span>IUI</span></button>
-            <button class="svc-tab" type="button" role="tab" id="svc-tab-3" aria-controls="svc-panel-3" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3v5a4 4 0 0 0 8 0V3"/><path d="M4 3h2M12 3h2"/><path d="M9 12v3a5 5 0 0 0 10 0v-1.5"/><circle cx="19" cy="12" r="2"/></svg><span>Khám &amp; Tư vấn hiếm muộn</span></button>
-            <button class="svc-tab" type="button" role="tab" id="svc-tab-4" aria-controls="svc-panel-4" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><span>Sản phụ khoa</span></button>
-            <button class="svc-tab" type="button" role="tab" id="svc-tab-5" aria-controls="svc-panel-5" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="14" r="5"/><path d="m14 10 6-6M15 4h5v5"/></svg><span>Nam khoa</span></button>
+            <button class="svc-tab is-active" type="button" role="tab" id="svc-tab-1" aria-controls="svc-panel-1" aria-selected="true"><svg class="ph" viewBox="0 0 256 256" aria-hidden="true"><path d="M224,210H199.53A85.2,85.2,0,0,0,222,152a86.1,86.1,0,0,0-80-85.77V32a14,14,0,0,0-14-14H80A14,14,0,0,0,66,32V136a14,14,0,0,0,14,14h48a14,14,0,0,0,14-14V78.26A74,74,0,0,1,182,210H32a6,6,0,0,0,0,12H224a6,6,0,0,0,0-12Zm-94-74a2,2,0,0,1-2,2H80a2,2,0,0,1-2-2V32a2,2,0,0,1,2-2h48a2,2,0,0,1,2,2ZM72,182a6,6,0,0,1,0-12h64a6,6,0,0,1,0,12Z"/></svg><span>IVF</span><span class="svc-star" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.8 2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.6 6.6 19.5l1.1-6.1-4.5-4.2 6.1-.8z"/></svg></span></button>
+            <button class="svc-tab" type="button" role="tab" id="svc-tab-2" aria-controls="svc-panel-2" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9.2" cy="14.8" r="5.6" stroke-width="2"/><ellipse cx="17.4" cy="6.6" rx="4" ry="2.5" transform="rotate(-42 17.4 6.6)" fill="currentColor" stroke-width="1"/><path d="M14.6 9.2c-1.8 1.4-3.2.6-4.8 1.8-1.8 1.4-1.2 3.6-3.4 5.6-1.2 1.1-2.4 1.6-4 2.2" stroke-width="1.5"/></svg><span>IUI</span></button>
+            <button class="svc-tab" type="button" role="tab" id="svc-tab-3" aria-controls="svc-panel-3" aria-selected="false" tabindex="-1"><svg class="ph" viewBox="0 0 256 256" aria-hidden="true"><path d="M218,160a10,10,0,1,1-10-10A10,10,0,0,1,218,160Zm-4.35,37.58A46.05,46.05,0,0,1,168,238H144a46.06,46.06,0,0,1-46-46V149.71A62,62,0,0,1,42,88V40a6,6,0,0,1,6-6H72a6,6,0,0,1,0,12H54V88a50,50,0,0,0,50,50h.67c27.2-.36,49.33-23.16,49.33-50.83V46H136a6,6,0,0,1,0-12h24a6,6,0,0,1,6,6V87.17c0,32.43-24.68,59.44-56,62.52V192a34,34,0,0,0,34,34h24a34.05,34.05,0,0,0,33.56-28.56,38,38,0,1,1,12.09.14ZM234,160a26,26,0,1,0-26,26A26,26,0,0,0,234,160Z"/></svg><span>Khám &amp; Tư vấn hiếm muộn</span></button>
+            <button class="svc-tab" type="button" role="tab" id="svc-tab-4" aria-controls="svc-panel-4" aria-selected="false" tabindex="-1"><svg class="ph" viewBox="0 0 256 256" aria-hidden="true"><path d="M178,42c-21,0-39.26,9.47-50,25.34C117.26,51.47,99,42,78,42a60.07,60.07,0,0,0-60,60c0,29.2,18.2,59.59,54.1,90.31a334.68,334.68,0,0,0,53.06,37,6,6,0,0,0,5.68,0,334.68,334.68,0,0,0,53.06-37C219.8,161.59,238,131.2,238,102A60.07,60.07,0,0,0,178,42ZM128,217.11C111.59,207.64,30,157.72,30,102A48.05,48.05,0,0,1,78,54c20.28,0,37.31,10.83,44.45,28.27a6,6,0,0,0,11.1,0C140.69,64.83,157.72,54,178,54a48.05,48.05,0,0,1,48,48C226,157.72,144.41,207.64,128,217.11Z"/></svg><span>Sản phụ khoa</span></button>
+            <button class="svc-tab" type="button" role="tab" id="svc-tab-5" aria-controls="svc-panel-5" aria-selected="false" tabindex="-1"><svg class="ph" viewBox="0 0 256 256" aria-hidden="true"><path d="M216,34H168a6,6,0,0,0,0,12h33.52L154.72,92.79a78,78,0,1,0,4.42,114.4h0a78.11,78.11,0,0,0,4.07-105.91L210,54.49V88a6,6,0,0,0,12,0V40A6,6,0,0,0,216,34ZM150.66,198.7a66,66,0,1,1,0-93.36A66.1,66.1,0,0,1,150.66,198.7Z"/></svg><span>Nam khoa</span></button>
           </div>
 
           <div class="svc-panels">
@@ -4984,7 +5135,7 @@
                 </ul>
                 <a class="btn btn-primary svc-cta" href="https://ivfdongdo.com/"><span>Tìm hiểu dịch vụ IVF</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
               </div>
-              <figure class="svc-fig"><img src="assets/img/pgt-21.jpg" alt="Hệ thống vi thao tác thực hiện IVF tại phòng Lab Đông Đô IVF Center" loading="lazy" width="1829" height="1029"></figure>
+              <figure class="svc-fig"><img src="assets\img\ivfdichvumuinhon.jpg" alt="Hệ thống vi thao tác thực hiện IVF tại phòng Lab Đông Đô IVF Center" loading="lazy" width="1829" height="1029"></figure>
             </article>
 
             <article class="svc-panel" id="svc-panel-2" role="tabpanel" aria-labelledby="svc-tab-2" hidden>
@@ -5000,7 +5151,7 @@
                 </ul>
                 <a class="btn btn-primary svc-cta" href="https://ivfdongdo.com/"><span>Tìm hiểu dịch vụ IUI</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
               </div>
-              <figure class="svc-fig"><img src="assets/img/tech-lenshooke.jpg" alt="Lọc rửa và chọn lọc tinh trùng cho IUI" loading="lazy" width="480" height="319"></figure>
+              <figure class="svc-fig"><img src="assets\img\minh họa IUI.jpg" alt="Lọc rửa và chọn lọc tinh trùng cho IUI" loading="lazy" width="480" height="319"></figure>
             </article>
 
             <article class="svc-panel" id="svc-panel-3" role="tabpanel" aria-labelledby="svc-tab-3" hidden>
@@ -5017,7 +5168,7 @@
                 </ul>
                 <a class="btn btn-primary svc-cta" href="https://ivfdongdo.com/"><span>Xem chi tiết</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
               </div>
-              <figure class="svc-fig"><img src="assets/img/chi%20phi%20lam%20ivf-35.jpg" alt="Bác sĩ Đông Đô IVF Center tư vấn trực tiếp cho cặp vợ chồng hiếm muộn" loading="lazy" width="1140" height="1140"></figure>
+              <figure class="svc-fig"><img src="assets\img\thamkhamhiemmuon.jpg" alt="Bác sĩ Đông Đô IVF Center tư vấn trực tiếp cho cặp vợ chồng hiếm muộn" loading="lazy" width="1140" height="1140"></figure>
             </article>
 
             <article class="svc-panel" id="svc-panel-4" role="tabpanel" aria-labelledby="svc-tab-4" hidden>
@@ -5034,7 +5185,7 @@
                 </ul>
                 <a class="btn btn-primary svc-cta" href="https://ivfdongdo.com/"><span>Xem chi tiết</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
               </div>
-              <figure class="svc-fig"><img src="assets/img/bac-si-tang-duc-cuong-anh-bia-07-01.jpg" alt="Gia đình đón con khỏe mạnh cùng bác sĩ Đông Đô IVF Center" loading="lazy" width="1691" height="1294"></figure>
+              <figure class="svc-fig"><img src="assets\img\sanphukhoa.jpg" alt="Gia đình đón con khỏe mạnh cùng bác sĩ Đông Đô IVF Center" loading="lazy" width="1691" height="1294"></figure>
             </article>
 
             <article class="svc-panel" id="svc-panel-5" role="tabpanel" aria-labelledby="svc-tab-5" hidden>
@@ -5051,7 +5202,7 @@
                 </ul>
                 <a class="btn btn-primary svc-cta" href="https://ivfdongdo.com/"><span>Xem chi tiết</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
               </div>
-              <figure class="svc-fig"><img src="assets/img/tech-micro-tese.jpg" alt="Vi phẫu tìm tinh trùng Micro-TESE tại Đông Đô IVF Center" loading="lazy" width="481" height="319"></figure>
+              <figure class="svc-fig"><img src="assets\img\idchvunamkhoa.jpg" alt="Vi phẫu tìm tinh trùng Micro-TESE tại Đông Đô IVF Center" loading="lazy" width="481" height="319"></figure>
             </article>
           </div>
         </div>
@@ -5068,9 +5219,7 @@
             width="885" height="584" loading="lazy">
         </div>
         <div class="str-badge rv">
-          <span class="str-ico"><svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z" />
-            </svg></span>
+          <span class="str-ico"><svg class="ph" viewBox="0 0 256 256" aria-hidden="true"><path d="M234.29,114.85l-45,38.83L203,211.75a16.4,16.4,0,0,1-24.5,17.82L128,198.49,77.47,229.57A16.4,16.4,0,0,1,53,211.75l13.76-58.07-45-38.83A16.46,16.46,0,0,1,31.08,86l59-4.76,22.76-55.08a16.36,16.36,0,0,1,30.27,0l22.75,55.08,59,4.76a16.46,16.46,0,0,1,9.37,28.86Z"/></svg></span>
           <span class="str-badge-txt"><b>IVF Priority</b><span>Private Lounge, trợ lý y tế 24/7.</span></span>
         </div>
         <div class="str-top">
@@ -5080,63 +5229,33 @@
               Hỗ trợ sinh&nbsp;sản, với quy trình thăm khám, điều trị tiện lợi cùng chi phí hợp lý.</p>
           </div>
           <div class="str-cards">
-            <article class="tile str-card rv">
-              <span class="str-ico"><svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M5 3v5a4 4 0 0 0 8 0V3" />
-                  <path d="M4 3h2M12 3h2" />
-                  <path d="M9 12v3a5 5 0 0 0 10 0v-1.5" />
-                  <circle cx="19" cy="12" r="2" />
-                </svg></span>
-              <h3>Đội ngũ chuyên gia</h3>
-              <p>Điều hành và dẫn dắt trực tiếp bởi BSCKII Tăng Đức Cương - Giám&nbsp;Đốc chuyên môn, người đã thực hiện
-                thành công hàng nghìn ca IVF.</p>
+            <article class="tile str-card rv is-open">
+              <h3><button class="str-hd" type="button" aria-expanded="true"><span class="str-ico"><svg class="ph" viewBox="0 0 256 256" aria-hidden="true"><path d="M218,160a10,10,0,1,1-10-10A10,10,0,0,1,218,160Zm-4.35,37.58A46.05,46.05,0,0,1,168,238H144a46.06,46.06,0,0,1-46-46V149.71A62,62,0,0,1,42,88V40a6,6,0,0,1,6-6H72a6,6,0,0,1,0,12H54V88a50,50,0,0,0,50,50h.67c27.2-.36,49.33-23.16,49.33-50.83V46H136a6,6,0,0,1,0-12h24a6,6,0,0,1,6,6V87.17c0,32.43-24.68,59.44-56,62.52V192a34,34,0,0,0,34,34h24a34.05,34.05,0,0,0,33.56-28.56,38,38,0,1,1,12.09.14ZM234,160a26,26,0,1,0-26,26A26,26,0,0,0,234,160Z"/></svg></span><span class="str-t">Đội ngũ chuyên gia</span><span class="str-pm" aria-hidden="true"></span></button></h3>
+              <div class="str-bd"><p>Điều hành và dẫn dắt trực tiếp bởi BSCKII Tăng Đức Cương - Giám&nbsp;Đốc chuyên môn, người đã thực hiện
+                thành công hàng nghìn ca IVF.</p></div>
             </article>
             <article class="tile str-card rv">
-              <span class="str-ico"><svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3" />
-                  <path d="M7.5 15h9" />
-                </svg></span>
-              <h3>Phòng Lab chuẩn ISO 6</h3>
-              <p>Phòng thí nghiệm được kiểm soát nghiêm ngặt về nhiệt độ - độ ẩm - chất lượng không khí nhằm tạo môi
-                trường tối ưu để nuôi cấy phôi.</p>
+              <h3><button class="str-hd" type="button" aria-expanded="false"><span class="str-ico"><svg class="ph" viewBox="0 0 256 256" aria-hidden="true"><path d="M220,200.8,158,97.48V38h10a6,6,0,0,0,0-12H88a6,6,0,0,0,0,12H98V97.48L36,200.8A14,14,0,0,0,48,222H208a14,14,0,0,0,12-21.2ZM109.15,102.23a6,6,0,0,0,.85-3.09V38h36V99.14a6,6,0,0,0,.85,3.09l39.65,66.08c-12.41,3.16-30.86,3-55.79-9.66-16.94-8.58-33-12.8-47.83-12.64ZM209.72,209a2,2,0,0,1-1.74,1H48a2,2,0,0,1-1.71-3l29-48.41c14.89-2.08,31.68,1.55,49.94,10.79C144,178.8,159.67,182,172.42,182A67.89,67.89,0,0,0,192.89,179l16.8,28A2,2,0,0,1,209.72,209Z"/></svg></span><span class="str-t">Phòng Lab chuẩn ISO 6</span><span class="str-pm" aria-hidden="true"></span></button></h3>
+              <div class="str-bd"><p>Phòng thí nghiệm được kiểm soát nghiêm ngặt về nhiệt độ - độ ẩm - chất lượng không khí nhằm tạo môi
+                trường tối ưu để nuôi cấy phôi.</p></div>
             </article>
             <article class="tile str-card rv">
-              <span class="str-ico"><svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M9 3l3.5 1.2-2.2 6.3L6.8 9.3z" />
-                  <path d="M14 9.5a5.5 5.5 0 0 1-2.5 9.5" />
-                  <path d="M6 15h5" />
-                  <path d="M5 21h13" />
-                </svg></span>
-              <h3>Tiên phong công nghệ tiên tiến</h3>
-              <p>Hệ thống công nghệ hỗ trợ sinh sản (Time-lapse AI; PiezoICSI; LAH; LensHooke®...) giúp tối ưu khả năng
-                thụ tinh, cải thiện chất lượng phôi</p>
+              <h3><button class="str-hd" type="button" aria-expanded="false"><span class="str-ico"><svg class="ph" viewBox="0 0 256 256" aria-hidden="true"><path d="M224,210H199.53A85.2,85.2,0,0,0,222,152a86.1,86.1,0,0,0-80-85.77V32a14,14,0,0,0-14-14H80A14,14,0,0,0,66,32V136a14,14,0,0,0,14,14h48a14,14,0,0,0,14-14V78.26A74,74,0,0,1,182,210H32a6,6,0,0,0,0,12H224a6,6,0,0,0,0-12Zm-94-74a2,2,0,0,1-2,2H80a2,2,0,0,1-2-2V32a2,2,0,0,1,2-2h48a2,2,0,0,1,2,2ZM72,182a6,6,0,0,1,0-12h64a6,6,0,0,1,0,12Z"/></svg></span><span class="str-t">Tiên phong công nghệ tiên tiến</span><span class="str-pm" aria-hidden="true"></span></button></h3>
+              <div class="str-bd"><p>Hệ thống công nghệ hỗ trợ sinh sản (Time-lapse AI; PiezoICSI; LAH; LensHooke®...) giúp tối ưu khả năng
+                thụ tinh, cải thiện chất lượng phôi</p></div>
             </article>
             <article class="tile str-card rv">
-              <span class="str-ico"><svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M8 3c0 5 8 5 8 9s-8 4-8 9" />
-                  <path d="M16 3c0 5-8 5-8 9s8 4 8 9" />
-                  <path d="M9.5 6.5h5M8.7 12h6.6M9.5 17.5h5" />
-                </svg></span>
-              <h3>Phác đồ điều trị cá thể hoá</h3>
-              <p>Cải thiện chất lượng trứng và tinh trùng, tối ưu hiệu quả tạo phôi và chuyển phôi.</p>
+              <h3><button class="str-hd" type="button" aria-expanded="false"><span class="str-ico"><svg class="ph" viewBox="0 0 256 256" aria-hidden="true"><path d="M198,204.5V232a6,6,0,0,1-12,0V204.5a65.64,65.64,0,0,0-36.48-59l-48.4-24.2A77.57,77.57,0,0,1,58,51.5V24a6,6,0,0,1,12,0V51.5a65.64,65.64,0,0,0,36.48,59l48.4,24.2A77.57,77.57,0,0,1,198,204.5ZM160,202H70.05A66,66,0,0,1,74,182h74.13a6,6,0,0,0,0-12H79.77a65.85,65.85,0,0,1,17.16-18.7,6,6,0,0,0-7.1-9.67A78.27,78.27,0,0,0,58,204.5V232a6,6,0,0,0,12,0V214h90a6,6,0,0,0,0-12ZM192,18a6,6,0,0,0-6,6V42H96a6,6,0,0,0,0,12H186A66,66,0,0,1,182,74H107.89a6,6,0,1,0,0,12h68.34a65.85,65.85,0,0,1-17.16,18.7,6,6,0,0,0,7.1,9.67A78.27,78.27,0,0,0,198,51.5V24A6,6,0,0,0,192,18Z"/></svg></span><span class="str-t">Phác đồ điều trị cá thể hoá</span><span class="str-pm" aria-hidden="true"></span></button></h3>
+              <div class="str-bd"><p>Cải thiện chất lượng trứng và tinh trùng, tối ưu hiệu quả tạo phôi và chuyển phôi.</p></div>
             </article>
             <article class="tile str-card rv">
-              <span class="str-ico"><svg viewBox="0 0 24 24" aria-hidden="true">
-                  <circle cx="10.5" cy="10.5" r="6.5" />
-                  <path d="m15.5 15.5 5 5" />
-                  <path d="M10.5 8v3.2M10.5 13.4v.1" />
-                </svg></span>
-              <h3>Tìm nguyên nhân thất bại IVF</h3>
-              <p>Đánh giá đa chuyên khoa; toàn diện từ phôi, niêm mạc tử cung đến miễn dịch - nội tiết; Khắc phục gốc rễ
-                vấn đề.</p>
+              <h3><button class="str-hd" type="button" aria-expanded="false"><span class="str-ico"><svg class="ph" viewBox="0 0 256 256" aria-hidden="true"><path d="M228.24,219.76l-51.38-51.38a86.15,86.15,0,1,0-8.48,8.48l51.38,51.38a6,6,0,0,0,8.48-8.48ZM38,112a74,74,0,1,1,74,74A74.09,74.09,0,0,1,38,112Z"/></svg></span><span class="str-t">Tìm nguyên nhân thất bại IVF</span><span class="str-pm" aria-hidden="true"></span></button></h3>
+              <div class="str-bd"><p>Đánh giá đa chuyên khoa; toàn diện từ phôi, niêm mạc tử cung đến miễn dịch - nội tiết; Khắc phục gốc rễ
+                vấn đề.</p></div>
             </article>
             <article class="tile str-card rv">
-              <span class="str-ico"><svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" />
-                  <path d="m9.5 11 2 2 3.5-3.5" />
-                </svg></span>
-              <h3>Tận tâm & minh bạch chi phí</h3>
-              <p>Quy trình khép kín - thủ tục nhanh gọn - hỗ trợ sát sao; Công khai chi phí rõ ràng.</p>
+              <h3><button class="str-hd" type="button" aria-expanded="false"><span class="str-ico"><svg class="ph" viewBox="0 0 256 256" aria-hidden="true"><path d="M178,42c-21,0-39.26,9.47-50,25.34C117.26,51.47,99,42,78,42a60.07,60.07,0,0,0-60,60c0,29.2,18.2,59.59,54.1,90.31a334.68,334.68,0,0,0,53.06,37,6,6,0,0,0,5.68,0,334.68,334.68,0,0,0,53.06-37C219.8,161.59,238,131.2,238,102A60.07,60.07,0,0,0,178,42ZM128,217.11C111.59,207.64,30,157.72,30,102A48.05,48.05,0,0,1,78,54c20.28,0,37.31,10.83,44.45,28.27a6,6,0,0,0,11.1,0C140.69,64.83,157.72,54,178,54a48.05,48.05,0,0,1,48,48C226,157.72,144.41,207.64,128,217.11Z"/></svg></span><span class="str-t">Tận tâm & minh bạch chi phí</span><span class="str-pm" aria-hidden="true"></span></button></h3>
+              <div class="str-bd"><p>Quy trình khép kín - thủ tục nhanh gọn - hỗ trợ sát sao; Công khai chi phí rõ ràng.</p></div>
             </article>
           </div>
         </div>
@@ -5180,7 +5299,7 @@
             <img src="assets\img\1000 ngày đón con của Ngô Thanh Vân.JPG"
               alt="Gia đình đón con sau 7 năm vô sinh không rõ nguyên nhân" loading="lazy" width="812" height="540">
             <div>
-              <h3>1000 ngày tìm con và cái kết viên mãi của Ngô Thanh Vân ở độ tuổi U50</h3><a class="link"
+              <h3>1000 ngày tìm con và cái kết viên mãn của Ngô Thanh Vân ở&nbsp;độ&nbsp;tuổi&nbsp;U50</h3><a class="link"
                 href="https://ivfdongdo.com/tin-tuc/news/hanh-trinh-hon-1-000-ngay-don-con-yeu-cung-ngo-thanh-van/">Đọc câu chuyện</a>
             </div>
           </article>
@@ -5229,7 +5348,7 @@
 
         <div class="why-grid">
           <article class="why-card rv">
-            <div class="why-top"><span class="why-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3c0 5 8 5 8 9s-8 4-8 9"/><path d="M16 3c0 5-8 5-8 9s8 4 8 9"/><path d="M9.5 6.5h5M8.7 12h6.6M9.5 17.5h5"/></svg></span><span class="why-no" aria-hidden="true">01</span></div>
+            <div class="why-top"><span class="why-ico"><svg class="ph" viewBox="0 0 256 256" aria-hidden="true"><path d="M198,204.5V232a6,6,0,0,1-12,0V204.5a65.64,65.64,0,0,0-36.48-59l-48.4-24.2A77.57,77.57,0,0,1,58,51.5V24a6,6,0,0,1,12,0V51.5a65.64,65.64,0,0,0,36.48,59l48.4,24.2A77.57,77.57,0,0,1,198,204.5ZM160,202H70.05A66,66,0,0,1,74,182h74.13a6,6,0,0,0,0-12H79.77a65.85,65.85,0,0,1,17.16-18.7,6,6,0,0,0-7.1-9.67A78.27,78.27,0,0,0,58,204.5V232a6,6,0,0,0,12,0V214h90a6,6,0,0,0,0-12ZM192,18a6,6,0,0,0-6,6V42H96a6,6,0,0,0,0,12H186A66,66,0,0,1,182,74H107.89a6,6,0,1,0,0,12h68.34a65.85,65.85,0,0,1-17.16,18.7,6,6,0,0,0,7.1,9.67A78.27,78.27,0,0,0,198,51.5V24A6,6,0,0,0,192,18Z"/></svg></span><span class="why-no" aria-hidden="true">01</span></div>
             <h3>Yếu tố chất lượng phôi&nbsp;- Di&nbsp;truyền</h3>
             <ul class="why-list">
               <li><b>Lệch bội nhiễm sắc thể (Aneuploidy)</b></li>
@@ -5253,7 +5372,7 @@
           </article>
 
           <article class="why-card rv">
-            <div class="why-top"><span class="why-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.2 2"/></svg></span><span class="why-no" aria-hidden="true">03</span></div>
+            <div class="why-top"><span class="why-ico"><svg class="ph" viewBox="0 0 256 256" aria-hidden="true"><path d="M128,26A102,102,0,1,0,230,128,102.12,102.12,0,0,0,128,26Zm0,192a90,90,0,1,1,90-90A90.1,90.1,0,0,1,128,218Zm62-90a6,6,0,0,1-6,6H128a6,6,0,0,1-6-6V72a6,6,0,0,1,12,0v50h50A6,6,0,0,1,190,128Z"/></svg></span><span class="why-no" aria-hidden="true">03</span></div>
             <h3>Sai lệch cửa sổ làm&nbsp;tổ (WOI)</h3>
             <ul class="why-list">
               <li><b>Lệch pha tiếp nhận niêm mạc</b></li>
@@ -5265,7 +5384,7 @@
           </article>
 
           <article class="why-card rv">
-            <div class="why-top"><span class="why-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.2 8 8 9 4.8-1 8-4.5 8-9V6z"/><path d="M12 9v6M9 12h6"/></svg></span><span class="why-no" aria-hidden="true">04</span></div>
+            <div class="why-top"><span class="why-ico"><svg class="ph" viewBox="0 0 256 256" aria-hidden="true"><path d="M166,128a6,6,0,0,1-6,6H134v26a6,6,0,0,1-12,0V134H96a6,6,0,0,1,0-12h26V96a6,6,0,0,1,12,0v26h26A6,6,0,0,1,166,128Zm56-72v56c0,51.94-25.12,83.4-46.2,100.64-22.73,18.6-45.27,24.89-46.22,25.15a6,6,0,0,1-3.16,0c-1-.26-23.49-6.55-46.22-25.15C59.12,195.4,34,163.94,34,112V56A14,14,0,0,1,48,42H208A14,14,0,0,1,222,56Zm-12,0a2,2,0,0,0-2-2H48a2,2,0,0,0-2,2v56c0,37.75,13.94,68.39,41.44,91.06A130.83,130.83,0,0,0,128,225.72a131.06,131.06,0,0,0,40.56-22.66C196.06,180.39,210,149.75,210,112Z"/></svg></span><span class="why-no" aria-hidden="true">04</span></div>
             <h3>Miễn dịch, Nội tiết & Rối&nbsp;loạn đông&nbsp;máu</h3>
             <ul class="why-list">
               <li><b>Rối loạn miễn dịch (NK cao, Kháng Phospholipid)</b></li>
@@ -5297,7 +5416,7 @@
             <label for="c-phone">Đã từng làm IVF? Để lại số điện thoại, gửi hồ sơ điều trị cũ cho chuyên gia tư
               vấn.</label>
             <div class="consult-row">
-              <input class="input" id="c-phone" type="tel" autocomplete="tel" placeholder="Nhập số điện thoại" required>
+              <div class="consult-field"><input class="input" id="c-phone" type="tel" autocomplete="tel" placeholder="Nhập số điện thoại" required><span class="fake-caret" aria-hidden="true"></span></div>
               <button class="btn btn-light cta-pulse cta-white cta-flat" type="submit">Gửi hồ sơ</button>
             </div>
           </form>
@@ -5663,13 +5782,13 @@
             <p class="story-meta">10/07/2024 | 373 lượt xem</p>
           </article>
           <article class="story story-video rv">
-            <div class="ph"><button class="yt-play" type="button" data-yt="2CrEa7sUJyE" aria-label="Phát video"><img
-                  src="https://i.ytimg.com/vi/2CrEa7sUJyE/maxresdefault.jpg" alt="" loading="lazy" width="1280"
+            <div class="ph"><button class="yt-play" type="button" data-yt="_Gqn3l0Fg-M" aria-label="Phát video"><img
+                  src="https://i.ytimg.com/vi/_Gqn3l0Fg-M/maxresdefault.jpg" alt="" loading="lazy" width="1280"
                   height="720"
-                  onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/2CrEa7sUJyE/hqdefault.jpg'"><span
+                  onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/_Gqn3l0Fg-M/hqdefault.jpg'"><span
                   class="yt-ico" aria-hidden="true"><i></i><b>Xem video</b></span></button></div>
-            <h3>10 Năm - 3 Lần IVF Chưa May Mắn, Thành Công Ngay Lần Đầu Tiên Tại Đông Đô IVF Center</h3>
-            <p class="story-meta">13/02/2025 | 278 lượt xem</p>
+            <h3>Tinh trùng ít, kém, khó có thai tự nhiên - bí quyết thành công ngay từ lần đầu tiên</h3>
+            <p class="story-meta">10/05/2025 | 104 lượt xem</p>
           </article>
         </div>
         <div class="section-foot is-center rv">
@@ -5741,6 +5860,10 @@
     <!-- BOOKING -->
     <section class="sec" id="dat-lich" aria-labelledby="booking-title">
       <div class="wrap booking-grid">
+        <figure class="booking-doc rv">
+          <div class="cut"><img src="assets/img/bs-cuong-cutout.png" alt="BSCKII. Tăng Đức Cương" width="324" height="434" loading="lazy"></div>
+          <figcaption><b>BSCKII. Tăng Đức Cương</b><span>Giám đốc chuyên môn</span></figcaption>
+        </figure>
         <div class="booking-copy rv">
           <!-- <p class="kicker">Đặt lịch khám ưu tiên</p> -->
           <h2 class="h-section" id="booking-title">Đặt lịch khám cùng <span class="hl">chuyên gia</span></h2>
@@ -6205,18 +6328,66 @@
         b.addEventListener('click', function () { setMenu(!m.classList.contains('open')) });
         m.addEventListener('click', function (e) { if (e.target.tagName === 'A') setMenu(false) });
 
-        /* ----- Forms (kiểm tra số điện thoại, chưa gửi dữ liệu đi đâu) ----- */
+        /* ----- Forms: kiểm tra đủ và đúng định dạng, báo đỏ tại ô sai (chưa gửi dữ liệu đi đâu) ----- */
         function phoneOk(v) { return /^(0|\+?84)\d{8,10}$/.test(v.replace(/[\s.\-]/g, '')) }
+        function tr(s) { return window.__t ? window.__t(s) : s }
+        var RULES = {
+          'f-name': function (v) {
+            v = v.trim();
+            if (!v) return 'Vui lòng nhập họ và tên.';
+            if (v.length < 2 || !/^[\p{L}][\p{L}\s'.\-]*$/u.test(v)) return 'Họ và tên chưa đúng, vui lòng chỉ nhập chữ cái.';
+            return '';
+          },
+          'f-phone': function (v) {
+            if (!v.trim()) return 'Vui lòng nhập số điện thoại.';
+            return phoneOk(v) ? '' : 'Số điện thoại chưa đúng, vui lòng kiểm tra lại.';
+          },
+          'c-phone': function (v) {
+            if (!v.trim()) return 'Vui lòng nhập số điện thoại.';
+            return phoneOk(v) ? '' : 'Số điện thoại chưa đúng, vui lòng kiểm tra lại.';
+          },
+          'f-date': function (v) {
+            if (!v) return 'Vui lòng chọn ngày khám.';
+            var d = new Date(v + 'T00:00:00'), t = new Date(); t.setHours(0, 0, 0, 0);
+            if (isNaN(d.getTime()) || d.getFullYear() > t.getFullYear() + 2) return 'Ngày khám chưa đúng, vui lòng kiểm tra lại.';
+            return d < t ? 'Ngày khám phải từ hôm nay trở đi.' : '';
+          }
+        };
+        function errBox(inp) {
+          var id = inp.id + '-err', b = document.getElementById(id);
+          if (b) return b;
+          b = document.createElement('p'); b.className = 'field-err'; b.id = id; b.setAttribute('role', 'alert'); b.hidden = true;
+          var f = inp.form, row = f.querySelector('.consult-row');
+          if (row) row.parentNode.insertBefore(b, row.nextSibling); else inp.parentNode.appendChild(b);
+          return b;
+        }
+        function showErr(inp, text) {
+          var b = errBox(inp); b.textContent = tr(text); b.hidden = false;
+          inp.classList.add('is-invalid'); inp.setAttribute('aria-invalid', 'true'); inp.setAttribute('aria-describedby', b.id);
+        }
+        function clearErr(inp) {
+          var b = document.getElementById(inp.id + '-err'); if (b) b.hidden = true;
+          inp.classList.remove('is-invalid'); inp.removeAttribute('aria-invalid');
+        }
         ['booking-form', 'consult-form'].forEach(function (id) {
           var f = document.getElementById(id); if (!f) return;
-          var p = f.querySelector('input[type=tel]');
-          p.addEventListener('input', function () { p.setCustomValidity('') });
+          f.setAttribute('novalidate', '');
+          var inputs = [].slice.call(f.querySelectorAll('input')).filter(function (i) { return RULES[i.id] });
+          inputs.forEach(function (i) {
+            i.removeAttribute('required');
+            i.addEventListener('input', function () { clearErr(i) });
+            i.addEventListener('change', function () { clearErr(i) });
+          });
           f.addEventListener('submit', function (e) {
             e.preventDefault();
-            if (!phoneOk(p.value)) {
-              p.setCustomValidity(window.__t ? window.__t('Số điện thoại chưa đúng, vui lòng kiểm tra lại.') : 'Số điện thoại chưa đúng, vui lòng kiểm tra lại.');
-              p.reportValidity(); p.focus();
-              if (canAnim) gsap.fromTo(p, { x: -8 }, { x: 0, duration: .6, ease: 'elastic.out(1,.3)', clearProps: 'x' });
+            var first = null;
+            inputs.forEach(function (i) {
+              var m = RULES[i.id](i.value);
+              if (m) { showErr(i, m); if (!first) first = i } else clearErr(i);
+            });
+            if (first) {
+              first.focus();
+              if (canAnim) gsap.fromTo(first, { x: -8 }, { x: 0, duration: .6, ease: 'elastic.out(1,.3)', clearProps: 'x' });
             }
           });
         });
@@ -6360,6 +6531,7 @@
           }, { rootMargin: '0px 0px -8% 0px', threshold: 0.01 });
           gsap.utils.toArray(sel).forEach(function (el) { io.observe(el) });
         }
+        group('.booking-doc', { y: 30 });
         group('.booking-copy', { x: -32 });
         group('.card-form', { x: 32 });
         group('.svc', { y: 32 });
@@ -6404,6 +6576,12 @@
       })();
   </script>
   <script src="assets/js/i18n.js"></script>
+<script>
+(function(){var cards=[].slice.call(document.querySelectorAll('.str-card'));
+cards.forEach(function(c){var b=c.querySelector('.str-hd');if(!b)return;b.addEventListener('click',function(){var open=c.classList.contains('is-open');
+cards.forEach(function(o){o.classList.remove('is-open');var ob=o.querySelector('.str-hd');if(ob)ob.setAttribute('aria-expanded','false');});
+if(!open){c.classList.add('is-open');b.setAttribute('aria-expanded','true');}});});})();
+</script>
 </body>
 
 </html>
