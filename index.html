@@ -4803,8 +4803,27 @@
     /* v4: Ca khó và Báo chí - bố cục mở, bỏ khung thẻ */
     .cases-grid { gap: 40px 28px }
     .cases-grid .tech-card { background: transparent !important; border: 0 !important; border-radius: 0 !important; overflow: visible !important; box-shadow: none !important }
-    .cases-grid .tech-card > img { border-radius: 10px; display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover }
-    .cases-grid .tech-card > div { padding: 16px 2px 0 !important }
+    @media(min-width:621px) {
+      .cases-grid .tech-card > img { border-radius: 10px; display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover }
+      }
+    @media(max-width:620px) {
+      .cases-grid { display: flex !important; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; scrollbar-width: none; margin: 0 -24px; padding: 4px 24px 6px; scroll-padding-left: 24px }
+      .cases-grid::-webkit-scrollbar { display: none }
+      .cases-grid .tech-card { flex: 0 0 80% !important; flex-direction: column !important; scroll-snap-align: start; background: #fff !important; border: 1px solid var(--line) !important; border-radius: 16px !important; overflow: hidden !important }
+      .cases-grid .tech-card > img { width: 100%; height: auto; aspect-ratio: 3 / 2; flex: none; object-fit: cover; border-radius: 0 }
+      .cases-grid .tech-card > div { padding: 16px 16px 14px !important }
+      .cases-grid .tech-card h3 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 0 !important; font-size: 18px }
+      .cases-dots { display: flex; justify-content: center; gap: 6px; margin-top: 14px }
+      .cases-dots i { width: 6px; height: 6px; border-radius: 50%; background: var(--line); transition: width .25s, background .25s }
+      .cases-dots i.on { width: 20px; border-radius: 3px; background: var(--brand) }
+    }
+    @media(min-width:621px) { .cases-dots { display: none } }
+    @media(max-width:560px) {
+      .quick-item a::after { display: none }
+      .quick-item a { padding: 12px 12px !important; gap: 10px !important; min-height: 68px; align-items: center !important }
+      .q-ico svg.ph { width: 26px !important; height: 26px !important }
+      .q-txt { font-size: 14.5px !important; line-height: 1.3 !important; text-wrap: balance }
+    }
 
     /* Báo chí: giữ nguyên kiểu của file gốc */
     #bao-chi { background: #fef6f9 }
@@ -4864,6 +4883,13 @@
     .consult-form .field-err[hidden] { display: none }
     .consult-row .input.is-invalid { border: 2px solid #d92d20 !important; background: #fff }
     .consult-row .input.is-invalid ~ .fake-caret { display: none }
+    .why-card h3 { text-wrap: wrap !important }
+    /* Tên bác sĩ trên mobile: nhỏ vừa đủ để nằm 1 dòng, nếu phải xuống dòng thì chỉ khi đã hết dòng */
+    .tm-info h3 { text-wrap: wrap }
+    @media(max-width:420px) { .tm-info h3 { font-size: 21px } }
+    @media(max-width:350px) { .tm-info h3 { font-size: 19.5px } }
+    /* Chia dòng: luôn lấp đầy dòng rồi mới xuống dòng (cặp chữ cuối được giữ liền bằng JS) */
+    * { text-wrap: wrap !important }
 </style>
 </head>
 
@@ -5349,7 +5375,7 @@
         <div class="why-grid">
           <article class="why-card rv">
             <div class="why-top"><span class="why-ico"><svg class="ph" viewBox="0 0 256 256" aria-hidden="true"><path d="M198,204.5V232a6,6,0,0,1-12,0V204.5a65.64,65.64,0,0,0-36.48-59l-48.4-24.2A77.57,77.57,0,0,1,58,51.5V24a6,6,0,0,1,12,0V51.5a65.64,65.64,0,0,0,36.48,59l48.4,24.2A77.57,77.57,0,0,1,198,204.5ZM160,202H70.05A66,66,0,0,1,74,182h74.13a6,6,0,0,0,0-12H79.77a65.85,65.85,0,0,1,17.16-18.7,6,6,0,0,0-7.1-9.67A78.27,78.27,0,0,0,58,204.5V232a6,6,0,0,0,12,0V214h90a6,6,0,0,0,0-12ZM192,18a6,6,0,0,0-6,6V42H96a6,6,0,0,0,0,12H186A66,66,0,0,1,182,74H107.89a6,6,0,1,0,0,12h68.34a65.85,65.85,0,0,1-17.16,18.7,6,6,0,0,0,7.1,9.67A78.27,78.27,0,0,0,198,51.5V24A6,6,0,0,0,192,18Z"/></svg></span><span class="why-no" aria-hidden="true">01</span></div>
-            <h3>Yếu tố chất lượng phôi&nbsp;- Di&nbsp;truyền</h3>
+            <h3>Yếu tố chất lượng phôi - Di&nbsp;truyền</h3>
             <ul class="why-list">
               <li><b>Lệch bội nhiễm sắc thể (Aneuploidy)</b></li>
               <li><b>Suy giảm chất lượng noãn</b></li>
@@ -5361,7 +5387,7 @@
 
           <article class="why-card rv">
             <div class="why-top"><span class="why-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.4 8.2C7.4 6.9 8.6 6 10 6h4c1.4 0 2.6.9 2.6 2.2l-1.9 8.1c-.2 1-.5 1.9-.9 3h-3.6c-.4-1.1-.7-2-.9-3z"/><path d="M7.6 7.6C5.2 6.2 3 7.2 3.1 9.8"/><path d="M16.4 7.6c2.4-1.4 4.6-.4 4.5 2.2"/><circle cx="4.3" cy="12.6" r="1.5"/><circle cx="19.7" cy="12.6" r="1.5"/><path d="M9.8 10 12 16.6l2.2-6.6" stroke-width="1.3"/></svg></span><span class="why-no" aria-hidden="true">02</span></div>
-            <h3>Bệnh lý tử cung &amp; Bất&nbsp;thường nội&nbsp;mạc</h3>
+            <h3>Bệnh lý tử cung &amp; Bất thường nội&nbsp;mạc</h3>
             <ul class="why-list">
               <li><b>Nội mạc mỏng hoặc kém tiếp nhận</b></li>
               <li><b>Viêm nội mạc tử cung mãn tính</b></li>
@@ -5373,7 +5399,7 @@
 
           <article class="why-card rv">
             <div class="why-top"><span class="why-ico"><svg class="ph" viewBox="0 0 256 256" aria-hidden="true"><path d="M128,26A102,102,0,1,0,230,128,102.12,102.12,0,0,0,128,26Zm0,192a90,90,0,1,1,90-90A90.1,90.1,0,0,1,128,218Zm62-90a6,6,0,0,1-6,6H128a6,6,0,0,1-6-6V72a6,6,0,0,1,12,0v50h50A6,6,0,0,1,190,128Z"/></svg></span><span class="why-no" aria-hidden="true">03</span></div>
-            <h3>Sai lệch cửa sổ làm&nbsp;tổ (WOI)</h3>
+            <h3>Sai lệch cửa sổ làm tổ&nbsp;(WOI)</h3>
             <ul class="why-list">
               <li><b>Lệch pha tiếp nhận niêm mạc</b></li>
               <li><b>Thời gian phơi nhiễm Progesterone chưa khớp</b></li>
@@ -5385,7 +5411,7 @@
 
           <article class="why-card rv">
             <div class="why-top"><span class="why-ico"><svg class="ph" viewBox="0 0 256 256" aria-hidden="true"><path d="M166,128a6,6,0,0,1-6,6H134v26a6,6,0,0,1-12,0V134H96a6,6,0,0,1,0-12h26V96a6,6,0,0,1,12,0v26h26A6,6,0,0,1,166,128Zm56-72v56c0,51.94-25.12,83.4-46.2,100.64-22.73,18.6-45.27,24.89-46.22,25.15a6,6,0,0,1-3.16,0c-1-.26-23.49-6.55-46.22-25.15C59.12,195.4,34,163.94,34,112V56A14,14,0,0,1,48,42H208A14,14,0,0,1,222,56Zm-12,0a2,2,0,0,0-2-2H48a2,2,0,0,0-2,2v56c0,37.75,13.94,68.39,41.44,91.06A130.83,130.83,0,0,0,128,225.72a131.06,131.06,0,0,0,40.56-22.66C196.06,180.39,210,149.75,210,112Z"/></svg></span><span class="why-no" aria-hidden="true">04</span></div>
-            <h3>Miễn dịch, Nội tiết & Rối&nbsp;loạn đông&nbsp;máu</h3>
+            <h3>Miễn dịch, Nội tiết & Rối loạn đông&nbsp;máu</h3>
             <ul class="why-list">
               <li><b>Rối loạn miễn dịch (NK cao, Kháng Phospholipid)</b></li>
               <li><b>Rối loạn đông máu (Thrombophilia)</b></li>
@@ -5556,7 +5582,7 @@
                 <div class="tm-info">
                   <!-- <span class="tm-role">Bác sĩ</span> -->
                   <h3>Bác sĩ Hoàng Tiến Quyền</h3>
-                  <p class="tm-sub">Bác&nbsp;sĩ Hỗ&nbsp;trợ&nbsp;sinh&nbsp;sản – Nam khoa.</p>
+                  <p class="tm-sub">Bác&nbsp;sĩ Hỗ&nbsp;trợ&nbsp;sinh&nbsp;sản – Nam&nbsp;khoa.</p>
                   <ul class="tm-list">
                     <li>Gần 10 năm kinh nghiệm trong lĩnh vực Hỗ Trợ Sinh Sản.</li>
                     <li>Tốt nghiệp Bác sĩ Đa khoa - Học viện Quân Y (2011 - 2017).</li>
@@ -5866,7 +5892,7 @@
         </figure>
         <div class="booking-copy rv">
           <!-- <p class="kicker">Đặt lịch khám ưu tiên</p> -->
-          <h2 class="h-section" id="booking-title">Đặt lịch khám cùng <span class="hl">chuyên gia</span></h2>
+          <h2 class="h-section" id="booking-title">Đặt lịch khám cùng <span class="hl">chuyên&nbsp;gia</span></h2>
           <p class="lead" style="margin-top:14px">Tư vấn viên sẽ gọi lại để xác nhận lịch khám cho Quý khách.</p>
           <ul>
             <li>Lối thăm khám riêng, bảo mật thông tin tuyệt đối</li>
@@ -6038,16 +6064,18 @@
       (function () {
         var root = document.documentElement;
         /* chống dòng mồ côi: gắn 2 từ cuối của mỗi đoạn bằng khoảng trắng không ngắt */
-        (function () {
-          var sel = '.lead,.section-head h2,.tile p,.tile h3,.case p,.case h3,.tech-card p,.tech-card h3,.person h3,.person p,.consult-copy h2,.consult-copy p,.video h3,.story h3,.paper h3,.footer li,.footer-bottom p,.hero-points li,.booking-copy li,.hint,.note,.promo-item,.stat span';
+        window.__orphan = function () {
+          var sel = '.lead,.section-head h2,.tile p,.tile h3,.case p,.case h3,.tech-card p,.tech-card h3,.person h3,.person p,.consult-copy h2,.consult-copy p,.video h3,.story h3,.paper h3,.footer li,.footer-bottom p,.hero-points li,.booking-copy li,.hint,.note,.promo-item,.stat span,.q-txt,.str-t,.tm-list li,.story-meta,.consult-form label,.svc-list li,.why-list li,.link,.footer p,.story-video h3,.tm-info h3,.str-badge-txt span,.videos p,.story p,.svc-tab span,.svc-desc,.svc-panel h3,.btn,.btn span,.video-typo small,.hero-key,#booking-title,.footer span,.footer small,.why-card h3,.tm-sub';
           document.querySelectorAll(sel).forEach(function (el) {
             var w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null), last = null, n;
-            while ((n = w.nextNode())) { n.nodeValue = n.nodeValue.replace(/Đông Đô/g, 'Đông\u00A0Đô').replace(/IVF Center/g, 'IVF\u00A0Center'); if (n.nodeValue.trim()) last = n; }
-            if (!last || el.tagName === 'H3' || el.matches('.str-card p,.str-top .lead')) return;
+            while ((n = w.nextNode())) { n.nodeValue = n.nodeValue.replace(/Đông Đô/g, 'Đông\u00A0Đô').replace(/IVF Center/g, 'IVF\u00A0Center').replace(/ ([-–—]) /g, '\u00A0$1 '); if (n.nodeValue.trim()) last = n; }
+            if (!last || el.matches('.str-top .lead')) return;
             var v = last.nodeValue.replace(/\s+$/, ''), tail = last.nodeValue.slice(v.length), i = v.lastIndexOf(' ');
+            if (v.lastIndexOf('\u00A0') > i) return;
             if (i > 0 && v.split(' ').length >= 3) last.nodeValue = v.slice(0, i) + '\u00A0' + v.slice(i + 1) + tail;
           });
-        })();
+        };
+        window.__orphan();
         /* đồng đều chiều cao tiêu đề trong cùng hàng để phần mô tả bên dưới thẳng hàng */
         (function () {
           function eq() {
@@ -6581,6 +6609,14 @@
 cards.forEach(function(c){var b=c.querySelector('.str-hd');if(!b)return;b.addEventListener('click',function(){var open=c.classList.contains('is-open');
 cards.forEach(function(o){o.classList.remove('is-open');var ob=o.querySelector('.str-hd');if(ob)ob.setAttribute('aria-expanded','false');});
 if(!open){c.classList.add('is-open');b.setAttribute('aria-expanded','true');}});});})();
+</script>
+<script>
+(function(){var g=document.querySelector('.cases-grid');if(!g)return;var cards=[].slice.call(g.children);
+var d=document.createElement('div');d.className='cases-dots';d.setAttribute('aria-hidden','true');
+cards.forEach(function(){d.appendChild(document.createElement('i'))});g.parentNode.insertBefore(d,g.nextSibling);
+function upd(){var w=cards[0].getBoundingClientRect().width+14;var i=Math.max(0,Math.min(cards.length-1,Math.round(g.scrollLeft/w)));
+[].forEach.call(d.children,function(x,k){x.classList.toggle('on',k===i)});}
+g.addEventListener('scroll',upd,{passive:true});window.addEventListener('resize',upd);upd();})();
 </script>
 </body>
 

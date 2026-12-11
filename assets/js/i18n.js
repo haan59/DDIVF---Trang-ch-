@@ -346,7 +346,7 @@ var EN={
   "Thông tin bệnh viện": "Hospital information",
   "Tin tức & Sự kiện": "News & Events",
   "Đặt lịch khám cùng": "Book a visit with",
-  "chuyên gia": "our experts",
+  "chuyên gia": "our\u00A0experts",
   "Tư vấn viên sẽ gọi lại để xác nhận lịch khám cho Quý khách.": "Our advisor will call you back to confirm your appointment.",
   "Trợ lý y tế 24/7, hỗ trợ thủ tục fast-track": "24/7 medical assistant, fast-track procedures",
   "Menu dinh dưỡng riêng, không gian thư giãn": "Private nutrition menu, relaxing space",
@@ -660,7 +660,7 @@ function ui(){
 }
 function setLang(l,save){
   if(l!==lang){
-    if(l==='en'){lang='en';apply(document.body);applyDoc()}
+    if(l==='en'){lang='en';apply(document.body);applyDoc();if(window.__orphan)window.__orphan()}
     else{lang='vi';revert()}
     html.setAttribute('lang',l);
   }
