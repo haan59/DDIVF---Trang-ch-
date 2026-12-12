@@ -4,6 +4,17 @@
 (function(){
 'use strict';
 var EN={
+  "Thông tin trung tâm": "Center information",
+  "Thế mạnh vượt trội": "Outstanding strengths",
+  "Ứng dụng Piezo ICSI và tủ nuôi cấy Time-lapse AI": "Piezo ICSI and Time-lapse AI culture incubators",
+  "Sàng lọc phôi (PGT) - Công nghệ phân tích di truyền thế hệ mới": "Embryo screening (PGT) - next-generation genetic analysis technology",
+  "Đội ngũ chuyên gia, bác sĩ hỗ trợ sinh sản": "Team of assisted reproduction doctors and experts",
+  "Thăm khám trực tiếp cùng BSCKII Tăng Đức Cương, gần 20 năm kinh nghiệm trong Hỗ Trợ Sinh Sản, tìm phương án phù hợp, rút ngắn hành trình tìm con.": "Get examined in person by Dr. Tăng Đức Cương (Specialist II), with nearly 20 years of experience in assisted reproduction, to find the right approach and shorten your journey to parenthood.",
+  "Bạn đã từng làm IVF? Để lại số điện thoại, gửi hồ sơ điều trị cho chuyên gia tư vấn.": "Have you had IVF before? Leave your phone number and send your treatment records to our consulting expert.",
+  "Gần 20 năm kinh nghiệm trong lĩnh vực Hỗ Trợ Sinh Sản.": "Nearly 20 years of experience in assisted reproduction.",
+  "Gần 20 năm kinh nghiệm HTSS": "Nearly 20 years of experience in assisted reproduction",
+  "Gần 10 năm kinh nghiệm HTSS": "Nearly 10 years of experience in assisted reproduction",
+  "Bảo mật thông tin tuyệt đối": "Absolute confidentiality of your information",
   "Bác sĩ Chuyên khoa Sản phụ khoa": "Obstetrics & Gynecology Specialist",
   "Những câu chuyện Thành Công tại Đông Đô IVF Center": "Success stories at Đông Đô IVF Center",
   "Ths.BSCKII Ngô Thị Diễm": "MSc. Dr. Ngô Thị Diễm (Specialist II)",
@@ -371,6 +382,7 @@ var EN={
   "Trung tâm hỗ trợ sinh sản": "Fertility center",
   "Công nghệ cao": "with advanced technology",
   "Nơi hội tụ của nhiều bác sĩ, chuyên gia giàu kinh nghiệm trong lĩnh vực Hỗ trợ sinh sản, với quy trình thăm khám, điều trị tiện lợi cùng chi phí hợp lý.": "A gathering place of many doctors and experts with deep experience in assisted reproduction, with convenient examination and treatment processes at reasonable cost.",
+  "Nơi hội tụ của nhiều bác sĩ, chuyên gia giàu kinh nghiệm trong lĩnh vực Hỗ trợ sinh sản & phôi học lâm sàng, với quy trình thăm khám, điều trị thuận tiện cùng mức chi phí hợp lý.": "A gathering place of many doctors and experts with deep experience in assisted reproduction & clinical embryology, with convenient examination and treatment processes at reasonable cost.",
   "Đội ngũ chuyên gia": "Expert team",
   "Dẫn dắt bởi BSCKII. Tăng Đức Cương, người đã trực tiếp thực hiện thành công hàng ngàn ca thụ tinh ống nghiệm.": "Led by Dr. Tăng Đức Cương (Specialist II), who has personally performed thousands of successful IVF cases.",
   "Labo do Thạc sĩ Phùng Thị Sơn dẫn dắt, cùng các chuyên gia phôi học giàu kinh nghiệm.": "The lab is led by MSc. Phùng Thị Sơn, together with experienced embryologists.",

@@ -4296,6 +4296,15 @@
       }
     }
 
+
+    /* Tên bác sĩ đè lên đáy ảnh thu nhỏ */
+    .tm-thumb{position:relative}
+    .tm-thumb::after{content:"";position:absolute;left:0;right:0;bottom:0;height:23%;border-radius:0 0 12px 12px;background:linear-gradient(to bottom,rgba(26,31,68,0.000) 0%,rgba(26,31,68,0.029) 20%,rgba(26,31,68,0.133) 40%,rgba(26,31,68,0.325) 60%,rgba(26,31,68,0.612) 80%,rgba(26,31,68,1.000) 100%);pointer-events:none}
+    .tm-nm{position:absolute;left:0;right:0;bottom:0;z-index:1;padding:0 10px 11px;color:#fff;font-weight:700;font-size:14.5px;line-height:1.25;text-align:center;text-wrap:wrap;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;text-shadow:0 1px 3px rgba(0,0,0,.35);pointer-events:none}
+    .tm-thumb.on .tm-nm{color:#fff}
+    .tm-thumb.on::after{background:linear-gradient(to bottom,rgba(216,30,91,0.000) 0%,rgba(216,30,91,0.029) 20%,rgba(216,30,91,0.133) 40%,rgba(216,30,91,0.325) 60%,rgba(216,30,91,0.612) 80%,rgba(216,30,91,1.000) 100%)}
+    @media(max-width:860px){.tm-nm{font-size:12px;padding:0 6px 8px}}
+
     /* ---------- Ca khó: thẻ nhấn con số ---------- */
     .cases-grid .tech-card .case-fig {
       padding: 0;
@@ -5104,7 +5113,7 @@
           <p class="sub h-in">Trung&nbsp;tâm Hỗ&nbsp;trợ&nbsp;sinh&nbsp;sản Bệnh&nbsp;viện&nbsp;Đông&nbsp;Đô</p>
           <h1 class="h-display h-in" id="hero-title"><span class="nw">Đông Đô</span> <span class="accent">IVF
               Center</span></h1>
-          <p class="hero-key h-in">Đồng hành cùng <span class="hl">hàng ngàn gia đình</span> đón con yêu</p>
+          <p class="hero-key h-in" data-en='Supporting <span class="hl">thousands of families</span> in welcoming their baby'>Đồng hành cùng <span class="hl">hàng ngàn gia đình</span> đón con yêu</p>
           <div class="hero-actions h-in">
             <a class="btn btn-primary btn-cta cta-pulse" id="cta-hero" href="#dat-lich">Đặt lịch khám <svg width="16"
                 height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
@@ -5114,10 +5123,10 @@
             <a class="link" href="tel:19001965">Gọi 1900 1965</a>
           </div>
           <ul class="hero-points">
-            <li class="h-in">Đội ngũ Bác sĩ, Chuyên gia <b>+20 năm kinh nghiệm</b></li>
-            <li class="h-in">Phòng Lab chuẩn <b>ISO 6</b></li>
-            <li class="h-in">Tiên phong công nghệ IVF tại <b>Việt Nam</b></li>
-            <li class="h-in">Tỷ lệ <b>Thành Công</b> cao; Phác đồ điều trị cá thể hoá</li>
+            <li class="h-in" data-en="Doctors &amp; experts with <b>20+ years of experience</b>">Đội ngũ Bác sĩ, Chuyên gia <b>+20 năm kinh nghiệm</b></li>
+            <li class="h-in" data-en="<b>ISO 6</b>-standard lab">Phòng Lab chuẩn <b>ISO 6</b></li>
+            <li class="h-in" data-en="Pioneering IVF technology in <b>Vietnam</b>">Tiên phong công nghệ IVF tại <b>Việt Nam</b></li>
+            <li class="h-in" data-en="High <b>success</b> rate; personalized treatment protocols">Tỷ lệ <b>Thành Công</b> cao; Phác đồ điều trị cá thể hoá</li>
           </ul>
         </div>
         <figure class="hero-fig">
@@ -5125,7 +5134,7 @@
             <div class="hero-img hero-slider h-in" id="hero-slider" role="group" aria-roledescription="carousel"
               aria-label="Hình ảnh Đông Đô IVF Center">
               <div class="hs-slide is-active"><a href="https://ivfdongdo.com/mienphikham/" target="_blank"
-                  rel="noopener" aria-label="Ưu đãi Sinh Nhật 7 năm"><img src="assets\img\Sinh nhật 2.jpg"
+                  rel="noopener" aria-label="Ưu đãi Sinh Nhật 7 năm"><img src="assets\img\rs sinh nhaath 670x470 fix.png"
                     alt="Ưu đãi Sinh Nhật 7 năm" width="885" height="584"></a></div>
               <div class="hs-slide" aria-hidden="true"><a href="https://ivfdongdo.com/kien-thuc/ivf/tru-dong-trung/"
                   target="_blank" rel="noopener" tabindex="-1" aria-label="Trữ Trứng Bảo vệ đặc quyền"><img
@@ -5194,8 +5203,8 @@
                 <p class="svc-desc">Phác đồ cá thể hóa cho ca khó, lớn tuổi hoặc thất bại nhiều lần; tối ưu cơ hội đậu thai nhờ hệ thống Labo hiện đại.</p>
                 <ul class="svc-list">
                   <li>Phòng Lab chuẩn ISO 6 kiểm soát môi trường nuôi cấy phôi</li>
-                  <li>Ứng dụng ICSI và tủ nuôi cấy Time-lapse AI</li>
-                  <li>Sàng lọc di truyền tiền làm tổ (PGT) chọn phôi khỏe mạnh</li>
+                  <li>Ứng dụng Piezo ICSI và tủ nuôi cấy Time-lapse AI</li>
+                  <li>Sàng lọc phôi (PGT) - Công nghệ phân tích di truyền thế hệ mới</li>
                   <li>Phác đồ kích trứng, chuẩn bị niêm mạc cá thể hóa</li>
                   <li>Hội chẩn chuyên sâu ca IVF thất bại chuyển phôi nhiều lần</li>
                   <li>Trữ đông trứng, tinh trùng, phôi công nghệ thủy tinh hóa</li>
@@ -5285,19 +5294,19 @@
           <img class="str-inset" src="assets\img\3 2 .jpg" alt="Bác sĩ Đông Đô IVF Center chúc mừng khách hàng"
             width="885" height="584" loading="lazy">
         </div>
-        <div class="str-badge rv">
+        <!-- <div class="str-badge rv">
           <span class="str-ico"><svg class="ph" viewBox="0 0 256 256" aria-hidden="true"><path d="M234.29,114.85l-45,38.83L203,211.75a16.4,16.4,0,0,1-24.5,17.82L128,198.49,77.47,229.57A16.4,16.4,0,0,1,53,211.75l13.76-58.07-45-38.83A16.46,16.46,0,0,1,31.08,86l59-4.76,22.76-55.08a16.36,16.36,0,0,1,30.27,0l22.75,55.08,59,4.76a16.46,16.46,0,0,1,9.37,28.86Z"/></svg></span>
           <span class="str-badge-txt"><b>IVF Priority</b><span>Private Lounge, trợ lý y tế 24/7.</span></span>
-        </div>
+        </div> -->
         <div class="str-top">
           <div class="section-head rv">
             <h2 class="h-section" id="strength-title">Trung tâm hỗ&nbsp;trợ&nbsp;sinh&nbsp;sản <span class="hl">Toàn&nbsp;Diện</span></h2>
             <p class="lead">Nơi hội tụ của nhiều bác sĩ, chuyên gia giàu kinh nghiệm trong lĩnh vực
-              Hỗ trợ sinh&nbsp;sản, với quy trình thăm khám, điều trị tiện lợi cùng chi phí hợp lý.</p>
+              Hỗ trợ sinh&nbsp;sản &amp; phôi học lâm sàng, với quy trình thăm khám, điều trị thuận tiện cùng mức chi phí hợp lý.</p>
           </div>
           <div class="str-cards">
             <article class="tile str-card rv is-open">
-              <h3><button class="str-hd" type="button" aria-expanded="true"><span class="str-ico"><svg class="ph" viewBox="0 0 256 256" aria-hidden="true"><path d="M218,160a10,10,0,1,1-10-10A10,10,0,0,1,218,160Zm-4.35,37.58A46.05,46.05,0,0,1,168,238H144a46.06,46.06,0,0,1-46-46V149.71A62,62,0,0,1,42,88V40a6,6,0,0,1,6-6H72a6,6,0,0,1,0,12H54V88a50,50,0,0,0,50,50h.67c27.2-.36,49.33-23.16,49.33-50.83V46H136a6,6,0,0,1,0-12h24a6,6,0,0,1,6,6V87.17c0,32.43-24.68,59.44-56,62.52V192a34,34,0,0,0,34,34h24a34.05,34.05,0,0,0,33.56-28.56,38,38,0,1,1,12.09.14ZM234,160a26,26,0,1,0-26,26A26,26,0,0,0,234,160Z"/></svg></span><span class="str-t">Đội ngũ chuyên gia</span><span class="str-pm" aria-hidden="true"></span></button></h3>
+              <h3><button class="str-hd" type="button" aria-expanded="true"><span class="str-ico"><svg class="ph" viewBox="0 0 256 256" aria-hidden="true"><path d="M218,160a10,10,0,1,1-10-10A10,10,0,0,1,218,160Zm-4.35,37.58A46.05,46.05,0,0,1,168,238H144a46.06,46.06,0,0,1-46-46V149.71A62,62,0,0,1,42,88V40a6,6,0,0,1,6-6H72a6,6,0,0,1,0,12H54V88a50,50,0,0,0,50,50h.67c27.2-.36,49.33-23.16,49.33-50.83V46H136a6,6,0,0,1,0-12h24a6,6,0,0,1,6,6V87.17c0,32.43-24.68,59.44-56,62.52V192a34,34,0,0,0,34,34h24a34.05,34.05,0,0,0,33.56-28.56,38,38,0,1,1,12.09.14ZM234,160a26,26,0,1,0-26,26A26,26,0,0,0,234,160Z"/></svg></span><span class="str-t">Đội ngũ chuyên gia, bác sĩ hỗ trợ sinh sản</span><span class="str-pm" aria-hidden="true"></span></button></h3>
               <div class="str-bd"><p>Điều hành và dẫn dắt trực tiếp bởi BSCKII Tăng Đức Cương - Giám&nbsp;Đốc chuyên môn, người đã thực hiện
                 thành công hàng nghìn ca IVF.</p></div>
             </article>
@@ -5408,7 +5417,7 @@
     <section class="sec" id="nguyen-nhan-that-bai" aria-labelledby="why-title">
       <div class="wrap">
         <div class="section-head cases-head stories-head rv">
-          <p class="kicker">Điểm mạnh chuyên môn</p>
+          <p class="kicker">Thế mạnh vượt trội</p>
           <h2 class="h-section" id="why-title" data-en='Finding the <span class="hl">real cause</span> of IVF failure'>Tìm <span class="hl">nguyên&nbsp;nhân</span> thất&nbsp;bại&nbsp;IVF</h2>
           <p class="lead why-lead">Thất bại chuyển phôi nhiều lần hiếm khi do một yếu tố đơn lẻ. Tại Đông Đô IVF Center, bác sĩ hội chẩn toàn diện 4 nhóm nguyên nhân gốc rễ trước khi xây dựng lại phác đồ mới.</p>
         </div>
@@ -5475,8 +5484,8 @@
         <div class="consult-copy rv">
           <!-- <p class="kicker">Tư vấn 1:1 cùng chuyên gia</p> -->
           <h2 class="h-section" id="consult-title">Tư vấn trực tiếp cùng Giám&nbsp;đốc Chuyên môn</h2>
-          <p class="lead">Thăm khám trực tiếp cùng BSCKII Tăng Đức Cương, gần 20 năm kinh nghiệm trong lĩnh vực Hỗ Trợ Sinh Sản,
-            tìm hướng đi mới trong hành trình tìm con.</p>
+          <p class="lead">Thăm khám trực tiếp cùng BSCKII Tăng Đức Cương, gần 20 năm kinh nghiệm trong Hỗ Trợ Sinh Sản,
+            tìm phương án phù hợp, rút ngắn hành trình tìm con.</p>
           <p class="quote">“Ông bố nghìn con” đã và đang mang lại niềm hạnh phúc cho hàng vạn gia đình trên khắp Việt
             Nam.</p>
           <form class="consult-form" id="consult-form" aria-label="Gửi hồ sơ cũ, nhận tư vấn chuyên gia">
@@ -5697,25 +5706,25 @@
           <div class="tm-dots" role="group" aria-label="Chọn bác sĩ"></div>
           <div class="tm-strip" role="group" aria-label="Danh sách bác sĩ">
             <button class="tm-thumb" type="button"><img src="assets/img/bs-tang-duc-cuong.jpg"
-                alt="BSCKII. Tăng Đức Cương" loading="lazy" width="324" height="434"></button>
+                alt="BSCKII. Tăng Đức Cương" loading="lazy" width="324" height="434"><span class="tm-nm">BSCKII. Tăng Đức Cương</span></button>
             <button class="tm-thumb" type="button"><img src="assets/img/bs-vu-viet-dung.jpg" alt="Bác sĩ Vũ Việt Dũng"
-                loading="lazy" width="324" height="434"></button>
+                loading="lazy" width="324" height="434"><span class="tm-nm">Bác sĩ Vũ Việt Dũng</span></button>
             <button class="tm-thumb" type="button"><img src="assets/img/bs-ngo-thi-diem.jpg" alt="Ths.BSCKII Ngô Thị Diễm"
-                loading="lazy" width="324" height="434"></button>
+                loading="lazy" width="324" height="434"><span class="tm-nm">Ths.BSCKII Ngô Thị Diễm</span></button>
             <button class="tm-thumb" type="button"><img src="assets/img/bs-bui-duc-linh.jpg" alt="BSCKII Bùi Đức Linh"
-                loading="lazy" width="324" height="434"></button>
+                loading="lazy" width="324" height="434"><span class="tm-nm">BSCKII Bùi Đức Linh</span></button>
             <button class="tm-thumb" type="button"><img src="assets/img/bs-luu-quang-tuan-anh.jpg"
-                alt="Bác sĩ Lưu Quang Tuấn Anh" loading="lazy" width="324" height="434"></button>
+                alt="Bác sĩ Lưu Quang Tuấn Anh" loading="lazy" width="324" height="434"><span class="tm-nm">Bác sĩ Lưu Quang Tuấn Anh</span></button>
             <button class="tm-thumb" type="button"><img src="assets/img/bs-tran-van-phong.jpg"
-                alt="Bác sĩ Trần Văn Phong" loading="lazy" width="324" height="434"></button>
+                alt="Bác sĩ Trần Văn Phong" loading="lazy" width="324" height="434"><span class="tm-nm">Bác sĩ Trần Văn Phong</span></button>
             <button class="tm-thumb" type="button"><img src="assets/img/bs-hoang-tien-quyen.jpg"
-                alt="Bác sĩ Hoàng Tiến Quyền" loading="lazy" width="324" height="434"></button>
+                alt="Bác sĩ Hoàng Tiến Quyền" loading="lazy" width="324" height="434"><span class="tm-nm">Bác sĩ Hoàng Tiến Quyền</span></button>
             <button class="tm-thumb" type="button"><img src="assets/img/ths-phung-thi-son.jpg"
-                alt="Thạc sĩ Phùng Thị Sơn" loading="lazy" width="324" height="434"></button>
+                alt="Thạc sĩ Phùng Thị Sơn" loading="lazy" width="324" height="434"><span class="tm-nm">Thạc sĩ Phùng Thị Sơn</span></button>
             <button class="tm-thumb" type="button"><img src="assets/img/ts-do-manh-hung.jpg" alt="Tiến sĩ Đỗ Mạnh Hưng"
-                loading="lazy" width="324" height="434"></button>
+                loading="lazy" width="324" height="434"><span class="tm-nm">Tiến sĩ Đỗ Mạnh Hưng</span></button>
             <button class="tm-thumb" type="button"><img src="assets/img/ths-do-cong-thinh.jpg" alt="ThS. Đỗ Công Thịnh"
-                loading="lazy" width="324" height="434"></button>
+                loading="lazy" width="324" height="434"><span class="tm-nm">ThS. Đỗ Công Thịnh</span></button>
           </div>
         </div>
         <div class="section-foot is-center rv">
