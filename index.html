@@ -4560,7 +4560,7 @@
     .svc-tab span { white-space: nowrap }
     .svc-tab:hover { border-color: var(--brand); color: var(--brand) }
     /* thẻ đang chọn: cả thẻ (nền + chữ) nghiêng nhẹ và nổi lên; chỉ nền được phóng nhẹ, chữ không phóng */
-    .svc-tab.is-active, .svc-tab.is-active:hover { z-index: 2; color: #fff; border-color: transparent; background: transparent; transform: translateY(-9px) rotate(var(--tilt, -1deg)); will-change: transform; backface-visibility: hidden }
+    .svc-tab.is-active, .svc-tab.is-active:hover { z-index: 2; color: #fff; border-color: transparent; background: transparent; transform: translateY(-12px); will-change: transform; backface-visibility: hidden }
     .svc-tab.is-active::before { opacity: 1; transform: scale(1.035) }
     .svc-tab:focus-visible { outline: 2px solid var(--brand); outline-offset: 4px }
     .svc-panels { margin-top: 12px; background: #fff; border: 1px solid var(--line); border-radius: var(--r-lg); padding: 28px }
@@ -4890,6 +4890,48 @@
     @media(max-width:350px) { .tm-info h3 { font-size: 19.5px } }
     /* Chia dòng: luôn lấp đầy dòng rồi mới xuống dòng (cặp chữ cuối được giữ liền bằng JS) */
     * { text-wrap: wrap !important }
+
+    /* Câu "Đồng hành cùng hàng ngàn gia đình đón con yêu" co theo bề rộng cột để nằm 1 dòng */
+    .hero-copy { container-type: inline-size }
+    @media(min-width:481px) { .hero-key { font-size: clamp(16px, 4.4cqw, 27px) } }
+
+    /* Slide 2 bác sĩ trong khối đặt lịch */
+    .booking-doc .cut img.ds { opacity: 0; transform: translateX(-50%) translateY(16px); transition: opacity .6s ease, transform .6s ease; pointer-events: none }
+    .booking-doc .cut img.ds.is-active { opacity: 1; transform: translateX(-50%); pointer-events: auto }
+    .booking-doc figcaption { display: grid; margin-top: 26px }
+    .booking-doc figcaption .dc { grid-area: 1 / 1; display: grid; gap: 2px; opacity: 0; transform: translateY(6px); transition: opacity .5s ease, transform .5s ease }
+    .booking-doc figcaption .dc.is-active { opacity: 1; transform: none }
+    .doc-dots { display: flex; gap: 8px; margin-top: 14px }
+    .doc-dots button { all: unset; box-sizing: border-box; width: 8px; height: 8px; border-radius: 50%; background: var(--line); cursor: pointer; transition: width .3s, background .3s }
+    .doc-dots button.on { width: 24px; border-radius: 4px; background: var(--brand) }
+    .doc-dots button:focus-visible { outline: 2px solid var(--brand); outline-offset: 3px }
+    @media(prefers-reduced-motion:reduce) { .booking-doc .cut img.ds, .booking-doc figcaption .dc { transition: none } }
+
+    /* Mobile: số liệu 2.000+ nằm sát phần mô tả, ngăn cách bằng một đường kẻ mảnh */
+    @media(max-width:700px) {
+      .tech-head { gap: 0 }
+      .tech-head .section-head { margin-bottom: 20px }
+      .tech-stat { width: 100%; margin-bottom: 28px; padding-top: 18px; border-top: 1px solid var(--line) }
+    }
+
+    /* Màn nhỏ và vừa: ảnh bác sĩ nằm dưới tiêu đề và mô tả, trên danh sách ba dòng */
+    @media(max-width:1199px) {
+      .booking-grid { row-gap: 0 !important }
+      .booking-copy { display: contents }
+      .booking-copy > h2 { order: 1 }
+      .booking-copy > .lead { order: 2 }
+      .booking-doc { display: block; order: 3; justify-self: center; width: 250px; max-width: 100%; margin: 28px 0 8px }
+      .booking-copy > ul { order: 4 }
+      .booking-grid > .card-form { order: 5; margin-top: 44px }
+      .booking-doc figcaption { text-align: center; justify-items: center }
+      .booking-doc figcaption .dc { justify-items: center }
+      .booking-doc .doc-dots { justify-content: center }
+    }
+    @media(min-width:960px) and (max-width:1199px) {
+      .booking-grid { grid-template-columns: 5fr 6fr !important; column-gap: 80px !important }
+      .booking-copy > h2, .booking-copy > .lead, .booking-doc, .booking-copy > ul { grid-column: 1 }
+      .booking-grid > .card-form { grid-column: 2; grid-row: 1 / span 4; margin-top: 0; align-self: center }
+    }
 </style>
 </head>
 
@@ -5062,7 +5104,7 @@
           <p class="sub h-in">Trung&nbsp;tâm Hỗ&nbsp;trợ&nbsp;sinh&nbsp;sản Bệnh&nbsp;viện&nbsp;Đông&nbsp;Đô</p>
           <h1 class="h-display h-in" id="hero-title"><span class="nw">Đông Đô</span> <span class="accent">IVF
               Center</span></h1>
-          <p class="hero-key h-in">Hiện thực hoá <span class="hl">giấc mơ</span> đón con yêu</p>
+          <p class="hero-key h-in">Đồng hành cùng <span class="hl">hàng ngàn gia đình</span> đón con yêu</p>
           <div class="hero-actions h-in">
             <a class="btn btn-primary btn-cta cta-pulse" id="cta-hero" href="#dat-lich">Đặt lịch khám <svg width="16"
                 height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
@@ -5072,11 +5114,10 @@
             <a class="link" href="tel:19001965">Gọi 1900 1965</a>
           </div>
           <ul class="hero-points">
-            <li class="h-in">Chuyên gia 20+ năm kinh nghiệm</li>
-            <li class="h-in">Phòng Lab chuẩn ISO 6</li>
-            <li class="h-in">Tiên phong công nghệ: Piezo&nbsp;ICSI, <span class="nw">Time-lapse&nbsp;AI</span>, <span
-                class="nw">LensHooke®&nbsp;CA0</span></li>
-            <li class="h-in">Lối thăm khám riêng, bảo mật thông tin tuyệt đối</li>
+            <li class="h-in">Đội ngũ Bác sĩ, Chuyên gia <b>+20 năm kinh nghiệm</b></li>
+            <li class="h-in">Phòng Lab chuẩn <b>ISO 6</b></li>
+            <li class="h-in">Tiên phong công nghệ IVF tại <b>Việt Nam</b></li>
+            <li class="h-in">Tỷ lệ <b>Thành Công</b> cao; Phác đồ điều trị cá thể hoá</li>
           </ul>
         </div>
         <figure class="hero-fig">
@@ -5115,13 +5156,13 @@
     <section class="quick" aria-label="Lối tắt">
       <div class="wrap">
         <ul class="quick-row">
+          <li class="rv quick-item"><a href="#doi-ngu"><span class="q-ico"><svg class="ph" viewBox="0 0 256 256" aria-hidden="true"><path d="M128,26A102,102,0,1,0,230,128,102.12,102.12,0,0,0,128,26ZM71.44,198a66,66,0,0,1,113.12,0,89.8,89.8,0,0,1-113.12,0ZM94,120a34,34,0,1,1,34,34A34,34,0,0,1,94,120Zm99.51,69.64a77.53,77.53,0,0,0-40-31.38,46,46,0,1,0-51,0,77.53,77.53,0,0,0-40,31.38,90,90,0,1,1,131,0Z"/></svg></span><span class="q-txt">Đội ngũ bác sĩ</span></a></li>
+          <li class="rv quick-item"><a href="#stories"><span class="q-ico"><svg class="ph" viewBox="0 0 256 256" aria-hidden="true"><path d="M214,96A86,86,0,1,0,74,162.87V240a6,6,0,0,0,2.85,5.1A5.93,5.93,0,0,0,80,246a6,6,0,0,0,2.68-.63L128,222.71l45.33,22.66A6,6,0,0,0,182,240V162.87A85.87,85.87,0,0,0,214,96ZM54,96a74,74,0,1,1,74,74A74.09,74.09,0,0,1,54,96ZM170,230.29l-39.33-19.66a6,6,0,0,0-5.36,0L86,230.29V171a85.75,85.75,0,0,0,84,0ZM128,150A54,54,0,1,0,74,96,54.06,54.06,0,0,0,128,150Zm0-96A42,42,0,1,1,86,96,42,42,0,0,1,128,54Z"/></svg></span><span class="q-txt">Khách hàng thành công</span></a></li>
+          <li class="rv quick-item"><a href="#footer"><span class="q-ico"><svg class="ph" viewBox="0 0 256 256" aria-hidden="true"><path d="M248,210H238V128a14,14,0,0,0-14-14H166V48a14,14,0,0,0-14-14H56A14,14,0,0,0,42,48V210H32a6,6,0,0,0,0,12H248a6,6,0,0,0,0-12Zm-24-84a2,2,0,0,1,2,2v82H166V126ZM54,48a2,2,0,0,1,2-2h96a2,2,0,0,1,2,2V210H134V160a6,6,0,0,0-6-6H80a6,6,0,0,0-6,6v50H54Zm68,162H86V166h36ZM74,96a6,6,0,0,1,6-6H98V72a6,6,0,0,1,12,0V90h18a6,6,0,0,1,0,12H110v18a6,6,0,0,1-12,0V102H80A6,6,0,0,1,74,96Z"/></svg></span><span class="q-txt">Thông tin trung tâm</span></a></li>
+          <li class="rv quick-item"><a href="#ky-thuat"><span class="q-ico"><svg class="ph" viewBox="0 0 256 256" aria-hidden="true"><path d="M220,200.8,158,97.48V38h10a6,6,0,0,0,0-12H88a6,6,0,0,0,0,12H98V97.48L36,200.8A14,14,0,0,0,48,222H208a14,14,0,0,0,12-21.2ZM109.15,102.23a6,6,0,0,0,.85-3.09V38h36V99.14a6,6,0,0,0,.85,3.09l39.65,66.08c-12.41,3.16-30.86,3-55.79-9.66-16.94-8.58-33-12.8-47.83-12.64ZM209.72,209a2,2,0,0,1-1.74,1H48a2,2,0,0,1-1.71-3l29-48.41c14.89-2.08,31.68,1.55,49.94,10.79C144,178.8,159.67,182,172.42,182A67.89,67.89,0,0,0,192.89,179l16.8,28A2,2,0,0,1,209.72,209Z"/></svg></span><span class="q-txt">Dịch vụ IVF</span></a></li>
           <li class="rv quick-item"><a href="https://ivfdongdo.com/"><span class="q-ico"><svg class="ph" viewBox="0 0 256 256" aria-hidden="true"><path d="M224.42,104.2c-3.9-4.07-7.93-8.27-9.55-12.18-1.5-3.63-1.58-9-1.67-14.68-.14-9.38-.3-20-7.42-27.12S188,42.94,178.66,42.8c-5.68-.09-11-.17-14.68-1.67-3.91-1.62-8.11-5.65-12.18-9.55C145.16,25.22,137.64,18,128,18s-17.16,7.22-23.8,13.58c-4.07,3.9-8.27,7.93-12.18,9.55-3.63,1.5-9,1.58-14.68,1.67-9.38.14-20,.3-27.12,7.42S42.94,68,42.8,77.34c-.09,5.68-.17,11-1.67,14.68-1.62,3.91-5.65,8.11-9.55,12.18C25.22,110.84,18,118.36,18,128s7.22,17.16,13.58,23.8c3.9,4.07,7.93,8.27,9.55,12.18,1.5,3.63,1.58,9,1.67,14.68.14,9.38.3,20,7.42,27.12S68,213.06,77.34,213.2c5.68.09,11,.17,14.68,1.67,3.91,1.62,8.11,5.65,12.18,9.55C110.84,230.78,118.36,238,128,238s17.16-7.22,23.8-13.58c4.07-3.9,8.27-7.93,12.18-9.55,3.63-1.5,9-1.58,14.68-1.67,9.38-.14,20-.3,27.12-7.42s7.28-17.74,7.42-27.12c.09-5.68.17-11,1.67-14.68,1.62-3.91,5.65-8.11,9.55-12.18C230.78,145.16,238,137.64,238,128S230.78,110.84,224.42,104.2Zm-8.66,39.29c-4.67,4.87-9.5,9.91-12,15.91-2.38,5.74-2.48,12.52-2.58,19.08-.11,7.44-.23,15.14-3.9,18.82s-11.38,3.79-18.82,3.9c-6.56.1-13.34.2-19.08,2.58-6,2.48-11,7.31-15.91,12-5.25,5-10.68,10.24-15.49,10.24s-10.24-5.21-15.5-10.24c-4.86-4.67-9.9-9.5-15.9-12-5.74-2.38-12.52-2.48-19.08-2.58-7.44-.11-15.14-.23-18.82-3.9s-3.79-11.38-3.9-18.82c-.1-6.56-.2-13.34-2.58-19.08-2.48-6-7.31-11-12-15.91C35.21,138.24,30,132.81,30,128s5.21-10.24,10.24-15.49c4.67-4.87,9.5-9.91,12-15.91,2.38-5.74,2.48-12.52,2.58-19.08.11-7.44.23-15.14,3.9-18.82s11.38-3.79,18.82-3.9c6.56-.1,13.34-.2,19.08-2.58,6-2.48,11-7.31,15.91-12C117.76,35.21,123.19,30,128,30s10.24,5.21,15.5,10.24c4.86,4.67,9.9,9.5,15.9,12,5.74,2.38,12.52,2.48,19.08,2.58,7.44.11,15.14.23,18.82,3.9s3.79,11.38,3.9,18.82c.1,6.56.2,13.34,2.58,19.08,2.48,6,7.31,11,12,15.91,5,5.25,10.24,10.68,10.24,15.49S220.79,138.24,215.76,143.49ZM118,96a22,22,0,1,0-22,22A22,22,0,0,0,118,96ZM86,96a10,10,0,1,1,10,10A10,10,0,0,1,86,96Zm74,42a22,22,0,1,0,22,22A22,22,0,0,0,160,138Zm0,32a10,10,0,1,1,10-10A10,10,0,0,1,160,170Zm12.24-77.76-80,80a6,6,0,0,1-8.48-8.48l80-80a6,6,0,0,1,8.48,8.48Z"/></svg></span><span class="q-txt">Ưu đãi mới nhất</span></a></li>
           <li class="rv quick-item"><a href="https://ivfdongdo.com/"><span class="q-ico"><svg class="ph" viewBox="0 0 256 256" aria-hidden="true"><path d="M224.56,103.81C213.43,97.75,198.47,93.39,182,91.34V84c0-12.12-9.58-23.1-27-30.93C139.16,45.93,118.2,42,96,42S52.84,45.93,37,53.07C19.58,60.9,10,71.88,10,84v40c0,12.12,9.58,23.1,27,30.93,10.49,4.72,23.21,8,37,9.73V172c0,12.12,9.58,23.1,27,30.93C116.84,210.07,137.8,214,160,214s43.16-3.93,59-11.07c17.39-7.83,27-18.81,27-30.93V132C246,121.35,238.39,111.34,224.56,103.81Zm-5.74,10.54C228.61,119.68,234,126,234,132c0,14.19-30.39,30-74,30a166.9,166.9,0,0,1-21.21-1.34A110.79,110.79,0,0,0,155,154.93c17.39-7.83,27-18.81,27-30.93V103.43C196.4,105.36,209.3,109.16,218.82,114.35ZM108.16,153.58c-3.92.27-8,.42-12.16.42-5.3,0-10.4-.24-15.28-.67a2.22,2.22,0,0,0-.37,0c-3.58-.33-7-.77-10.35-1.3V124.12A178,178,0,0,0,96,126a178,178,0,0,0,26-1.88V152c-4.34.69-8.91,1.22-13.69,1.56ZM170,105.89V124c0,9.54-13.75,19.8-36,25.51V121.85a115,115,0,0,0,21-6.92A66.2,66.2,0,0,0,170,105.89ZM96,54c43.61,0,74,15.81,74,30s-30.39,30-74,30S22,98.19,22,84,52.39,54,96,54ZM22,124V105.89a66.2,66.2,0,0,0,15,9,115,115,0,0,0,21,6.92v27.66C35.75,143.8,22,133.54,22,124Zm64,48v-6.28c3.3.18,6.63.28,10,.28q5.91,0,11.66-.37A123.17,123.17,0,0,0,122,169.84v27.67C99.75,191.8,86,181.54,86,172Zm48,28V172.1a177.84,177.84,0,0,0,26,1.9,178,178,0,0,0,26-1.88V200a170,170,0,0,1-52,0Zm64-2.49V169.85a115,115,0,0,0,21-6.92,66.2,66.2,0,0,0,15-9V172C234,181.54,220.25,191.8,198,197.51Z"/></svg></span><span class="q-txt">Bảng giá</span></a></li>
           <li class="rv quick-item"><a href="#dat-lich"><span class="q-ico"><svg class="ph" viewBox="0 0 256 256" aria-hidden="true"><path d="M208,34H182V24a6,6,0,0,0-12,0V34H86V24a6,6,0,0,0-12,0V34H48A14,14,0,0,0,34,48V208a14,14,0,0,0,14,14H208a14,14,0,0,0,14-14V48A14,14,0,0,0,208,34ZM48,46H74V56a6,6,0,0,0,12,0V46h84V56a6,6,0,0,0,12,0V46h26a2,2,0,0,1,2,2V82H46V48A2,2,0,0,1,48,46ZM208,210H48a2,2,0,0,1-2-2V94H210V208A2,2,0,0,1,208,210Zm-39.76-86.24a6,6,0,0,1,0,8.48l-48,48a6,6,0,0,1-8.48,0l-24-24a6,6,0,0,1,8.48-8.48L116,167.51l43.76-43.75A6,6,0,0,1,168.24,123.76Z"/></svg></span><span class="q-txt">Đặt lịch&nbsp;hẹn</span></a></li>
-          <li class="rv quick-item"><a href="#ky-thuat"><span class="q-ico"><svg class="ph" viewBox="0 0 256 256" aria-hidden="true"><path d="M220,200.8,158,97.48V38h10a6,6,0,0,0,0-12H88a6,6,0,0,0,0,12H98V97.48L36,200.8A14,14,0,0,0,48,222H208a14,14,0,0,0,12-21.2ZM109.15,102.23a6,6,0,0,0,.85-3.09V38h36V99.14a6,6,0,0,0,.85,3.09l39.65,66.08c-12.41,3.16-30.86,3-55.79-9.66-16.94-8.58-33-12.8-47.83-12.64ZM209.72,209a2,2,0,0,1-1.74,1H48a2,2,0,0,1-1.71-3l29-48.41c14.89-2.08,31.68,1.55,49.94,10.79C144,178.8,159.67,182,172.42,182A67.89,67.89,0,0,0,192.89,179l16.8,28A2,2,0,0,1,209.72,209Z"/></svg></span><span class="q-txt">Dịch vụ IVF</span></a></li>
-          <li class="rv quick-item"><a href="#doi-ngu"><span class="q-ico"><svg class="ph" viewBox="0 0 256 256" aria-hidden="true"><path d="M128,26A102,102,0,1,0,230,128,102.12,102.12,0,0,0,128,26ZM71.44,198a66,66,0,0,1,113.12,0,89.8,89.8,0,0,1-113.12,0ZM94,120a34,34,0,1,1,34,34A34,34,0,0,1,94,120Zm99.51,69.64a77.53,77.53,0,0,0-40-31.38,46,46,0,1,0-51,0,77.53,77.53,0,0,0-40,31.38,90,90,0,1,1,131,0Z"/></svg></span><span class="q-txt">Đội ngũ bác sĩ</span></a></li>
-          <li class="rv quick-item"><a href="#stories"><span class="q-ico"><svg class="ph" viewBox="0 0 256 256" aria-hidden="true"><path d="M214,96A86,86,0,1,0,74,162.87V240a6,6,0,0,0,2.85,5.1A5.93,5.93,0,0,0,80,246a6,6,0,0,0,2.68-.63L128,222.71l45.33,22.66A6,6,0,0,0,182,240V162.87A85.87,85.87,0,0,0,214,96ZM54,96a74,74,0,1,1,74,74A74.09,74.09,0,0,1,54,96ZM170,230.29l-39.33-19.66a6,6,0,0,0-5.36,0L86,230.29V171a85.75,85.75,0,0,0,84,0ZM128,150A54,54,0,1,0,74,96,54.06,54.06,0,0,0,128,150Zm0-96A42,42,0,1,1,86,96,42,42,0,0,1,128,54Z"/></svg></span><span class="q-txt">Khách hàng thành công</span></a></li>
-          <li class="rv quick-item"><a href="#footer"><span class="q-ico"><svg class="ph" viewBox="0 0 256 256" aria-hidden="true"><path d="M248,210H238V128a14,14,0,0,0-14-14H166V48a14,14,0,0,0-14-14H56A14,14,0,0,0,42,48V210H32a6,6,0,0,0,0,12H248a6,6,0,0,0,0-12Zm-24-84a2,2,0,0,1,2,2v82H166V126ZM54,48a2,2,0,0,1,2-2h96a2,2,0,0,1,2,2V210H134V160a6,6,0,0,0-6-6H80a6,6,0,0,0-6,6v50H54Zm68,162H86V166h36ZM74,96a6,6,0,0,1,6-6H98V72a6,6,0,0,1,12,0V90h18a6,6,0,0,1,0,12H110v18a6,6,0,0,1-12,0V102H80A6,6,0,0,1,74,96Z"/></svg></span><span class="q-txt">Thông tin bệnh viện</span></a></li>
           <li class="rv quick-item"><a href="https://ivfdongdo.com/"><span class="q-ico"><svg class="ph" viewBox="0 0 256 256" aria-hidden="true"><path d="M182,112a6,6,0,0,1-6,6H96a6,6,0,0,1,0-12h80A6,6,0,0,1,182,112Zm-6,26H96a6,6,0,0,0,0,12h80a6,6,0,0,0,0-12Zm54-74V184a22,22,0,0,1-22,22H32a22,22,0,0,1-22-21.91V88a6,6,0,0,1,12,0v96a10,10,0,0,0,20,0V64A14,14,0,0,1,56,50H216A14,14,0,0,1,230,64Zm-12,0a2,2,0,0,0-2-2H56a2,2,0,0,0-2,2V184a21.84,21.84,0,0,1-2.41,10H208a10,10,0,0,0,10-10Z"/></svg></span><span class="q-txt">Tin tức &amp; Sự kiện</span></a></li>
         </ul>
       </div>
@@ -5368,7 +5409,7 @@
       <div class="wrap">
         <div class="section-head cases-head stories-head rv">
           <p class="kicker">Điểm mạnh chuyên môn</p>
-          <h2 class="h-section" id="why-title" data-en='Finding the <span class="hl">real cause</span> of IVF failure'>Tìm đúng <span class="hl">nguyên&nbsp;nhân</span> thất&nbsp;bại&nbsp;IVF</h2>
+          <h2 class="h-section" id="why-title" data-en='Finding the <span class="hl">real cause</span> of IVF failure'>Tìm <span class="hl">nguyên&nbsp;nhân</span> thất&nbsp;bại&nbsp;IVF</h2>
           <p class="lead why-lead">Thất bại chuyển phôi nhiều lần hiếm khi do một yếu tố đơn lẻ. Tại Đông Đô IVF Center, bác sĩ hội chẩn toàn diện 4 nhóm nguyên nhân gốc rễ trước khi xây dựng lại phác đồ mới.</p>
         </div>
 
@@ -5433,14 +5474,13 @@
         </div>
         <div class="consult-copy rv">
           <!-- <p class="kicker">Tư vấn 1:1 cùng chuyên gia</p> -->
-          <h2 class="h-section" id="consult-title">Tư vấn trực tiếp cùng Giám đốc Chuyên môn</h2>
-          <p class="lead">Thăm khám 1-1 cùng BSCKII Tăng Đức Cương, 20+ năm kinh nghiệm trong lĩnh vực Hỗ Trợ Sinh Sản,
+          <h2 class="h-section" id="consult-title">Tư vấn trực tiếp cùng Giám&nbsp;đốc Chuyên môn</h2>
+          <p class="lead">Thăm khám trực tiếp cùng BSCKII Tăng Đức Cương, gần 20 năm kinh nghiệm trong lĩnh vực Hỗ Trợ Sinh Sản,
             tìm hướng đi mới trong hành trình tìm con.</p>
           <p class="quote">“Ông bố nghìn con” đã và đang mang lại niềm hạnh phúc cho hàng vạn gia đình trên khắp Việt
             Nam.</p>
           <form class="consult-form" id="consult-form" aria-label="Gửi hồ sơ cũ, nhận tư vấn chuyên gia">
-            <label for="c-phone">Đã từng làm IVF? Để lại số điện thoại, gửi hồ sơ điều trị cũ cho chuyên gia tư
-              vấn.</label>
+            <label for="c-phone">Bạn đã từng làm IVF? Để lại số điện thoại, gửi hồ sơ điều trị cho chuyên gia tư vấn.</label>
             <div class="consult-row">
               <div class="consult-field"><input class="input" id="c-phone" type="tel" autocomplete="tel" placeholder="Nhập số điện thoại" required><span class="fake-caret" aria-hidden="true"></span></div>
               <button class="btn btn-light cta-pulse cta-white cta-flat" type="submit">Gửi hồ sơ</button>
@@ -5478,7 +5518,7 @@
                     Bệnh&nbsp;viện&nbsp;Đông&nbsp;Đô.<br>Giám&nbsp;đốc Đông&nbsp;Đô&nbsp;IVF&nbsp;Center -
                     "Ông&nbsp;Bố&nbsp;nghìn&nbsp;con".</p>
                   <ul class="tm-list">
-                    <li>Hơn 20 năm kinh nghiệm trong lĩnh vực Hỗ Trợ Sinh Sản.</li>
+                    <li>Gần 20 năm kinh nghiệm trong lĩnh vực Hỗ Trợ Sinh Sản.</li>
                     <li>Đào tạo Hỗ trợ sinh sản Chuyên sâu - Bệnh viện DREUX - Cộng hoà Pháp.</li>
                     <li>Chứng chỉ Xét nghiệm Di Truyền trong Sàng lọc trước sinh và sơ sinh.</li>
                     <li>Hơn 13.000 em bé IVF chào đời khoẻ mạnh.</li>
@@ -5819,7 +5859,7 @@
         </div>
         <div class="section-foot is-center rv">
           <a class="btn btn-primary" href="https://www.youtube.com/@dongdoivfcenter">Xem kênh YouTube</a>
-          <a class="link" href="https://ivfdongdo.com/em-be-dong-do/">Xem tất cả câu chuyện Em&nbsp;bé&nbsp;Đông&nbsp;Đô</a>
+          <a class="link" href="https://ivfdongdo.com/em-be-dong-do/">Những câu chuyện Thành Công tại Đông&nbsp;Đô IVF&nbsp;Center</a>
         </div>
       </div>
     </section>
@@ -5886,16 +5926,26 @@
     <!-- BOOKING -->
     <section class="sec" id="dat-lich" aria-labelledby="booking-title">
       <div class="wrap booking-grid">
-        <figure class="booking-doc rv">
-          <div class="cut"><img src="assets/img/bs-cuong-cutout.png" alt="BSCKII. Tăng Đức Cương" width="324" height="434" loading="lazy"></div>
-          <figcaption><b>BSCKII. Tăng Đức Cương</b><span>Giám đốc chuyên môn</span></figcaption>
+        <figure class="booking-doc rv" data-doc-slider>
+          <div class="cut">
+            <img class="ds is-active" src="assets/img/bs-cuong-cutout.png" alt="BSCKII. Tăng Đức Cương" width="324" height="434" loading="lazy">
+            <img class="ds" src="assets/img/bs-dung-cutout.png" alt="Bác sĩ Vũ Việt Dũng" width="324" height="434" loading="lazy">
+          </div>
+          <figcaption>
+            <span class="dc is-active"><b>BSCKII. Tăng Đức Cương</b><span>Giám đốc Đông Đô IVF Center</span><span>Gần 20 năm kinh nghiệm HTSS</span></span>
+            <span class="dc"><b>Bác sĩ Vũ Việt Dũng</b><span>Bác sĩ Chuyên khoa Sản phụ khoa</span><span>Gần 10 năm kinh nghiệm HTSS</span></span>
+          </figcaption>
+          <div class="doc-dots" role="group" aria-label="Chọn bác sĩ">
+            <button type="button" class="on" aria-label="BSCKII. Tăng Đức Cương"></button>
+            <button type="button" aria-label="Bác sĩ Vũ Việt Dũng"></button>
+          </div>
         </figure>
         <div class="booking-copy rv">
           <!-- <p class="kicker">Đặt lịch khám ưu tiên</p> -->
           <h2 class="h-section" id="booking-title">Đặt lịch khám cùng <span class="hl">chuyên&nbsp;gia</span></h2>
           <p class="lead" style="margin-top:14px">Tư vấn viên sẽ gọi lại để xác nhận lịch khám cho Quý khách.</p>
           <ul>
-            <li>Lối thăm khám riêng, bảo mật thông tin tuyệt đối</li>
+            <li>Bảo mật thông tin tuyệt đối</li>
             <li>Trợ lý y tế 24/7, hỗ trợ thủ tục fast-track</li>
             <li>Menu dinh dưỡng riêng, không gian thư giãn</li>
           </ul>
@@ -6065,10 +6115,10 @@
         var root = document.documentElement;
         /* chống dòng mồ côi: gắn 2 từ cuối của mỗi đoạn bằng khoảng trắng không ngắt */
         window.__orphan = function () {
-          var sel = '.lead,.section-head h2,.tile p,.tile h3,.case p,.case h3,.tech-card p,.tech-card h3,.person h3,.person p,.consult-copy h2,.consult-copy p,.video h3,.story h3,.paper h3,.footer li,.footer-bottom p,.hero-points li,.booking-copy li,.hint,.note,.promo-item,.stat span,.q-txt,.str-t,.tm-list li,.story-meta,.consult-form label,.svc-list li,.why-list li,.link,.footer p,.story-video h3,.tm-info h3,.str-badge-txt span,.videos p,.story p,.svc-tab span,.svc-desc,.svc-panel h3,.btn,.btn span,.video-typo small,.hero-key,#booking-title,.footer span,.footer small,.why-card h3,.tm-sub';
+          var sel = '.lead,.section-head h2,.tile p,.tile h3,.case p,.case h3,.tech-card p,.tech-card h3,.person h3,.person p,.consult-copy h2,.consult-copy p,.video h3,.story h3,.paper h3,.footer li,.footer-bottom p,.hero-points li,.booking-copy li,.hint,.note,.promo-item,.stat span,.q-txt,.str-t,.tm-list li,.story-meta,.consult-form label,.svc-list li,.why-list li,.link,.footer p,.story-video h3,.tm-info h3,.str-badge-txt span,.videos p,.story p,.svc-tab span,.svc-desc,.svc-panel h3,.btn,.btn span,.video-typo small,.hero-key,#booking-title,.footer span,.footer small,.why-card h3,.tm-sub,.booking-doc figcaption span,.booking-doc figcaption b';
           document.querySelectorAll(sel).forEach(function (el) {
             var w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null), last = null, n;
-            while ((n = w.nextNode())) { n.nodeValue = n.nodeValue.replace(/Đông Đô/g, 'Đông\u00A0Đô').replace(/IVF Center/g, 'IVF\u00A0Center').replace(/ ([-–—]) /g, '\u00A0$1 '); if (n.nodeValue.trim()) last = n; }
+            while ((n = w.nextNode())) { n.nodeValue = n.nodeValue.replace(/Đông Đô/g, 'Đông\u00A0Đô').replace(/IVF Center/g, 'IVF\u00A0Center').replace(/Giám (đốc|Đốc)/g, 'Giám\u00A0$1').replace(/ ([-–—]) /g, '\u00A0$1 '); if (n.nodeValue.trim()) last = n; }
             if (!last || el.matches('.str-top .lead')) return;
             var v = last.nodeValue.replace(/\s+$/, ''), tail = last.nodeValue.slice(v.length), i = v.lastIndexOf(' ');
             if (v.lastIndexOf('\u00A0') > i) return;
@@ -6131,20 +6181,24 @@
           var tabs = [].slice.call(box.querySelectorAll('.svc-tab')), panels = [].slice.call(box.querySelectorAll('.svc-panel'));
           var bar = box.querySelector('.svc-tabs'), ind = document.createElement('span');
           ind.className = 'svc-ind'; ind.setAttribute('aria-hidden', 'true'); bar.insertBefore(ind, bar.firstChild);
-          function tilt(t) {
-            var a = 0.7 + Math.random() * 1.5; if (Math.random() < .5) a = -a;
-            t.style.setProperty('--tilt', a.toFixed(2) + 'deg');
-          }
           function moveInd(instant) {
             var t = box.querySelector('.svc-tab.is-active'); if (!t) return;
             if (instant) ind.style.transition = 'none';
             ind.style.width = t.offsetWidth + 'px'; ind.style.transform = 'translateX(' + t.offsetLeft + 'px)';
             if (instant) { void ind.offsetWidth; ind.style.transition = '' }
           }
-          moveInd(true); tilt(box.querySelector('.svc-tab.is-active'));
+          moveInd(true);
           window.addEventListener('resize', function () { moveInd(true) }); window.addEventListener('load', function () { moveInd(true) });
           if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { moveInd(true) });
           var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          /* Tự chuyển tab: sau khi nội dung tab hiện hết, chờ 10 giây rồi sang tab kế tiếp, xoay vòng */
+          var AUTO = 10000, timer = null, hold = false, seen = false, doneFlag = false, cur = 0;
+          function schedule() {
+            clearTimeout(timer);
+            if (reduce || hold || !seen || document.hidden || !doneFlag) return;
+            timer = setTimeout(function () { show((cur + 1) % tabs.length) }, AUTO);
+          }
+          function onDone() { doneFlag = true; schedule() }
           function setText(li, typed, rest) {
             li.textContent = '';
             li.appendChild(document.createTextNode(typed));
@@ -6158,15 +6212,15 @@
               if (li.__full != null) { li.textContent = li.__full; li.__full = null }
             });
           }
-          function play(ul) {
-            if (!ul) return;
+          function play(ul, cb) {
+            if (!ul) { if (cb) cb(); return }
             settle(ul);
             if (reduce) return;
             var id = ul.__id, items = [].slice.call(ul.children), k = 0;
             items.forEach(function (li) { li.__full = li.textContent; li.classList.add('is-pre'); setText(li, '', li.__full) });
             function next() {
               if (ul.__id !== id) return;
-              if (k >= items.length) { items.forEach(function (li) { li.__full = null }); return }
+              if (k >= items.length) { items.forEach(function (li) { li.__full = null }); if (cb) cb(); return }
               var li = items[k++], full = li.__full, n = full.length;
               li.classList.remove('is-pre'); li.classList.add('is-ting');
               setTimeout(function () {
@@ -6183,29 +6237,38 @@
             next();
           }
           document.addEventListener('click', function (e) {
-            if (e.target.closest && e.target.closest('[data-lang]')) box.querySelectorAll('.svc-list').forEach(settle);
+            if (e.target.closest && e.target.closest('[data-lang]')) { box.querySelectorAll('.svc-list').forEach(settle); onDone() }
           }, true);
           var first = box.querySelector('.svc-panel.is-active .svc-list');
           if (first && !reduce) {
             first.classList.add('svc-await');
             if ('IntersectionObserver' in window) {
               var io = new IntersectionObserver(function (es) {
-                if (es[0].isIntersecting) { io.disconnect(); play(box.querySelector('.svc-panel.is-active .svc-list')) }
+                if (es[0].isIntersecting) { io.disconnect(); play(box.querySelector('.svc-panel.is-active .svc-list'), onDone) }
               }, { threshold: .15 });
               io.observe(box);
             } else first.classList.remove('svc-await');
           }
+          if ('IntersectionObserver' in window) {
+            new IntersectionObserver(function (es) { seen = es[0].isIntersecting; if (!seen) clearTimeout(timer); else schedule() }, { threshold: .15 }).observe(box);
+          }
+          document.addEventListener('visibilitychange', function () { if (document.hidden) clearTimeout(timer); else schedule() });
+          box.addEventListener('mouseenter', function () { hold = true; clearTimeout(timer) });
+          box.addEventListener('mouseleave', function () { hold = false; schedule() });
+          box.addEventListener('focusin', function () { hold = true; clearTimeout(timer) });
+          box.addEventListener('focusout', function () { hold = false; schedule() });
           function show(i, focus) {
+            cur = i; doneFlag = false; clearTimeout(timer);
             tabs.forEach(function (t, k) {
               var on = k === i;
               t.classList.toggle('is-active', on); t.setAttribute('aria-selected', on ? 'true' : 'false'); t.tabIndex = on ? 0 : -1;
               panels[k].classList.toggle('is-active', on); panels[k].hidden = !on;
             });
-            tilt(tabs[i]);
             moveInd();
-            play(panels[i].querySelector('.svc-list'));
+            play(panels[i].querySelector('.svc-list'), onDone);
             if (focus) tabs[i].focus();
-            if (tabs[i].scrollIntoView && box.querySelector('.svc-tabs').scrollWidth > box.querySelector('.svc-tabs').clientWidth) tabs[i].scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
+            var tb = box.querySelector('.svc-tabs');
+            if (tb.scrollWidth > tb.clientWidth) tb.scrollTo({ left: tabs[i].offsetLeft - (tb.clientWidth - tabs[i].offsetWidth) / 2, behavior: 'smooth' });
           }
           tabs.forEach(function (t, i) {
             t.addEventListener('click', function () { show(i) });
@@ -6617,6 +6680,26 @@ cards.forEach(function(){d.appendChild(document.createElement('i'))});g.parentNo
 function upd(){var w=cards[0].getBoundingClientRect().width+14;var i=Math.max(0,Math.min(cards.length-1,Math.round(g.scrollLeft/w)));
 [].forEach.call(d.children,function(x,k){x.classList.toggle('on',k===i)});}
 g.addEventListener('scroll',upd,{passive:true});window.addEventListener('resize',upd);upd();})();
+</script>
+<script>
+(function(){var fig=document.querySelector('[data-doc-slider]');if(!fig)return;
+var imgs=[].slice.call(fig.querySelectorAll('.ds')),caps=[].slice.call(fig.querySelectorAll('.dc')),dots=[].slice.call(fig.querySelectorAll('.doc-dots button'));
+var cur=0,timer=null,hold=false,seen=false,reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches,GAP=5000;
+function show(i){cur=(i+imgs.length)%imgs.length;imgs.forEach(function(e,k){e.classList.toggle('is-active',k===cur)});caps.forEach(function(e,k){e.classList.toggle('is-active',k===cur)});dots.forEach(function(e,k){e.classList.toggle('on',k===cur)});schedule();}
+function schedule(){clearTimeout(timer);if(reduce||hold||!seen||document.hidden)return;timer=setTimeout(function(){show(cur+1)},GAP);}
+dots.forEach(function(d,i){d.addEventListener('click',function(){show(i)})});
+document.addEventListener('visibilitychange',schedule);
+if('IntersectionObserver' in window){new IntersectionObserver(function(es){seen=es[0].isIntersecting;if(seen)schedule();else clearTimeout(timer)},{threshold:.3}).observe(fig)}
+})();
+</script>
+<script>
+/* Bản đồ: chỉ nạp khi cuộn tới và nạp lại khi đổi bề rộng, để bản đồ luôn lấp đầy khung (tránh bị co nhỏ ở góc) */
+(function(){var f=document.querySelector('.foot-mapbox iframe');if(!f)return;
+var src=f.getAttribute('src');f.removeAttribute('src');var lastW=0,loaded=false,t;
+function load(){var w=f.getBoundingClientRect().width;if(w<10)return;lastW=Math.round(w);loaded=true;f.src='about:blank';setTimeout(function(){f.src=src},40)}
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){io.disconnect();load()}},{rootMargin:'300px'});io.observe(f)}else{load()}
+window.addEventListener('resize',function(){clearTimeout(t);t=setTimeout(function(){if(!loaded)return;var w=Math.round(f.getBoundingClientRect().width);if(Math.abs(w-lastW)>40)load()},500)});
+})();
 </script>
 </body>
 

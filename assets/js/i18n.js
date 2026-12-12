@@ -4,6 +4,8 @@
 (function(){
 'use strict';
 var EN={
+  "Bác sĩ Chuyên khoa Sản phụ khoa": "Obstetrics & Gynecology Specialist",
+  "Những câu chuyện Thành Công tại Đông Đô IVF Center": "Success stories at Đông Đô IVF Center",
   "Ths.BSCKII Ngô Thị Diễm": "MSc. Dr. Ngô Thị Diễm (Specialist II)",
   "Vui lòng nhập họ và tên.": "Please enter your full name.",
   "Họ và tên chưa đúng, vui lòng chỉ nhập chữ cái.": "The name is not valid, please use letters only.",
